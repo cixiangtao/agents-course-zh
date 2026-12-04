@@ -1,5 +1,6 @@
 {
   "title": "构建你的第一个 LangGraph",
+  "description": "现在我们已经理解了构建基础，接下来让我们通过构建我们的第一个功能图来实践这些知识。我们将实现Alfred的电子邮件处理系统，在这个系统中，他需要： 这个示例展示了如何使用 LangGraph 构建一个涉及基于大语言模型的决策的工作流程。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "89998431105ec0eadfa84d6fe2ed3d10e81170b277edded69b43913dea886ab8",
   "sourcePath": "units/en/unit2/langgraph/first_graph.mdx",

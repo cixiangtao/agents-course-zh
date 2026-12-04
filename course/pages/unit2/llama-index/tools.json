@@ -1,5 +1,6 @@
 {
   "title": "在 LlamaIndex 中使用工具",
+  "description": "定义一套明确的工具对于性能至关重要。 正如我们在中讨论的那样单元1清晰的工具界面使得LLM更容易使用。 就像人类工程师使用的软件API接口一样，如果工具的使用方式易于理解，那么它们就能发挥更大的作用。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "4d9290b48ef82fa15a6468dc0c9e4f4ac9d82336aec879a25950c975986774d1",
   "sourcePath": "units/en/unit2/llama-index/tools.mdx",

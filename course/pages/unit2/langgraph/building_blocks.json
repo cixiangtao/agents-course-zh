@@ -1,5 +1,6 @@
 {
   "title": "LangGraph的构建基础",
+  "description": "要使用 LangGraph 构建应用程序，你需要了解其核心组件。让我们来探讨一下构成 LangGraph 应用程序的基本组成部分。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "cf8e76c9d3baee866c792540acc0d9b065b94d2b6a0d736c1c9bf60cd09b0f09",
   "sourcePath": "units/en/unit2/langgraph/building_blocks.mdx",

@@ -1,5 +1,6 @@
 {
   "title": "创建您的Gala智能体",
+  "description": "现在我们已经构建了 Alfred 所需的所有组件，是时候将所有这些组件整合起来，形成一个能够协助举办我们盛大晚宴的完整智能体了。 在本节中，我们将智能体检索客群信息、网络搜索、天气信息以及Hub统计工具整合为一个强大的智能体。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "3408541c477825ccc3f6694f4bb25c440d8cf57ec09536b4ab1d1a76a6794ebc",
   "sourcePath": "units/en/unit3/agentic-rag/agent.mdx",

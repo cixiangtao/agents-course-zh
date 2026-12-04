@@ -1,5 +1,6 @@
 {
   "title": "从大型语言模型到智能体",
+  "description": "我们在之前的学习中了解到第一个单元智能体能够规划和做出决策的过程。 虽然大型语言模型使得与NPC进行更自然的互动成为可能，但智能体人工智能则更进一步，它允许角色做出决策、规划行动，并适应不断变化的环境。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "03eb095aa60133a4fa0a767f6ed05af80b90afe48cbb72256b2b900267a0c534",
   "sourcePath": "units/en/bonus-unit3/from-llm-to-agents.mdx",

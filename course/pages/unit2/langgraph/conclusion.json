@@ -1,5 +1,6 @@
 {
   "title": "小结",
+  "description": "恭喜完成 LangGraph 这个第二个单元的工具调用！🥳 你现在已经掌握了使用 LangGraph 构建结构化工作流程的基础知识，这些知识可以应用于实际生产环境。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "0b2e9476d63ce0ef149b42ee3d5fef5d3f3d56a43c45a4736f672715a9a39a15",
   "sourcePath": "units/en/unit2/langgraph/conclusion.mdx",

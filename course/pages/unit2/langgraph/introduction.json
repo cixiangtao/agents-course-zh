@@ -1,5 +1,6 @@
 {
   "title": "简介 LangGraph",
+  "description": "认识 LangGraph，并学习如何用图组织与协调大语言模型应用和智能体工作流。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "b7702d7a141aae95f8a1ef8f8d7fb3138301771d0d8c3071ba8b6bb742ac6d22",
   "sourcePath": "units/en/unit2/langgraph/introduction.mdx",

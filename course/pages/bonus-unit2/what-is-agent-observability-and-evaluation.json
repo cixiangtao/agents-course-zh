@@ -1,5 +1,6 @@
 {
   "title": "AI智能体可观测性与评估",
+  "description": "可观测性是指通过观察日志、指标和跟踪等外部信号，了解智能体内部发生的情况。对于智能体而言，这意味着跟踪操作、工具使用、模型调用以及对响应的处理，以调试并提升智能体的性能。 如果没有可观测性，智能体就变成了“黑箱”。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "086d0b3e70dcc5aceb18a1089e229ba92f42b2d37f8c33ce5d0eb8ccc912095f",
   "sourcePath": "units/en/bonus-unit2/what-is-agent-observability-and-evaluation.mdx",

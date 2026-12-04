@@ -1,5 +1,6 @@
 {
   "title": "让我们对您的模型进行优化以改进函数调用性能。",
+  "description": "我们现在已经准备好对第一个用于函数调用的模型进行微调了 🔥。 模型训练过程可以分为3个步骤…",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "a5c6d1b698def034058831568c837fe000634b2adb671a861658d7cbce8e3281",
   "sourcePath": "units/en/bonus-unit1/fine-tuning.mdx",

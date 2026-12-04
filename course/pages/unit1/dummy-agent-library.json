@@ -1,5 +1,6 @@
 {
   "title": "虚拟智能体库",
+  "description": "本课程与框架无关，因为我们希望专注于智能体的概念，避免陷入特定框架的细节之中。. 此外，我们希望学生能够在本课程中学到的概念应用于他们自己的项目中，可以使用他们喜欢的任何框架。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "97543ab73bd1521097ed63e1e25ea95651ab769e05db90b017a879b8fb619a4c",
   "sourcePath": "units/en/unit1/dummy-agent-library.mdx",

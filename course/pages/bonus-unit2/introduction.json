@@ -1,5 +1,6 @@
 {
   "title": "AI智能体可观测性 & 评估",
+  "description": "了解智能体的可观测性与评估，包括如何记录运行过程、分析指标和验证智能体表现。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "3d3788f25e03573a3b2a52f5faeab15f46a7b4e421c1dd8c9e787ae0be60bc1a",
   "sourcePath": "units/en/bonus-unit2/introduction.mdx",

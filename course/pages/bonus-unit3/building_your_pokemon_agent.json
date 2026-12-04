@@ -1,5 +1,6 @@
 {
   "title": "构建你自己的宝可梦战斗智能体",
+  "description": "既然你已经了解了智能体在游戏中的潜力和局限性，现在是时候动手实践了。在本节中，你将… 构建你自己的智能体，以进行类似宝可梦的回合制战斗，运用你在整个课程中学到的所有知识。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "a5af959157acd4ae792b14fec45e343b971761b7eddebc80581d11c7612a7569",
   "sourcePath": "units/en/bonus-unit3/building_your_pokemon_agent.mdx",

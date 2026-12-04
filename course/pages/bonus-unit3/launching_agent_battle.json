@@ -1,5 +1,6 @@
 {
   "title": "启动您的宝可梦战斗智能体",
+  "description": "现在是战斗的时候了！⚡️ 如果您不想自己构建智能体，只是对智能体在宝可梦中的战斗潜力感到好奇，我们将举办一场自动化的直播。 Twitch",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "0fd544b6e1c97fe74d74203c854c43837210aca9e926a1f14d0ded506259ba3c",
   "sourcePath": "units/en/bonus-unit3/launching_agent_battle.mdx",

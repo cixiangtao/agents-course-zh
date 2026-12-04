@@ -1,5 +1,6 @@
 {
   "title": "什么是GAIA？",
+  "description": "GAIA 是用于评估 AI 助手在现实世界任务中的性能的基准测试这需要一系列核心能力的结合——例如推理能力、多模态理解能力、网络浏览能力以及熟练的工具使用能力。 该内容在论文中被介绍。 \"GAIA：通用人工智能助手的性能基准测试\".",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "15ba56f3dbc3a94edc64bc8994762a2567820fd6970925571ca6033dd018a4eb",
   "sourcePath": "units/en/unit4/what-is-gaia.mdx",

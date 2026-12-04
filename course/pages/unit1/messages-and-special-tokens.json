@@ -1,5 +1,6 @@
 {
   "title": "消息和特殊令牌",
+  "description": "既然我们已经了解了 LLM 的工作原理，那么让我们来看看他们如何通过聊天模板来构建自己的生成内容. 就像 ChatGPT 一样，用户通常是通过聊天界面与智能体进行交互的。因此，我们的目标是了解大型语言模型是如何处理聊天的功能的。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "9ec04dda895185fcd48d332703f8a976e35811c15c606998a8b627d84e80c566",
   "sourcePath": "units/en/unit1/messages-and-special-tokens.mdx",

@@ -1,5 +1,6 @@
 {
   "title": "在 LlamaIndex 中创建智能体工作流程",
+  "description": "LlamaIndex中的工作流程提供了一种结构化的方式，将代码组织成有序且易于管理的步骤。 这样的工作流程是通过定义来创建的 Steps 由...触发 Events，并且它们自身也会发出信号 Events 触发进一步的步骤。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "422495b8568c0612593603d7186116afa4833f6b04d9cf0d38ac2fb811561085",
   "sourcePath": "units/en/unit2/llama-index/workflows.mdx",

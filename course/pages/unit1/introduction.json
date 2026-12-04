@@ -1,5 +1,6 @@
 {
   "title": "智能体入门",
+  "description": "了解智能体如何使用大语言模型、调用工具并根据结果决定下一步，再用 smolagents 构建第一个智能体。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "ef1c0e7aa6b57b52ec0324602ca8ff1c10b5337e50e11a3433f1911e8c57acf5",
   "sourcePath": "units/en/unit1/introduction.mdx",

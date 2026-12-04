@@ -1,5 +1,6 @@
 {
   "title": "构建和整合智能体的工具",
+  "description": "在本节中，我们将授予阿尔弗雷德访问网络的权利，使他能够找到最新的新闻和全球动态。此外，他还将能够访问天气数据以及Hugging Face模型下载统计信息，从而能够就相关话题进行有意义的对话。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "57dd8375e52ff555aa7116fd99db2707caec19516b0d54ec2a6eb407fc20a2e1",
   "sourcePath": "units/en/unit3/agentic-rag/tools.mdx",

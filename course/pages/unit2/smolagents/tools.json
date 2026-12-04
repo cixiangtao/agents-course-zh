@@ -1,5 +1,6 @@
 {
   "title": "工具",
+  "description": "正如我们在文中探讨的那样单元1, 智能体使用工具执行各种操作。 smolagents，工具被视为智能体在智能体系统中可以调用的函数.",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "5c1ca84e93f1cfd05297559ab8a16e965999977abeacb715b6bc311fadf3aae5",
   "sourcePath": "units/en/unit2/smolagents/tools.mdx",

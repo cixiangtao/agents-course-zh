@@ -1,5 +1,6 @@
 {
   "title": "Thought: 内部推理与ReAct方法",
+  "description": "思想代表着智能体的内部推理和规划过程解决任务。 这利用了智能体的大型语言模型能力。 在接收到提示时分析信息 — 本质上，这是智能体在解决问题时内心的独白。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "76e1da0595a3db2f0ccee7b09bd729086e988f56ebd0b168b95d00a11100deb5",
   "sourcePath": "units/en/unit1/thoughts.mdx",

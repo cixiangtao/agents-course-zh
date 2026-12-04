@@ -1,5 +1,6 @@
 {
   "title": "额外单元2：智能体的可观测性与评估",
+  "description": "在这个笔记本中，我们将学习如何监控我们智能体的内部步骤（痕迹） 和评估其性能使用开源的可观测性工具。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "87c3a288adfcc882c00d1789f1a9965b8a808b680c0f46bce8d4c6b0935f7fcf",
   "sourcePath": "units/en/bonus-unit2/monitoring-and-evaluating-agents-notebook.mdx",

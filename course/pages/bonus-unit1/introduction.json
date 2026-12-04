@@ -1,5 +1,6 @@
 {
   "title": "简介",
+  "description": "学习如何微调大语言模型，让模型生成可用于调用函数的参数和结构。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "3210c1eed981f31c864b98396aa2bb02aca6f7e84239e8c2d31268dc8561f15a",
   "sourcePath": "units/en/bonus-unit1/introduction.mdx",

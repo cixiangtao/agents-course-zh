@@ -1,5 +1,6 @@
 {
   "title": "什么是 LangGraph ?",
+  "description": "LangGraph 是由某机构开发的框架。 LangChain 管理集成大型语言模型的应用程序的控制流程. LangChain提供了一个标准接口，用于与模型和其他组件进行交互，适用于检索、大语言模型调用和工具调用。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "545b4c1fdb372954676b8ad5b5e5bf2f7246c699fbd16577c8dedc83c7a9537b",
   "sourcePath": "units/en/unit2/langgraph/when_to_use_langgraph.mdx",

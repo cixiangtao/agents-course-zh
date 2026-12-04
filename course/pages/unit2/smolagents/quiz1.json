@@ -1,5 +1,6 @@
 {
   "title": "小测验（未评分）",
+  "description": "让我们来测试一下你对…的理解。 smolagents 来个快速测验吧！记住，自我测试有助于巩固学习，并帮助我们发现需要复习的环节。 这是一个可选的测验，不会进行评分。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "9966d939c57221157cec41b186bb598372ec3b9ea01e1879068fe30e4b64b9a0",
   "sourcePath": "units/en/unit2/smolagents/quiz1.mdx",

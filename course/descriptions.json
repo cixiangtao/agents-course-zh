@@ -1,0 +1,15 @@
+{
+  "unit0/introduction": "Hugging Face 智能体课程导读。了解课程大纲、动手练习和结业项目，选择适合自己的学习方式。",
+  "unit1/introduction": "了解智能体如何使用大语言模型、调用工具并根据结果决定下一步，再用 smolagents 构建第一个智能体。",
+  "unit1/what-are-agents": "什么是 AI 智能体？通过智能体 Alfred 的例子，了解它如何借助模型和工具与环境交互，以及常见应用场景。",
+  "unit1/tools": "了解 AI 智能体怎样调用工具，工具如何声明用途、输入与输出，以及如何把普通函数接入智能体。",
+  "unit2/introduction": "了解 Hugging Face 智能体课程介绍的三种开发框架：smolagents、LlamaIndex 和 LangGraph。",
+  "unit2/smolagents/introduction": "使用 Hugging Face 的轻量框架 smolagents 构建智能体，学习代码智能体、工具调用和检索等实践。",
+  "unit2/llama-index/introduction": "了解如何用 LlamaIndex 的索引、工具与工作流构建能够查询数据的大语言模型智能体。",
+  "unit2/langgraph/introduction": "认识 LangGraph，并学习如何用图组织与协调大语言模型应用和智能体工作流。",
+  "unit3/agentic-rag/introduction": "通过宴会助手 Alfred 的案例学习 Agentic RAG，使用课程中的开发框架构建能检索宾客资料并回答问题的智能体。",
+  "unit4/introduction": "进入 Hugging Face 智能体课程的结业项目，构建智能体并用 GAIA 基准测试评估结果。",
+  "bonus-unit1/introduction": "学习如何微调大语言模型，让模型生成可用于调用函数的参数和结构。",
+  "bonus-unit2/introduction": "了解智能体的可观测性与评估，包括如何记录运行过程、分析指标和验证智能体表现。",
+  "bonus-unit3/introduction": "以宝可梦对战为例，探索游戏智能体如何观察环境、选择行动并参与对战。"
+}

@@ -1,5 +1,6 @@
 {
   "title": "小测验（未评分）",
+  "description": "是时候测试你对…的理解了。 代码智能体, 工具调用智能体，以及工具这部分内容。这个测验是可选的，不会进行评分。 以下哪项陈述最能描述这两种定义工具的方法之间的区别？",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "156aadf8184aa163ecd8f2dd3be5e32d8a5e50297f085b897d93b1630be73d9e",
   "sourcePath": "units/en/unit2/smolagents/quiz2.mdx",

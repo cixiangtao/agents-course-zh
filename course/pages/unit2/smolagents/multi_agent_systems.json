@@ -1,5 +1,6 @@
 {
   "title": "多智能体系统",
+  "description": "多智能体系统使得专门化的智能体用于协作完成复杂任务提高模块化、可扩展性和鲁棒性。不是依赖单个智能体来完成任务，而是将任务分配给具有不同能力的智能体来完成。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "5034c7a0df8a4325fc0e7691921e6fbcbaac8eb2940c879792ff8ab047817404",
   "sourcePath": "units/en/unit2/smolagents/multi_agent_systems.mdx",

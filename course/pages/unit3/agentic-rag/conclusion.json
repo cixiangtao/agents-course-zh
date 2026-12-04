@@ -1,5 +1,6 @@
 {
   "title": "小结",
+  "description": "在本单元中，我们学习了如何创建一个智能体RAG系统，以帮助我们的友好邻居智能体阿尔弗雷德准备并管理一场盛大的晚宴。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "a8a1d4cbd7751377dec2307d47e87ef9149989ffc4369a541c3dbecaab1bdc3d",
   "sourcePath": "units/en/unit3/agentic-rag/conclusion.mdx",

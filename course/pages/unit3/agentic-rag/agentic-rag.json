@@ -1,5 +1,6 @@
 {
   "title": "智能体检索增强生成（RAG）",
+  "description": "在本单元中，我们将探讨如何利用智能体技术来帮助阿尔弗雷德为这场精彩的庆典做好准备。 大型语言模型在庞大的数据上进行训练，以学习通用知识。然而，这些智能体的世界知识模型所掌握的信息可能并不总是相关且是最新的。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "aec0d326637c37a73871c1ee034ccae2529844c6ab029e1e97430f5a7e8c1713",
   "sourcePath": "units/en/unit3/agentic-rag/agentic-rag.mdx",

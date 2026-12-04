@@ -1,5 +1,6 @@
 {
   "title": "什么是智能体？",
+  "description": "什么是 AI 智能体？通过智能体 Alfred 的例子，了解它如何借助模型和工具与环境交互，以及常见应用场景。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "7b40365e7f037ae8dbc6d94fb570ff92a43d038a489824b91e06105d2a17e3d7",
   "sourcePath": "units/en/unit1/what-are-agents.mdx",

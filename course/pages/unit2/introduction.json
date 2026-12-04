@@ -1,5 +1,6 @@
 {
   "title": "智能体框架介绍",
+  "description": "了解 Hugging Face 智能体课程介绍的三种开发框架：smolagents、LlamaIndex 和 LangGraph。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "dadb19bc0617472e5c72e885f4d1367565dcbe08598c7bb675acc5a8acc82223",
   "sourcePath": "units/en/unit2/introduction.mdx",

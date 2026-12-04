@@ -1,5 +1,6 @@
 {
   "title": "文档分析图",
+  "description": "阿尔弗雷德随时为您服务。作为韦恩先生的可靠管家，我有幸记录下我是如何协助韦恩先生处理各种文档工作的。在他忙于夜间活动的时候，我会确保他所有的文件、培训计划以及营养计划都得到妥善的分析和整理。 在离开之前，他留下了一张写有本周训练计划的纸条。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "a12ea8e7a32a0148cc337748c838ad47b7895f1ee6989c16166f10de7806eef5",
   "sourcePath": "units/en/unit2/langgraph/document_analysis_agent.mdx",

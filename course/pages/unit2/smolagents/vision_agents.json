@@ -1,5 +1,6 @@
 {
   "title": "使用 smolagents的视觉智能体",
+  "description": "为智能体提供视觉能力对于解决超出文本处理的任务至关重要。许多现实世界中的挑战，如网页浏览或文档理解，都需要分析丰富的视觉内容。幸运的是， smolagents 为视觉语言模型提供内置支持，使智能体能够有效处理和解译图像。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "9d60a1bab8652e7d73768b3fcffe91950ca86f93762703a6eb22326c7f204514",
   "sourcePath": "units/en/unit2/smolagents/vision_agents.mdx",

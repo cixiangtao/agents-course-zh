@@ -1,5 +1,6 @@
 {
   "title": "构建使用代码的智能体",
+  "description": "代码智能体是默认的智能体类型。 smolagents它们生成Python工具调用来执行操作，从而实现高效、富有表现力且准确的操作表示。 他们的精简方法减少了所需操作的数量，简化了复杂操作，并使得现有代码函数的重用成为可能。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "7a1980791d0305646dfff325736ca63ba1785f1ee5654fac0fd3aa71f91a558d",
   "sourcePath": "units/en/unit2/smolagents/code_agents.mdx",

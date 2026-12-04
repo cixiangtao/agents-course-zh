@@ -73,6 +73,7 @@ class IncrementalSyncTest(unittest.TestCase):
                 self.assertIn('print("unchanged")', page["html"])
                 self.assertIn("正确", page["html"])
                 self.assertIn("old-anchor", page["html"])
+                self.assertEqual(page["description"], "译Read this.")
                 self.assertEqual(
                     json.loads((out / "navigation.json").read_text())[0]["items"][0][
                         "slug"

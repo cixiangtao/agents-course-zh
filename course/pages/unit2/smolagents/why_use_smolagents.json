@@ -1,5 +1,6 @@
 {
   "title": "为何使用 smolagents",
+  "description": "在本模块中，我们将探讨使用智能体的优缺点。 smolagents帮助您做出明智的决策，以确定这是否是适合您需求的框架。 smolagents 是一个简单而强大的构建智能体框架。它为大型语言模型提供了智能体与现实世界进行交互，例如搜索或生成图像。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "da22aaf470ea8507981ef099d189466f362eadc11c813308b7ede8586caf5ad4",
   "sourcePath": "units/en/unit2/smolagents/why_use_smolagents.mdx",

@@ -1,5 +1,6 @@
 {
   "title": "将操作编写为代码片段或 JSON 字符串",
+  "description": "工具调用智能体是第二种可用的智能体类型。 smolagents与使用Python代码片段的Code Agents不同，这些智能体使用大语言模型的内置工具调用功能以生成工具调用 JSON结构这是 OpenAI、Anthropic 以及许多其他提供商所…",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "c9508a2d390305d769a93cdf06a70a7fe3cb62c336f2530760fce9497d0f2e20",
   "sourcePath": "units/en/unit2/smolagents/tool_calling_agents.mdx",

@@ -1,5 +1,6 @@
 {
   "title": "欢迎来到最后一个单元",
+  "description": "进入 Hugging Face 智能体课程的结业项目，构建智能体并用 GAIA 基准测试评估结果。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "2c84ecfd1ca3b95ca2939d1ba13d74d5089ca43bd9a08aefaffe88b01da35014",
   "sourcePath": "units/en/unit4/introduction.mdx",

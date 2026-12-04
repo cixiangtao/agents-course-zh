@@ -1,5 +1,6 @@
 {
   "title": "小测验（未评分）",
+  "description": "到目前为止，我们已经讨论了 LlamaIndex 中使用的关键组件和工具。 现在是时候做一个简短的测验了，因为自我测试这是学习和的最佳方式避免能力的错觉这将帮助你找到在这里，你需要巩固你的知识. 这是一个可选的测验，不会进行评分。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "c094a08132f159427a9f6fc910cf443e06814d7e5af597404b772b8f227b4bbf",
   "sourcePath": "units/en/unit2/llama-index/quiz1.mdx",

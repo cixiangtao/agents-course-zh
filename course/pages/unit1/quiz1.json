@@ -1,5 +1,6 @@
 {
   "title": "快速测验1",
+  "description": "以下哪一项最能描述智能体？ 为什么智能体在采取行动之前需要计划？",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "28837a5ad68107986f8852b6867830213b8a60bcf201fa24879c3fa6487f4486",
   "sourcePath": "units/en/unit1/quiz1.mdx",

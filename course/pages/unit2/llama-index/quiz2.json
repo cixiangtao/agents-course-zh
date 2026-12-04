@@ -1,5 +1,6 @@
 {
   "title": "快速自我检查（未评分）",
+  "description": "什么？！又是一场测验？我们明白的，我们明白的……😅 但这个简短的、无需评分的测验还是来了。 帮助你巩固刚刚学到的关键概念. 此测验涵盖了智能体的工作流程和交互——这是构建高效AI智能体的重要组成部分。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "a5a7a7e929ca376496a7df51a2f88370c27122c3ea16bdb541f4fb107ceee5ec",
   "sourcePath": "units/en/unit2/llama-index/quiz2.mdx",

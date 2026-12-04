@@ -1,5 +1,6 @@
 {
   "title": "小结",
+  "description": "如果你已经走到了这里，恭喜你！🥳 你已经成功构建了自己的 Pokémon 战斗智能体！⚔️🎮 你已经掌握了基础知识智能体工作流程，连接了一个 LLM 将其部署到一个游戏环境中，并让一个智能体准备好应对战斗中的挑战。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "8d3a9918add89403232d12ac3b35892f9e0e3edec2aa88145c25c1f2d497222f",
   "sourcePath": "units/en/bonus-unit3/conclusion.mdx",

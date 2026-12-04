@@ -1,5 +1,6 @@
 {
   "title": "简介",
+  "description": "以宝可梦对战为例，探索游戏智能体如何观察环境、选择行动并参与对战。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "1e3cfb374d1b8c5cb7cf156e8aa97afa42ee1e252cfe28a590a1a02d450f4fe3",
   "sourcePath": "units/en/bonus-unit3/introduction.mdx",

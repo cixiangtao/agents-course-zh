@@ -1,5 +1,6 @@
 {
   "title": "在游戏中使用大型语言模型的现状",
+  "description": "为了让您了解该领域取得的进展，让我们来查看三个技术演示和一个已发布的游戏，这些演示和游戏展示了在游戏中使用大型语言模型的效果。 在 GDC 2024 上亮相， 隐蔽协议这是一个技术演示，让你置身于私家侦探的视角中。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "dfbdb209eaf313ee9f59ff44c39526966139d0f5d8cb053559b2cec57f56f7c8",
   "sourcePath": "units/en/bonus-unit3/state-of-art.mdx",

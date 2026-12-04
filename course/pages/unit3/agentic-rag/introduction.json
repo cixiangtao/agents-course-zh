@@ -1,5 +1,6 @@
 {
   "title": "智能体在用例中的使用介绍",
+  "description": "通过宴会助手 Alfred 的案例学习 Agentic RAG，使用课程中的开发框架构建能检索宾客资料并回答问题的智能体。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "a68f38b36280ecdb4403b764086551212c916b350ec69b571cc84920b42bb8f5",
   "sourcePath": "units/en/unit3/agentic-rag/introduction.mdx",

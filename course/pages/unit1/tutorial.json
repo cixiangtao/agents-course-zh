@@ -1,5 +1,6 @@
 {
   "title": "让我们使用 smolagents 创建我们的第一个智能体。",
+  "description": "在上一节中，我们学习了如何使用 Python 代码从零开始创建智能体，并且我们看到了这个过程有多繁琐幸运的是，许多智能体库通过简化这项工作来实现这一点。 为您处理大部分繁琐工作.",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "b8193112f797b6a7fe76493119471a519c3b2677a631940275492d808d4ad317",
   "sourcePath": "units/en/unit1/tutorial.mdx",

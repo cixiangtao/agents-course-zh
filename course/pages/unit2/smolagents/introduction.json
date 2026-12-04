@@ -1,5 +1,6 @@
 {
   "title": "简介 smolagents",
+  "description": "使用 Hugging Face 的轻量框架 smolagents 构建智能体，学习代码智能体、工具调用和检索等实践。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "bd46c80b5cd81442416d9b7a1fc0703b1b3fbdf9681b8854d7e51ff26b226d74",
   "sourcePath": "units/en/unit2/smolagents/introduction.mdx",

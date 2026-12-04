@@ -1,5 +1,6 @@
 {
   "title": "构建智能体式RAG系统",
+  "description": "检索增强生成（RAG）系统结合了数据检索和生成模型的能力，以提供具有上下文意识的响应。例如，用户的查询被传递给搜索引擎，检索到的结果与查询一起传递给模型。模型然后根据查询和检索到的信息生成响应。",
   "revision": "cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a",
   "sourceHash": "ee656233bf2ba80cc17908c987bb418a8924af828d8b05d82caa9ec2ff4d5aab",
   "sourcePath": "units/en/unit2/smolagents/retrieval_agents.mdx",

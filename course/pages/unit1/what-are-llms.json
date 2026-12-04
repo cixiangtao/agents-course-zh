@@ -1,5 +1,6 @@
 {
   "title": "什么是大型语言模型？",
+  "description": "在前一节中，我们了解到每个智能体都需要智能体本质上的AI模型而且，智能体是这种用途中最常见的AI模型类型。 现在我们将了解什么是大型语言模型，以及它们如何为智能体提供支持。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "062d77a902df83c60286cca05be73671b48839d059a645faebf577c3ab31f270",
   "sourcePath": "units/en/unit1/what-are-llms.mdx",

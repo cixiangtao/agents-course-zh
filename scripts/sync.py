@@ -40,6 +40,31 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
 
+def describe_chapter(soup, title, unit_title):
+    paragraphs = []
+    for paragraph in soup.find_all("p", recursive=False):
+        text = " ".join(paragraph.get_text().split())
+        text = re.sub(
+            r"(?<=[\u3400-\u9fff]) (?=[\u3400-\u9fff。！？、，；：])", "", text
+        )
+        link = paragraph.find("a")
+        if text and (
+            link is None or paragraph.get_text(strip=True) != link.get_text(strip=True)
+        ):
+            paragraphs.append(text)
+    if not paragraphs:
+        return f"{unit_title} · {title}。Hugging Face 智能体课程简体中文译文。"
+
+    excerpt = " ".join(paragraphs[:2])
+    limit = 125
+    if len(excerpt) <= limit and not excerpt.endswith(("：", ":")):
+        return excerpt
+    endings = list(re.finditer(r"[。！？!?]|\.(?=\s|$)", excerpt[:limit]))
+    if endings and endings[-1].end() >= 40:
+        return excerpt[: endings[-1].end()]
+    return excerpt[: limit - 1].rstrip(" ：:") + "…"
+
+
 def sync(upstream, target):
     base = upstream / "units/en"
     if git(upstream, "status", "--porcelain", "--", "units/en"):
@@ -48,6 +73,7 @@ def sync(upstream, target):
     tree = git(upstream, "rev-parse", "HEAD:units/en")
     toc = yaml.safe_load((base / "_toctree.yml").read_text())
     reviewed_blocks = read_json(target / "reviewed-blocks.json", {})
+    descriptions = read_json(target / "descriptions.json", {})
     pages = {}
     names = set()
     for group in toc:
@@ -92,6 +118,7 @@ def sync(upstream, target):
                 hashlib.sha256(source.encode()).hexdigest(),
                 entry["title"],
                 source_path,
+                group["title"],
             )
 
     memory_file = target / "memory.json"
@@ -115,7 +142,7 @@ def sync(upstream, target):
         ),
     )
 
-    for slug, (soup, digest, nav_title, source_path) in pages.items():
+    for slug, (soup, digest, nav_title, source_path, unit_title) in pages.items():
         path = target / "pages" / (slug + ".json")
         previous = read_json(path, {})
         source_rev = (
@@ -149,6 +176,8 @@ def sync(upstream, target):
             path,
             {
                 "title": title,
+                "description": descriptions.get(slug)
+                or describe_chapter(soup, title, memory.get(unit_title, unit_title)),
                 "revision": source_rev,
                 "sourceHash": digest,
                 "sourcePath": source_path,

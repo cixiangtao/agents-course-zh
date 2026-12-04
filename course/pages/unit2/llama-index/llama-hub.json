@@ -1,5 +1,6 @@
 {
   "title": "LlamaHub简介",
+  "description": "LlamaHub是一个包含数百种集成、智能体和工具的注册表，你可以在LlamaIndex中使用它们。 在本课程中，我们将使用多种集成方式，因此我们先来看看 LlamaHub 以及它如何帮助我们。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "b52d62fe8a0f4d97af2af5ae3e42cbf05c2aa4af72dcd92ba2db86471b89dbc2",
   "sourcePath": "units/en/unit2/llama-index/llama-hub.mdx",

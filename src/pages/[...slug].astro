@@ -1,20 +1,51 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import groups from '../../course/navigation.json';
+
+type CoursePage = {
+  title: string;
+  description?: string;
+  revision: string;
+  sourcePath: string;
+  headings: MarkdownHeading[];
+  html: string;
+};
 
 export function getStaticPaths() {
-  const pages = import.meta.glob('../../course/pages/**/*.json', { eager: true, import: 'default' });
-  return Object.entries(pages).map(([path, page]) => ({
-    params: { slug: path.slice('../../course/pages/'.length, -'.json'.length) },
-    props: { page },
-  }));
+  const pages = import.meta.glob<CoursePage>('../../course/pages/**/*.json', { eager: true, import: 'default' });
+  const titles = new Map<string, number>();
+  for (const page of Object.values(pages)) {
+    titles.set(page.title, (titles.get(page.title) ?? 0) + 1);
+  }
+  const labels = new Map(groups.flatMap(({ label, items }) =>
+    items.map((item) => [item.slug, `${label} · ${item.label}`] as const)
+  ));
+  return Object.entries(pages).map(([path, page]) => {
+    const slug = path.slice('../../course/pages/'.length, -'.json'.length);
+    const seoTitle = (titles.get(page.title) ?? 0) > 1 ? labels.get(slug) ?? page.title : page.title;
+    return { params: { slug }, props: { page, seoTitle } };
+  });
 }
 
-const { page } = Astro.props;
+const { page, seoTitle } = Astro.props;
+const documentTitle = seoTitle.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const source = 'https://github.com/huggingface/agents-course/blob/' + page.revision +
   '/' + page.sourcePath;
 ---
 <StarlightPage
-  frontmatter={{ title: page.title, tableOfContents: page.headings.length ? undefined : false }}
+  frontmatter={{
+    title: page.title,
+    tableOfContents: page.headings.length ? undefined : false,
+    head: [
+      { tag: 'title', content: `${documentTitle} | Hugging Face 智能体课程` },
+      { tag: 'meta', attrs: { property: 'og:title', content: seoTitle } },
+      ...(page.description ? [
+        { tag: 'meta' as const, attrs: { name: 'description', content: page.description } },
+        { tag: 'meta' as const, attrs: { property: 'og:description', content: page.description } },
+      ] : []),
+    ],
+  }}
   headings={page.headings}
 >
   <article class="course-text" set:html={page.html} />

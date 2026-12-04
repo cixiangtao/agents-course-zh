@@ -1,5 +1,6 @@
 {
   "title": "动作：使智能体能够与其环境进行交互。",
+  "description": "行动是指智能体所采取的具体步骤。 AI智能体开始与其环境进行交互。. 无论是浏览网页获取信息，还是控制物理设备，每一个动作都是智能体执行的有意识的操作。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "118144fc8d8673bf2488e8ca96602cf39b74da53de33a92062ab5ef7e9912eb2",
   "sourcePath": "units/en/unit1/actions.mdx",

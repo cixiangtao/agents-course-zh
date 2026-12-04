@@ -1,5 +1,6 @@
 {
   "title": "在 LlamaIndex 中使用智能体",
+  "description": "还记得之前提到的智能体吗？他是个乐于助人的管家。现在，既然我们了解了 LlamaIndex 中可用的工具，我们就可以为阿尔弗雷德增添新的功能，让他更好地为我们服务。 但在我们继续之前，让我们先回顾一下是什么让像阿尔弗雷德这样的智能体能够运转。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "c9700df956bb0b07bf93229bd334b6ea37753c68647b7013d24f2b57921ab5e2",
   "sourcePath": "units/en/unit2/llama-index/agents.mdx",

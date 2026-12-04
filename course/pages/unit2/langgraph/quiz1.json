@@ -1,5 +1,6 @@
 {
   "title": "测试你对 LangGraph的理解",
+  "description": "让我们来测试一下你对…的理解。 LangGraph 来个快速小测验吧！这将有助于巩固我们迄今为止所涵盖的关键概念。 这是一个可选的测验，不会进行评分。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "5d256707b01e28fcd6f5ab29808ec202fd49c326751c7432f2dd0fbc6ca13be8",
   "sourcePath": "units/en/unit2/langgraph/quiz1.mdx",

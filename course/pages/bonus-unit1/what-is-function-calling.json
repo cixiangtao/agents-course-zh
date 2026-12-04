@@ -1,5 +1,6 @@
 {
   "title": "什么是函数调用？",
+  "description": "函数调用是一种智能体在其环境中采取行动的途径这是第一次在 GPT-4 中引入，并且后来在其他模型中也被复现了。 就像智能体的工具一样，函数调用让模型具备了这样的能力。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "ac663683ec8a5db5639f640fc0821bf25d4b96fe934e12c322e252f1af077ce1",
   "sourcePath": "units/en/bonus-unit1/what-is-function-calling.mdx",

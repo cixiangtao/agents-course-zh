@@ -1,5 +1,6 @@
 {
   "title": "创建用于宾客故事的中文摘要生成工具",
+  "description": "智能体阿尔弗雷德正在为这个世纪最盛大的庆典做准备。为了确保活动的顺利进行，阿尔弗雷德需要快速获取每位宾客的最新信息。让我们通过创建一个基于我们自定义数据集的自定义检索增强生成工具来帮助阿尔弗雷德。",
   "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
   "sourceHash": "39e77c197d0a2a20b2ae394ccbc6f6e2a1db787d8d63543c239c235fe1fdd76a",
   "sourcePath": "units/en/unit3/agentic-rag/invitees.mdx",
