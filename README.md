@@ -14,14 +14,14 @@ GitHub Actions 每 15 分钟检查一次上游 `main` 分支的 `units/en/` 目�
 
 ## 本地预览
 
-使用 Node.js 24，在仓库根目录运行以下命令。
+使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，在仓库根目录运行以下命令。
 
 ```sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-打开终端显示的本地地址，站点路径为 `/agents-course-zh/`。运行 `npm run build` 构建静态站点，运行 `python3 scripts/verify.py` 验证每个章节、站内链接、锚点及搜索资源。
+打开终端显示的本地地址，站点路径为 `/agents-course-zh/`。运行 `pnpm build` 构建静态站点，运行 `python3 scripts/verify.py` 验证每个章节、站内链接、锚点及搜索资源。
 
 ## 本地同步
 
@@ -34,7 +34,7 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/huggingface/a
 git -C .upstream sparse-checkout set units/en
 bash scripts/start-translator.sh
 .venv/bin/python scripts/sync.py .upstream
-npm run build
+pnpm build
 .venv/bin/python scripts/verify.py
 ```
 
