@@ -1,0 +1,71 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import groups from '../../course/navigation.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="course-catalog not-content" aria-labelledby="course-catalog-title">
+  <h2 id="course-catalog-title">课程目录</h2>
+  <ul role="list">
+    {groups.map(({ label, items }) => (
+      <li>
+        <a href={`${base}/${items[0].slug}/`}>
+          <span>{label}</span>
+          <Icon name="right-arrow" size="1rem" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .course-catalog {
+    margin-block: 2rem 1rem;
+  }
+
+  h2 {
+    color: var(--sl-color-white);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-block-end: 0.85rem;
+  }
+
+  ul {
+    display: grid;
+    column-gap: 2rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    border-block-start: 1px solid var(--course-border);
+  }
+
+  a {
+    align-items: center;
+    color: var(--sl-color-gray-2);
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.3rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--sl-color-text-accent);
+    background: var(--course-surface);
+  }
+
+  a :global(svg) {
+    color: var(--sl-color-text-accent);
+    flex: none;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
