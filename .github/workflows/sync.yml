@@ -1,0 +1,117 @@
+name: Sync English course
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      verify_engine:
+        description: 'Also run a live translation smoke test'
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: course-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      revision: ${{ steps.check.outputs.revision }}
+      changed: ${{ steps.check.outputs.changed }}
+      unpublished: ${{ steps.check.outputs.unpublished }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(gh api repos/huggingface/agents-course/commits/main --jq .sha)
+          tree=$(gh api "repos/huggingface/agents-course/contents/units?ref=$revision" --jq '.[] | select(.name=="en").sha')
+          [[ "$tree" =~ ^[a-f0-9]{40}$ ]]
+          current=$(jq -r .englishTree course/state.json)
+          published=$(curl -fsSL --retry 2 "https://cixiangtao.github.io/agents-course-zh/site-revision.txt?run=$GITHUB_RUN_ID" || true)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [[ "$tree" != "$current" ]]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+          if [[ "$published" != "$(git rev-parse HEAD)" ]]; then echo 'unpublished=true' >> "$GITHUB_OUTPUT"; fi
+
+  translate:
+    needs: check
+    if: needs.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/checkout@v7
+        with:
+          repository: huggingface/agents-course
+          ref: ${{ needs.check.outputs.revision }}
+          path: .upstream
+          sparse-checkout: units/en
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python -m unittest discover -s scripts
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ${{ runner.temp }}/agents-course-translator/*.gguf
+            ${{ runner.temp }}/agents-course-translator/*.tar.gz
+          key: course-translator-linux-b12977-hymt-265b2e6
+      - run: bash scripts/start-translator.sh
+      - if: inputs.verify_engine == true
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from translation import translate_one
+          source = 'An agent uses tools to interact with its environment.'
+          _, output = translate_one(source)
+          assert '工具' in output, output
+          print(output)
+          PY
+      - run: python scripts/sync.py .upstream
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build && python scripts/verify.py
+      - name: Save validated translations
+        id: commit
+        run: |
+          git add -- course
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'docs(course): 同步英文上游及增量译文'
+            git push origin HEAD:main
+            echo 'updated=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: [check, translate]
+    if: >-
+      always() && needs.check.result == 'success' &&
+      (needs.translate.result == 'success' || needs.translate.result == 'skipped') &&
+      (needs.check.outputs.unpublished == 'true' || needs.translate.outputs.updated == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -1,0 +1,26 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+export function getStaticPaths() {
+  const pages = import.meta.glob('../../course/pages/**/*.json', { eager: true, import: 'default' });
+  return Object.entries(pages).map(([path, page]) => ({
+    params: { slug: path.slice('../../course/pages/'.length, -'.json'.length) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const source = 'https://github.com/huggingface/agents-course/blob/' + page.revision +
+  '/' + page.sourcePath;
+---
+<StarlightPage frontmatter={{ title: page.title }} headings={page.headings}>
+  <article class="course-text" set:html={page.html} />
+  <footer><a href={source}>查看本页对应的英文原文</a> · Hugging Face Agents Course · Apache-2.0</footer>
+</StarlightPage>
+
+<style is:global>
+  .course-text pre { overflow-x: auto; padding: 1rem; }
+  .course-text iframe { width: 100%; min-height: 22rem; border: 0; }
+  .course-text img { max-width: 100%; height: auto; }
+  .course-text details > summary { cursor: pointer; }
+</style>

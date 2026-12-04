@@ -1,0 +1,19 @@
+{
+  "title": "单元1测验",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "78c96653993d824b2b10f78cbda5db29d0bf8131ad88c9914e0f01ac675ec2b4",
+  "sourcePath": "units/en/unit1/final-quiz.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "quiz",
+      "text": "测验"
+    },
+    {
+      "depth": 2,
+      "slug": "certificate",
+      "text": "证书"
+    }
+  ],
+  "html": "<span id=\"unit-1-quiz\"></span>\n<img alt=\"单元1 规划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/whiteboard-unit1sub4DONE.jpg\"/>\n<p>完成第一个单元的学习做得很好！让我们来测试一下你对迄今为止所涵盖的关键概念的理解。</p>\n<p>完成测验后，请继续前往下一节以获取证书。</p>\n<p>祝你好运！</p>\n<h2 id=\"quiz\">测验</h2>\n<p>这是一款互动测验。该测验在 Hugging Face Hub 的界面上呈现。它将通过一系列选择题来测试你对本单元关键概念的理解程度。完成测验后，你将能够查看自己的得分以及正确答案的分布情况。</p>\n<p>重要的一点： <strong>提交完成后请务必点击“提交”，否则您的考试分数将不会被保存！</strong></p>\n<iframe loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-presentation\" src=\"https://agents-course-unit-1-quiz.hf.space\" title=\"课程互动内容\"></iframe>\n<p>您还可以访问该测验 👉 <a href=\"https://huggingface.co/spaces/agents-course/unit_1_quiz\" rel=\"noopener noreferrer\">这里</a></p>\n<h2 id=\"certificate\">证书</h2>\n<p>现在你已经成功通过了测验， <strong>你可以获得你的证书 🎓</strong></p>\n<p>完成测验后，你将获得本单元的结业证书。你可以下载并分享此证书，以展示你在课程中的学习成果。</p>\n<img alt=\"单元1 规划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/whiteboard-unit1sub5DONE.jpg\"/>\n<p>一旦您收到证书，就可以将其添加到您的 LinkedIn 🧑‍💼 或在 X、Bluesky 等平台上分享。 <strong>我们将感到非常自豪，如果您能提及 @huggingface，我们将非常高兴地向您表示祝贺。</strong>! 🤗</p>\n"
+}

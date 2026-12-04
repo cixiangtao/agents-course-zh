@@ -1,0 +1,59 @@
+{
+  "title": "AI智能体可观测性与评估",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "086d0b3e70dcc5aceb18a1089e229ba92f42b2d37f8c33ce5d0eb8ccc912095f",
+  "sourcePath": "units/en/bonus-unit2/what-is-agent-observability-and-evaluation.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "what-is-observability",
+      "text": "🔎 什么是可观测性？"
+    },
+    {
+      "depth": 2,
+      "slug": "why-agent-observability-matters",
+      "text": "🔭 为什么智能体的可观测性很重要"
+    },
+    {
+      "depth": 2,
+      "slug": "observability-tools",
+      "text": "🔨 可观测性工具"
+    },
+    {
+      "depth": 2,
+      "slug": "traces-and-spans",
+      "text": "🔬追踪与范围分析"
+    },
+    {
+      "depth": 2,
+      "slug": "key-metrics-to-monitor",
+      "text": "📊 需要监控的关键指标"
+    },
+    {
+      "depth": 2,
+      "slug": "evaluating-ai-agents",
+      "text": "👍 评估智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "offline-evaluation",
+      "text": "🥷 离线评估"
+    },
+    {
+      "depth": 3,
+      "slug": "online-evaluation",
+      "text": "🔄 在线评估"
+    },
+    {
+      "depth": 3,
+      "slug": "combining-the-two",
+      "text": "🤝 将两者结合起来"
+    },
+    {
+      "depth": 2,
+      "slug": "lets-see-how-this-works-in-practice",
+      "text": "🧑‍💻 让我们看看这在实践中是如何运作的。"
+    }
+  ],
+  "html": "<span id=\"ai-agent-observability-and-evaluation\"></span>\n<h2 id=\"what-is-observability\">🔎 什么是可观测性？</h2>\n<p>可观测性是指通过观察日志、指标和跟踪等外部信号，了解智能体内部发生的情况。对于智能体而言，这意味着跟踪操作、工具使用、模型调用以及对响应的处理，以调试并提升智能体的性能。</p>\n<p><img alt=\"可观测性仪表板\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/langfuse-dashboard.png\"/></p>\n<h2 id=\"why-agent-observability-matters\">🔭 为什么智能体的可观测性很重要</h2>\n<p>如果没有可观测性，智能体就变成了“黑箱”。可观测性工具使智能体变得透明，从而能够：</p>\n<ul>\n<li>理解成本和准确性的权衡</li>\n<li>测量延迟</li>\n<li>检测有害语言与提示注入</li>\n<li>监控用户反馈</li>\n</ul>\n<p>换句话说，这会让你的演示智能体准备好投入生产使用！</p>\n<h2 id=\"observability-tools\">🔨 可观测性工具</h2>\n<p>智能体的常见可观测性工具包括像这样的平台。 <a href=\"https://langfuse.com\" rel=\"noopener noreferrer\">Langfuse</a> 和 <a href=\"https://www.arize.com\" rel=\"noopener noreferrer\">Arize</a>这些工具有助于收集详细的追踪数据，并提供仪表板以实时监控指标，从而轻松检测问题并优化性能。</p>\n<p>可观测性工具在功能和能力方面差异很大。有些工具是开源的，受益于庞大的社区，这些社区决定了它们的路线图和广泛的集成。此外，某些工具专注于LLMOps的特定方面——例如可观测性、评估或提示管理——而另一些工具则旨在覆盖整个LLMOps工作流程。我们鼓励您查阅不同工具的文档，选择适合您的解决方案。</p>\n<p>许多智能体框架，例如 <a href=\"https://huggingface.co/docs/smolagents/v1.12.0/en/index\" rel=\"noopener noreferrer\">smolagents</a> 使用 <a href=\"https://opentelemetry.io/docs/\" rel=\"noopener noreferrer\">OpenTelemetry</a> 将元数据暴露给可观测性工具的标准。此外，可观测性工具还构建了自定义工具，以便在快速发展的大型语言模型领域中实现更大的灵活性。您应该查看所使用工具的文档，以了解其支持的功能。</p>\n<h2 id=\"traces-and-spans\">🔬追踪与范围分析</h2>\n<p>可观测性工具通常将智能体的运行表示为轨迹和跨度。</p>\n<ul>\n<li><strong>痕迹</strong> 表示从开始到结束完整地完成一个智能体任务（如处理用户查询）。</li>\n<li><strong>Spans</strong> 是路径中的单个步骤（如调用语言模型或检索数据）。</li>\n</ul>\n<p><img alt=\"Langfuse中的智能体追踪示例\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/trace-tree.png\"/></p>\n<h2 id=\"key-metrics-to-monitor\">📊 需要监控的关键指标</h2>\n<p>以下是一些智能体常用的监控指标：</p>\n<p><strong>延迟：</strong> 智能体响应速度有多快？长时间的等待会对用户体验产生负面影响。您应该通过跟踪智能体的运行时间来测量任务的延迟以及各个步骤的延迟。例如，如果一个智能体需要20秒来完成所有模型调用，那么使用更快的模型或将模型调用并行执行可以加快其响应速度。</p>\n<p><strong>成本：</strong> 每次运行智能体所需的费用是多少？AI智能体依赖于按令牌计费的LLM调用，或者外部API调用。频繁使用工具或多次提示可能会迅速增加成本。例如，如果智能体为了略微提升质量而调用LLM五次，那么必须评估这种成本是否合理，或者是否可以减少调用次数或使用更便宜的模型。实时监控也有助于发现意外的成本激增情况（例如，由错误导致的过度API调用）。</p>\n<p><strong>请求错误：</strong> 智能体失败了有多少请求？这可能包括 API 错误或工具调用失败的情况。为了在生产环境中使智能体更能应对这些问题，您可以设置回退机制或重试机制。例如，如果 LLM 提供商 A 出现故障，您可以切换到 LLM 提供商 B 作为备用方案。</p>\n<p><strong>用户反馈：</strong> 实施直接用户评估可以提供有价值的见解。这可以包括明确的评分（👍赞/👎不赞成，⭐1-5星）或文本评论。持续的负面反馈应该引起你的注意，因为这是智能体未能按预期工作的迹象。</p>\n<p><strong>隐式用户反馈：</strong> 用户行为即使没有明确的评分也能提供间接反馈。这可能包括立即重新表述问题、重复提问或点击重试按钮。例如，如果你发现用户反复提出相同的问题，这表明智能体并没有按预期工作。</p>\n<p><strong>准确率：</strong> 智能体产生正确或理想的输出的频率是多少？准确率的定义各不相同（例如，问题解决的准确性、信息检索的准确率、用户满意度）。第一步是定义智能体的成功标准。可以通过自动化检查、评估分数或任务完成标签来跟踪准确率。例如，将痕迹标记为“成功”或“失败”。</p>\n<p><strong>自动化评估指标：</strong> 您还可以设置自动评估。例如，可以使用大型语言模型来评估智能体的输出，比如判断其是否有用、是否准确。此外，还有几款开源库可以帮助您评估智能体的不同方面。 <a href=\"https://docs.ragas.io/\" rel=\"noopener noreferrer\">RAGAS</a> 对于 RAG 智能体或 <a href=\"https://llm-guard.com/\" rel=\"noopener noreferrer\">LLM Guard</a> 检测有害语言或提示注入。</p>\n<p>在实践中，这些指标的结合能够最全面地反映智能体健康状况。在本章中 <a href=\"https://colab.research.google.com/#fileId=https://huggingface.co/agents-course/notebooks/blob/main/bonus-unit2/monitoring-and-evaluating-agents.ipynb\" rel=\"noopener noreferrer\">示例笔记本</a>我们将向您展示这些指标在真实案例中的表现，但在此之前，我们先来了解一个典型的评估工作流程是怎样的。</p>\n<h2 id=\"evaluating-ai-agents\">👍 评估智能体</h2>\n<p>可观测性为我们提供了指标，但评估则是分析这些数据（并进行测试）以确定智能体的表现以及如何改进它的过程。换句话说，一旦你有了这些追踪数据和指标，你该如何利用它们来评判智能体并做出决策呢？</p>\n<p>定期评估非常重要，因为人工智能智能体往往具有非确定性，并且可能会发生变化（通过更新或模型行为的漂移）。如果不进行评估，就无法知道你的“智能体”是否真正在很好地履行其职责，或者它是否已经退化了。</p>\n<p>智能体评估分为两类： <strong>在线评估</strong> 和 <strong>离线评估</strong>两者都很重要，而且它们可以互相补充。我们通常从离线评估开始，因为这是在部署任何智能体之前必须进行的必要步骤。</p>\n<h3 id=\"offline-evaluation\">🥷 离线评估</h3>\n<p><img alt=\"Langfuse中的数据集项\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/example-dataset.png\"/></p>\n<p>这涉及到在受控环境中评估智能体，通常使用测试数据集，而不是实时用户查询。我们使用经过筛选的数据集，在这些数据集中，我们知道预期的输出或正确行为是什么，然后在这些数据集上运行智能体。</p>\n<p>例如，如果你构建了一个数学应用题智能体，你可能会有一个 <a href=\"https://huggingface.co/datasets/gsm8k\" rel=\"noopener noreferrer\">测试数据集</a> 在100个已知答案的问题中。离线评估通常在开发过程中进行（并且可以是CI/CD流程的一部分），以检查改进情况或防止回归问题。其好处是 <strong>可重复执行，因此可以获得明确的准确性指标，因为你有真实数据作为参考。</strong>您还可以模拟用户查询，并将智能体的响应与理想答案进行比较，或者使用上述描述的自动化指标进行评估。</p>\n<p>离线评估的关键挑战在于确保测试数据集的完整性以及其相关性——智能体可能在固定的测试集上表现良好，但在实际生产中会遇到截然不同的查询。因此，应定期更新测试集，添加新的边缘案例和能够反映真实场景的示例。使用小型的“测试案例”和大型的评估集相结合是有用的：小型案例用于快速检查，而大型案例则用于评估更广泛的性能指标。</p>\n<h3 id=\"online-evaluation\">🔄 在线评估</h3>\n<p>这指的是在真实的现实环境中评估智能体，即在实际生产环境中使用。在线评估涉及监控智能体在真实用户交互中的表现，并持续分析结果。</p>\n<p>例如，您可以跟踪成功率、用户满意度评分或其他与实时流量相关的指标。在线评估的优势在于它可以 <strong>捕捉到在实验室环境中可能意想不到的情况</strong> – 您可以观察到智能体随时间的变化（如果智能体的有效性随着输入模式的变化而下降），并能够捕捉到那些不在测试数据中的意外查询或情况。这能够真实反映智能体在实际情况下的表现。</p>\n<p>在线评估通常涉及收集隐性和显性的用户反馈，如前所述，还可能进行影子测试或A/B测试（即同时运行新版本的智能体与旧版本进行对比）。挑战在于，要获得可靠的在线交互标签或评分可能相当困难——你可能需要依赖用户反馈或下游指标（比如用户是否点击了某个结果）。</p>\n<h3 id=\"combining-the-two\">🤝 将两者结合起来</h3>\n<p>在实践中，成功的 AI 智能体评估需要结合 <strong>在线</strong> 和 <strong>离线</strong> 方法。您可以运行常规的离线基准测试，以定量评估智能体在定义任务上的表现，并持续监控实际使用情况，以便发现基准测试未能捕捉到的问题。例如，离线测试可以检测到代码生成智能体在已知问题集上的成功率是否有所提高，而在线监控则可以提醒您，用户开始提出智能体难以处理的新类型的问题。结合这两种方法可以获得更全面的评估。</p>\n<p>实际上，许多团队采用一种循环模式： <em>离线评估 → 部署新的智能体版本 → 监控在线指标并收集新的失败案例 → 将这些案例添加到离线测试集中 → 迭代</em>通过这种方式，评估是持续进行的，并且效果不断改善。</p>\n<h2 id=\"lets-see-how-this-works-in-practice\">🧑‍💻 让我们看看这在实践中是如何运作的。</h2>\n<p>在下一节中，我们将看到如何使用可观测性工具来监控和评估我们的智能体。</p>\n"
+}

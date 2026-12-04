@@ -1,0 +1,34 @@
+{
+  "title": "入门：你的第一步 ⛵",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "69a786b0c9ca38a2ba4b99ef8c63eedf2ead68bb4b2612e5222b32d388d25f76",
+  "sourcePath": "units/en/unit0/onboarding.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "step-1-create-your-hugging-face-account",
+      "text": "步骤1：创建您的Hugging Face账户"
+    },
+    {
+      "depth": 3,
+      "slug": "step-2-join-our-discord-community",
+      "text": "步骤2：加入我们的Discord社区"
+    },
+    {
+      "depth": 3,
+      "slug": "step-3-follow-the-hugging-face-agent-course-organization",
+      "text": "步骤3：遵循Hugging Face智能体课程组织指南"
+    },
+    {
+      "depth": 3,
+      "slug": "step-4-spread-the-word-about-the-course",
+      "text": "步骤4：宣传该课程"
+    },
+    {
+      "depth": 3,
+      "slug": "step-5-running-models-locally-with-ollama-in-case-you-run-into-credit-limits",
+      "text": "步骤5：使用Ollama在本地运行模型（以防遇到信用额度限制）"
+    }
+  ],
+  "html": "<span id=\"onboarding-your-first-steps\"></span>\n<img alt=\"智能体加入时间\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/time-to-onboard.jpg\"/>\n<p>现在你已经掌握了所有细节，让我们开始吧！我们将要做四件事情：</p>\n<ol>\n<li><strong>创建您的 Hugging Face 账户</strong> 如果还没有完成</li>\n<li><strong>注册 Discord 并介绍自己</strong> （别害羞 🤗）</li>\n<li><strong>跟随 Hugging Face 智能体课程</strong> 在中心节点上</li>\n<li><strong>传播消息</strong> 关于课程</li>\n</ol>\n<h3 id=\"step-1-create-your-hugging-face-account\">步骤1：创建您的Hugging Face账户</h3>\n<p>如果您还没有创建Hugging Face账户，请进行创建。 <a href=\"https://huggingface.co/join\" rel=\"noopener noreferrer\">这里</a>.</p>\n<h3 id=\"step-2-join-our-discord-community\">步骤2：加入我们的Discord社区</h3>\n<p>👉🏻 加入我们的Discord服务器 <a href=\"https://discord.gg/UrrTSsSyjb\" rel=\"noopener noreferrer\">这里。</a></p>\n<p>当你加入时，记得自我介绍。 <code>#introduce-yourself</code>.</p>\n<p>访问 <code>courses</code> 处于通道下 <code>Hugging Face Hub</code> 针对所有与课程相关的问题和查询。</p>\n<p>如果您是第一次使用 Discord，我们编写了《Discord 101》文档，为您介绍了最佳实践。请查看该文档。 <a href=\"/agents-course-zh/unit0/discord101/\" rel=\"noopener noreferrer\">下一节</a>.</p>\n<h3 id=\"step-3-follow-the-hugging-face-agent-course-organization\">步骤3：遵循Hugging Face智能体课程组织指南</h3>\n<p>随时了解最新的课程资料、更新和公告。 <strong>通过遵循 Hugging Face 智能体课程组织方式</strong>.</p>\n<p>👉 开始 <a href=\"https://huggingface.co/agents-course\" rel=\"noopener noreferrer\">这里</a> 并点击 <strong>跟随</strong>.</p>\n<img alt=\"跟随\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/communication/hf_course_follow.gif\"/>\n<h3 id=\"step-4-spread-the-word-about-the-course\">步骤4：宣传该课程</h3>\n<p>请帮助我们让这门课程更加显眼！您可以通过两种方式来帮助我们：</p>\n<ol>\n<li>通过 ⭐ 表达你的支持 <a href=\"https://github.com/huggingface/agents-course\" rel=\"noopener noreferrer\">该课程的仓库</a>.</li>\n</ol>\n<img alt=\"Repo star\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/communication/please_star.gif\"/>\n<ol start=\"2\">\n<li>分享你的学习旅程：让他人参与进来 <strong>知道你在学习这门课程</strong>! 我们准备了一份插图，您可以在社交媒体帖子中使用。</li>\n</ol>\n<img src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/communication/share.png\"/>\n<p>您可以通过点击 👉 下载该图片。 <a href=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/communication/share.png?download=true\" rel=\"noopener noreferrer\">这里</a></p>\n<h3 id=\"step-5-running-models-locally-with-ollama-in-case-you-run-into-credit-limits\">步骤5：使用Ollama在本地运行模型（以防遇到信用额度限制）</h3>\n<ol>\n<li>\n<p><strong>安装 Ollama</strong></p>\n<p>遵循官方说明 <a href=\"https://ollama.com/download\" rel=\"noopener noreferrer\"> 这里。</a></p>\n</li>\n<li>\n<p><strong>本地运行模型</strong></p>\n<pre><code class=\"language-bash\">ollama pull qwen2:7b\n</code></pre>\n<p>在这里，我们提取 <a href=\"https://ollama.com/library/qwen2:7b\" rel=\"noopener noreferrer\"> qwen2:7b模型</a>查看 <a href=\"https://ollama.com/search\" rel=\"noopener noreferrer\">ollama网站</a> 用于更多模型。</p>\n</li>\n<li>\n<p><strong>在后台启动 Ollama（在一个终端中）</strong></p>\n<pre><code class=\"language-bash\">ollama serve\n</code></pre>\n<p>如果遇到错误“listen tcp 127.0.0.1:11434: bind: address already in use”，可以使用命令 <code>sudo lsof -i :11434</code> 识别当前使用此端口的进程\nID (PID)。如果进程是 <code>ollama</code>根据上述说明，上述安装脚本可能已经启动了Ollama服务，因此您可以跳过这条命令来启动Ollama。</p>\n</li>\n<li>\n<p><strong>使用 <code>LiteLLMModel</code> 而不是 <code>InferenceClientModel</code></strong></p>\n<p>使用 <code>LiteLLMModel</code> 智能体模块 <code>smolagents</code>，你可以运行 <code>pip</code> 安装该模块的命令。</p>\n</li>\n</ol>\n<pre><code class=\"language-bash\">    pip install 'smolagents[litellm]'\n</code></pre>\n<pre><code class=\"language-python\">    from smolagents import LiteLLMModel\n\n    model = LiteLLMModel(\n        model_id=\"ollama_chat/qwen2:7b\",  # Or try other Ollama-supported models\n        api_base=\"http://127.0.0.1:11434\",  # Default Ollama local server\n        num_ctx=8192,\n    )\n</code></pre>\n<ol start=\"5\">\n<li><strong>为什么这有效？</strong></li>\n</ol>\n<ul>\n<li>Ollama通过OpenAI兼容的API在本地提供模型服务。 <code>http://localhost:11434</code>.</li>\n<li><code>LiteLLMModel</code> 旨在与任何支持 OpenAI 聊天/完成 API 格式的模型进行通信。</li>\n<li>这意味着你可以简单地替换掉 <code>InferenceClientModel</code> 用于 <code>LiteLLMModel</code> 不需要进行任何其他代码修改。这是一个无缝的、即插即用的解决方案。</li>\n</ul>\n<p>恭喜！🎉 <strong>您已经完成了入网流程。</strong>! 您现在可以开始学习关于智能体了。祝您学习愉快！</p>\n<p>继续学习，保持出色 🤗</p>\n"
+}

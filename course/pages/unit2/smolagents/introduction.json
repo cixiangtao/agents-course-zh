@@ -1,0 +1,59 @@
+{
+  "title": "简介 smolagents",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "bd46c80b5cd81442416d9b7a1fc0703b1b3fbdf9681b8854d7e51ff26b226d74",
+  "sourcePath": "units/en/unit2/smolagents/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "module-overview",
+      "text": "模块概述"
+    },
+    {
+      "depth": 2,
+      "slug": "contents",
+      "text": "目录"
+    },
+    {
+      "depth": 3,
+      "slug": "1-why-use-smolagents",
+      "text": "1️⃣ 为何使用 smolagents"
+    },
+    {
+      "depth": 3,
+      "slug": "2-codeagents",
+      "text": "2️⃣ CodeAgents"
+    },
+    {
+      "depth": 3,
+      "slug": "3-toolcallingagents",
+      "text": "3️⃣ 工具调用智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "4-tools",
+      "text": "4️⃣ 工具"
+    },
+    {
+      "depth": 3,
+      "slug": "5-retrieval-agents",
+      "text": "5️⃣ 检索智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "6-multi-agent-systems",
+      "text": "6️⃣ 多智能体系统"
+    },
+    {
+      "depth": 3,
+      "slug": "7-vision-and-browser-agents",
+      "text": "7️⃣ 视觉智能体和浏览器智能体"
+    },
+    {
+      "depth": 2,
+      "slug": "resources",
+      "text": "资源"
+    }
+  ],
+  "html": "<span id=\"introduction-to-smolagents\"></span>\n<img alt=\"单元2.1 缩略图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/smolagents/thumbnail.jpg\"/>\n<p>欢迎来到本模块，在这里你将学习 <strong>如何构建有效的智能体</strong> 使用 <a href=\"https://github.com/huggingface/smolagents\" rel=\"noopener noreferrer\"><code>smolagents</code></a> 该库为创建具有能力的AI智能体提供了一个轻量级框架。</p>\n<p><code>smolagents</code> 是 Hugging Face 的库；因此，我们希望得到您的支持。 <strong>主演</strong> smolagents <a href=\"https://github.com/huggingface/smolagents\" rel=\"noopener noreferrer\"><code>repository</code></a> :\n<img alt=\"盯着 smolagents\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/smolagents/star_smolagents.gif\"/></p>\n<h2 id=\"module-overview\">模块概述</h2>\n<p>该模块提供了关于使用智能体构建智能体的关键概念和实践策略的全面概述。 <code>smolagents</code>.</p>\n<p>有这么多开源框架可供选择，了解那些构成这些框架的组件和能力是非常重要的。 <code>smolagents</code> 一个有用的选项，或者用来确定何时其他解决方案可能更适合。</p>\n<p>我们将探讨几种重要的智能体类型，包括为软件开发任务设计的代码智能体、用于创建模块化、功能驱动的工作流程的工具调用智能体，以及用于获取和合成信息的检索智能体。</p>\n<p>此外，我们还将介绍多个智能体的协同工作，以及视觉功能和网页浏览的集成，这些将为动态和基于上下文的应用提供新的可能性。</p>\n<p>在本单元中，来自单元1的智能体阿尔弗雷德再次登场。这一次，他使用的是 <code>smolagents</code> 他内部工作的框架。我们将一起探讨这个框架背后的关键概念，当阿尔弗雷德处理各种任务时。阿尔弗雷德正在韦恩庄园举办一个派对，而韦恩一家🦇不在家，他有很多事情要做。加入我们，一起见证他的历程，以及他是如何处理这些任务的。 <code>smolagents</code>!</p>\n<blockquote>\n<p>[!TIP]  \n在本单元中，你将学习如何使用智能体来构建AI代理。 <code>smolagents</code> 智能体。您的智能体将能够搜索数据、执行代码，并与网页进行交互。您还将学习如何组合多个智能体以创建更强大的系统。</p>\n</blockquote>\n<p><img alt=\"智能体阿尔弗雷德\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/this-is-alfred.jpg\"/></p>\n<h2 id=\"contents\">目录</h2>\n<p>在这个单元中 <code>smolagents</code>我们涵盖以下内容：</p>\n<h3 id=\"1-why-use-smolagents\">1️⃣ <a href=\"/agents-course-zh/unit2/smolagents/why_use_smolagents/\" rel=\"noopener noreferrer\">为何使用 smolagents</a></h3>\n<p><code>smolagents</code> 是众多可用于应用程序开发的开源智能体框架之一。其他选择包括 <code>LlamaIndex</code> 和 <code>LangGraph</code>这些内容也在本课程的其它模块中有所涉及。 <code>smolagents</code> 提供了一些关键特性，使其非常适合特定应用场景，但在选择框架时，我们应该始终考虑所有选项。我们将探讨使用该框架的优势和劣势。 <code>smolagents</code>帮助您根据项目的需求做出明智的决策。</p>\n<h3 id=\"2-codeagents\">2️⃣ <a href=\"/agents-course-zh/unit2/smolagents/code_agents/\" rel=\"noopener noreferrer\">CodeAgents</a></h3>\n<p><code>CodeAgents</code> 是智能体的主要类型。 <code>smolagents</code>与生成 JSON 或文本不同，这些智能体生成 Python 代码来执行操作。本模块探讨了它们的功能、作用机制以及工作方式，并通过实际示例展示了它们的能力。</p>\n<h3 id=\"3-toolcallingagents\">3️⃣ <a href=\"/agents-course-zh/unit2/smolagents/tool_calling_agents/\" rel=\"noopener noreferrer\">工具调用智能体</a></h3>\n<p><code>ToolCallingAgents</code> 是智能体所支持的第二种类型。 <code>smolagents</code>与 <code>CodeAgents</code>这些智能体生成Python代码，它们依赖系统必须解析和解释JSON/文本数据来执行动作。本模块将介绍它们的功能以及它们与现有技术的关键区别。 <code>CodeAgents</code>，并且提供了一个示例来说明它们的使用方式。</p>\n<h3 id=\"4-tools\">4️⃣ <a href=\"/agents-course-zh/unit2/smolagents/tools/\" rel=\"noopener noreferrer\">工具</a></h3>\n<p>如我们在第1单元中所看到的，工具是智能体系统内部智能体可以使用的函数，它们是智能体行为的基本构建块。本模块将介绍如何创建工具、工具的结构以及使用不同实现方法。 <code>Tool</code> 类或该 <code>@tool</code> 智能体。你还将了解默认的工具箱，如何与社区共享工具，以及如何加载社区贡献的工具以在智能体中使用。</p>\n<h3 id=\"5-retrieval-agents\">5️⃣ <a href=\"/agents-course-zh/unit2/smolagents/retrieval_agents/\" rel=\"noopener noreferrer\">检索智能体</a></h3>\n<p>检索智能体允许模型访问知识库，从而可以从多个来源进行搜索、合成和获取信息。它们利用向量存储来实现高效的检索，并实现了工具调用。 <strong>检索增强生成（RAG）</strong> 这些智能体在将网络搜索与自定义知识库集成时特别有用，同时能够通过记忆系统保持对话上下文。本模块探讨了实现策略，包括用于稳健信息检索的回退机制。</p>\n<h3 id=\"6-multi-agent-systems\">6️⃣ <a href=\"/agents-course-zh/unit2/smolagents/multi_agent_systems/\" rel=\"noopener noreferrer\">多智能体系统</a></h3>\n<p>有效协调多个智能体对于构建强大的多智能体系统至关重要。通过结合具有不同能力的智能体——例如，一个网络搜索智能体与一个代码执行智能体——你可以创建更复杂的解决方案。本模块重点介绍如何设计、实现和管理多智能体系统，以最大化效率和可靠性。</p>\n<h3 id=\"7-vision-and-browser-agents\">7️⃣ <a href=\"/agents-course-zh/unit2/smolagents/vision_agents/\" rel=\"noopener noreferrer\">视觉智能体和浏览器智能体</a></h3>\n<p>视觉智能体通过整合以下功能，扩展了传统智能体的能力： <strong>视觉-语言模型（VLMs）</strong>这使得智能体能够处理和解释视觉信息。本模块探讨了如何设计和集成基于VLM的智能体，从而实现诸如基于图像的推理、视觉数据分析以及多模态交互等高级功能。我们还将使用视觉智能体来构建一种能够浏览网页并从中提取信息的浏览器智能体。</p>\n<h2 id=\"resources\">资源</h2>\n<ul>\n<li><a href=\"https://huggingface.co/docs/smolagents\" rel=\"noopener noreferrer\">smolagents 文档说明</a> - smolagents库的官方文档</li>\n<li><a href=\"https://www.anthropic.com/research/building-effective-agents\" rel=\"noopener noreferrer\">构建高效的智能体</a> 关于智能体架构的研究论文</li>\n<li><a href=\"https://huggingface.co/docs/smolagents/tutorials/building_good_agents\" rel=\"noopener noreferrer\">智能体使用指南</a> 构建可靠智能体的最佳实践</li>\n<li><a href=\"https://langchain-ai.github.io/langgraph/\" rel=\"noopener noreferrer\">LangGraph 智能体</a> - 智能体实现的额外示例</li>\n<li><a href=\"https://platform.openai.com/docs/guides/function-calling\" rel=\"noopener noreferrer\">工具调用指南</a> 理解大型语言模型中的函数调用</li>\n<li><a href=\"https://www.pinecone.io/learn/retrieval-augmented-generation/\" rel=\"noopener noreferrer\">RAG 最佳实践</a> - 实现有效RAG的指南</li>\n</ul>\n"
+}

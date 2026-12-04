@@ -1,0 +1,14 @@
+{
+  "title": "从大型语言模型到智能体",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "03eb095aa60133a4fa0a767f6ed05af80b90afe48cbb72256b2b900267a0c534",
+  "sourcePath": "units/en/bonus-unit3/from-llm-to-agents.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "the-big-limitation-of-agents-its-slow-for-now",
+      "text": "智能体的主要限制： 很慢 （目前）"
+    }
+  ],
+  "html": "<span id=\"from-llms-to-ai-agents\"></span>\n<p>我们在之前的学习中了解到 <a href=\"/agents-course-zh/unit1/introduction/\" rel=\"noopener noreferrer\">第一个单元</a> 智能体能够规划和做出决策的过程。<br/>\n虽然大型语言模型使得与NPC进行更自然的互动成为可能，但智能体人工智能则更进一步，它允许角色做出决策、规划行动，并适应不断变化的环境。</p>\n<p>为了说明这种区别，想象一个经典的RPG角色扮演游戏中的NPC：</p>\n<ul>\n<li>使用大型语言模型时，NPC可能会以更自然、更多样化的方式回答您的问题。这对于对话非常有用，但NPC仍然是静态的，除非您先采取行动，否则它不会做出任何反应。</li>\n<li>在智能体AI中：NPC可以决定去寻求帮助、设下陷阱，或者完全避开你，即使你没有直接与它互动。</li>\n</ul>\n<p>这一小小的改变就足以改变一切。我们正从按照脚本响应的角色转变为游戏世界中的自主角色。</p>\n<p>这种转变意味着智能体现在可以通过目标导向的行为直接与环境互动，最终带来更加动态和不可预测的游戏体验。</p>\n<p>智能体AI为NPC提供了：</p>\n<ul>\n<li><strong>自主性</strong>: 根据游戏状态做出独立决策。</li>\n<li><strong>适应性</strong>：根据玩家的行为调整策略。</li>\n<li><strong>持久性</strong>: 记住过去的互动以指导未来的行为。</li>\n</ul>\n<p>这使得智能体从被动实体（仅响应你的输入）转变为游戏世界中的主动参与者，为创新的游戏玩法打开了大门。</p>\n<h2 id=\"the-big-limitation-of-agents-its-slow-for-now\">智能体的主要限制： <strong>很慢</strong> （目前）</h2>\n<p>然而，我们暂时不要过于乐观。尽管具有潜力，智能体AI在实时应用方面仍面临挑战。</p>\n<p>推理和规划过程可能会引入延迟，这使得它不太适合像这样的快节奏游戏。 <em>毁灭</em> 或 <em>《超级马里奥兄弟》</em></p>\n<p>以...为例 <a href=\"https://www.twitch.tv/claudeplayspokemon\" rel=\"noopener noreferrer\"><em>Claude 玩宝可梦</em></a>如果您考虑所需的令牌数量 <strong>思考</strong>以及所需的令牌 <strong>行动</strong>由此可见，我们需要完全不同的解码策略才能实现实时游戏运行。</p>\n<img alt=\"Claude 玩宝可梦\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit3/claude-plays-pokemon.png\"/>\n<p>大多数游戏需要以大约30帧的速度运行，这意味着实时AI智能体需要每秒执行30次动作，而目前的智能体LLM无法实现这一点。</p>\n<p>然而，像这样的回合制游戏 <em>宝可梦</em> 它们是理想的候选者，因为它们为人工智能提供了足够的时间来进行思考并做出战略决策。</p>\n<p>因此，在下一节中，你将构建你自己的智能体，以进行类似宝可梦的回合制战斗，甚至可以亲自挑战它。让我们开始吧！</p>\n"
+}

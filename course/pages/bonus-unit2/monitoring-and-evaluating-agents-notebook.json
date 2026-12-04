@@ -1,0 +1,99 @@
+{
+  "title": "额外单元2：智能体的可观测性与评估",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "87c3a288adfcc882c00d1789f1a9965b8a808b680c0f46bce8d4c6b0935f7fcf",
+  "sourcePath": "units/en/bonus-unit2/monitoring-and-evaluating-agents-notebook.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "exercise-prerequisites",
+      "text": "练习前提条件 🏗️"
+    },
+    {
+      "depth": 2,
+      "slug": "step-0-install-the-required-libraries",
+      "text": "步骤0：安装所需的库"
+    },
+    {
+      "depth": 2,
+      "slug": "step-1-instrument-your-agent",
+      "text": "步骤1：配置您的智能体"
+    },
+    {
+      "depth": 2,
+      "slug": "step-2-test-your-instrumentation",
+      "text": "步骤2：测试你的 instrumentation"
+    },
+    {
+      "depth": 2,
+      "slug": "step-3-observe-and-evaluate-a-more-complex-agent",
+      "text": "步骤3：观察并评估更复杂的智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "trace-structure",
+      "text": "追踪结构"
+    },
+    {
+      "depth": 2,
+      "slug": "online-evaluation",
+      "text": "在线评估"
+    },
+    {
+      "depth": 3,
+      "slug": "common-metrics-to-track-in-production",
+      "text": "生产中的常见监控指标"
+    },
+    {
+      "depth": 4,
+      "slug": "1-costs",
+      "text": "成本"
+    },
+    {
+      "depth": 4,
+      "slug": "2-latency",
+      "text": "2. 延迟"
+    },
+    {
+      "depth": 4,
+      "slug": "3-additional-attributes",
+      "text": "3. 附加属性"
+    },
+    {
+      "depth": 4,
+      "slug": "4-user-feedback",
+      "text": "4. 用户反馈"
+    },
+    {
+      "depth": 4,
+      "slug": "5-llm-as-a-judge",
+      "text": "5. 作为裁判的大型语言模型"
+    },
+    {
+      "depth": 4,
+      "slug": "6-observability-metrics-overview",
+      "text": "6. 可观测性指标概述"
+    },
+    {
+      "depth": 2,
+      "slug": "offline-evaluation",
+      "text": "离线评估"
+    },
+    {
+      "depth": 3,
+      "slug": "dataset-evaluation",
+      "text": "数据集评估"
+    },
+    {
+      "depth": 4,
+      "slug": "running-the-agent-on-the-dataset",
+      "text": "在数据集上运行智能体"
+    },
+    {
+      "depth": 2,
+      "slug": "final-thoughts",
+      "text": "最后的思考"
+    }
+  ],
+  "html": "<p><a href=\"https://colab.research.google.com/#fileId=https%3A//huggingface.co/agents-course/notebooks/blob/main/bonus-unit2/monitoring-and-evaluating-agents.ipynb\" rel=\"noopener noreferrer\">Google Colab</a></p>\n<span id=\"bonus-unit-2-observability-and-evaluation-of-agents\"></span>\n<blockquote>\n<p>[!TIP] 您可以按照代码进行操作。 <a href=\"https://colab.research.google.com/#fileId=https%3A//huggingface.co/agents-course/notebooks/blob/main/bonus-unit2/monitoring-and-evaluating-agents.ipynb\" rel=\"noopener noreferrer\">这个笔记本</a> 您可以使用 Google Colab来运行它。</p>\n</blockquote>\n<p>在这个笔记本中，我们将学习如何 <strong>监控我们智能体的内部步骤（痕迹）</strong> 和 <strong>评估其性能</strong> 使用开源的可观测性工具。</p>\n<p>观察和评估智能体的行为能力是至关重要的：</p>\n<ul>\n<li>在任务失败或产生次优结果时进行调试</li>\n<li>实时监控成本和性能</li>\n<li>通过持续反馈提高可靠性和安全性</li>\n</ul>\n<h2 id=\"exercise-prerequisites\">练习前提条件 🏗️</h2>\n<p>在运行此笔记本之前，请确保您已具备以下条件：</p>\n<p>🔲 📚  <strong>研究</strong> <a href=\"/agents-course-zh/unit1/introduction/\" rel=\"noopener noreferrer\">智能体入门</a></p>\n<p>🔲 📚  <strong>研究</strong> <a href=\"/agents-course-zh/unit2/smolagents/introduction/\" rel=\"noopener noreferrer\">smolagents 框架</a></p>\n<h2 id=\"step-0-install-the-required-libraries\">步骤0：安装所需的库</h2>\n<p>我们需要一些库来运行、监控和评估我们的智能体：</p>\n<pre><code class=\"language-python\">%pip install langfuse 'smolagents[telemetry]' openinference-instrumentation-smolagents datasets 'smolagents[gradio]' gradio --upgrade\n</code></pre>\n<h2 id=\"step-1-instrument-your-agent\">步骤1：配置您的智能体</h2>\n<p>在这个笔记本中，我们将使用 <a href=\"https://langfuse.com/\" rel=\"noopener noreferrer\">Langfuse</a> 作为我们的可观测性工具，但您也可以使用 <strong>任何其他兼容 OpenTelemetry 的服务</strong>以下代码展示了如何为 Langfuse（或任何 OTel 端点）设置环境变量，以及如何对您的 smolagent 进行工具调用。</p>\n<p><strong>注意：</strong> 如果您正在使用 LlamaIndex 或 LangGraph，可以找到关于如何对这些工具进行工具调用的文档。 <a href=\"https://langfuse.com/docs/integrations/llama-index/workflows\" rel=\"noopener noreferrer\">这里</a> 和 <a href=\"https://langfuse.com/docs/integrations/langchain/example-python-langgraph\" rel=\"noopener noreferrer\">这里</a>.</p>\n<p>首先，将 Langfuse 凭据设置为环境变量。通过注册获取您的 Langfuse API 密钥。 <a href=\"https://cloud.langfuse.com\" rel=\"noopener noreferrer\">Langfuse Cloud</a> 或 <a href=\"https://langfuse.com/self-hosting\" rel=\"noopener noreferrer\">自托管 Langfuse</a>.</p>\n<pre><code class=\"language-python\">import os\n# Get keys for your project from the project settings page: https://cloud.langfuse.com\nos.environ[\"LANGFUSE_PUBLIC_KEY\"] = \"pk-lf-...\" \nos.environ[\"LANGFUSE_SECRET_KEY\"] = \"sk-lf-...\" \nos.environ[\"LANGFUSE_HOST\"] = \"https://cloud.langfuse.com\" # 🇪🇺 EU region\n# os.environ[\"LANGFUSE_HOST\"] = \"https://us.cloud.langfuse.com\" # 🇺🇸 US region\n</code></pre>\n<p>我们还需要配置我们的 Hugging Face 令牌以进行推理调用。</p>\n<pre><code class=\"language-python\"># Set your Hugging Face and other tokens/secrets as environment variable\nos.environ[\"HF_TOKEN\"] = \"hf_...\" \n</code></pre>\n<p>在环境变量设置完成后，我们现在可以初始化 Langfuse 客户端了。 <code>get_client()</code> 使用环境变量中提供的凭据初始化 Langfuse 客户端。</p>\n<pre><code class=\"language-python\">from langfuse import get_client\n \nlangfuse = get_client()\n \n# Verify connection\nif langfuse.auth_check():\n    print(\"Langfuse client is authenticated and ready!\")\nelse:\n    print(\"Authentication failed. Please check your credentials and host.\")\n</code></pre>\n<p>接下来，我们可以设置 <code>SmolagentsInstrumentor()</code> 为我们的智能体添加工具调用功能，并将追踪数据发送到Langfuse。</p>\n<pre><code class=\"language-python\">from openinference.instrumentation.smolagents import SmolagentsInstrumentor\n \nSmolagentsInstrumentor().instrument()\n</code></pre>\n<h2 id=\"step-2-test-your-instrumentation\">步骤2：测试你的 instrumentation</h2>\n<p>这里是一个来自 smolagents 的简单 CodeAgent 代码，用于计算 <code>1+1</code>我们运行它以确认该工具调用功能运行正常。如果一切设置正确，您将在可观测性控制面板中看到相关的日志或范围信息。</p>\n<pre><code class=\"language-python\">from smolagents import InferenceClientModel, CodeAgent\n\n# Create a simple agent to test instrumentation\nagent = CodeAgent(\n    tools=[],\n    model=InferenceClientModel()\n)\n\nagent.run(\"1+1=\")\n</code></pre>\n<p>检查你的 <a href=\"https://cloud.langfuse.com\" rel=\"noopener noreferrer\">Langfuse 追踪仪表板</a> 或使用您选择的可观测性工具，以确认span和日志已被记录。</p>\n<p>来自Langfuse的示例截图：</p>\n<p><img alt=\"Langfuse中的示例追踪\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/first-example-trace.png\"/></p>\n<p><em><a href=\"https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/1b94d6888258e0998329cdb72a371155?timestamp=2025-03-10T11%3A59%3A41.743Z\" rel=\"noopener noreferrer\">链接到追踪信息</a></em></p>\n<h2 id=\"step-3-observe-and-evaluate-a-more-complex-agent\">步骤3：观察并评估更复杂的智能体</h2>\n<p>既然你已经确认了智能体的运行效果，那么让我们尝试一个更复杂的查询，以便了解高级指标（如令牌使用量、延迟、成本等）的跟踪情况。</p>\n<pre><code class=\"language-python\">from smolagents import (CodeAgent, DuckDuckGoSearchTool, InferenceClientModel)\n\nsearch_tool = DuckDuckGoSearchTool()\nagent = CodeAgent(tools=[search_tool], model=InferenceClientModel())\n\nagent.run(\"How many Rubik's Cubes could you fit inside the Notre Dame Cathedral?\")\n</code></pre>\n<h3 id=\"trace-structure\">追踪结构</h3>\n<p>大多数可观测性工具会记录 <strong>追踪</strong> 包含 <strong>跨度</strong>，它们代表了智能体逻辑的每个步骤。在这里，跟踪包含了整个智能体运行的过程以及各个子阶段：</p>\n<ul>\n<li>工具调用（DuckDuckGoSearchTool）</li>\n<li>智能体调用（InferenceClientModel）</li>\n</ul>\n<p>您可以检查这些数据，以精确了解时间分配在何处，使用了多少 tokens，等等。</p>\n<p><img alt=\"Langfuse中的追踪树\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/trace-tree.png\"/></p>\n<p><em><a href=\"https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/1ac33b89ffd5e75d4265b62900c348ed?timestamp=2025-03-07T13%3A45%3A09.149Z&amp;display=preview\" rel=\"noopener noreferrer\">链接到追踪信息</a></em></p>\n<h2 id=\"online-evaluation\">在线评估</h2>\n<p>在上一节中，我们了解了在线评估和离线评估之间的区别。现在，我们将了解如何在生产环境中监控智能体，并对其进行实时评估。</p>\n<h3 id=\"common-metrics-to-track-in-production\">生产中的常见监控指标</h3>\n<ol>\n<li><strong>成本</strong> — smolagents工具调用可以捕获令牌的使用情况，通过为每个令牌分配一个价格，可以将这些使用情况转换为近似成本。</li>\n<li><strong>延迟</strong> — 观察完成每个步骤所需的时间，或者整个运行过程所需的时间。</li>\n<li><strong>用户反馈</strong> — 用户可以通过直接反馈（点赞/点踩）来帮助优化或修正智能体。</li>\n<li><strong>智能体作为裁判</strong> — 使用单独的大型语言模型来实时评估智能体的输出（例如，检查文本的毒性或正确性）。</li>\n</ol>\n<p>下面，我们展示了这些指标的示例。</p>\n<h4 id=\"1-costs\">成本</h4>\n<p>以下是显示使用的截图。 <code>Qwen2.5-Coder-32B-Instruct</code> 这有助于观察成本高昂的步骤，并优化你的智能体。</p>\n<p><img alt=\"成本\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/smolagents-costs.png\"/></p>\n<p><em><a href=\"https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/1ac33b89ffd5e75d4265b62900c348ed?timestamp=2025-03-07T13%3A45%3A09.149Z&amp;display=preview\" rel=\"noopener noreferrer\">链接到追踪信息</a></em></p>\n<h4 id=\"2-latency\">2. 延迟</h4>\n<p>我们还可以看到完成每个步骤所需的时间。在下面的例子中，整个对话共耗时32秒，你可以将其分解为各个步骤。这有助于你识别瓶颈并优化智能体的性能。</p>\n<p><img alt=\"延迟\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/smolagents-latency.png\"/></p>\n<p><em><a href=\"https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/1ac33b89ffd5e75d4265b62900c348ed?timestamp=2025-03-07T13%3A45%3A09.149Z&amp;display=preview\" rel=\"noopener noreferrer\">链接到追踪信息</a></em></p>\n<h4 id=\"3-additional-attributes\">3. 附加属性</h4>\n<p>您还可以向智能体传递额外的属性。这些属性可以包括 <code>user_id</code>, <code>tags</code>, <code>session_id</code>以及自定义元数据。用这些细节丰富跟踪信息对于分析、调试以及监控应用程序在不同用户或会话下的行为非常重要。</p>\n<pre><code class=\"language-python\">from smolagents import (CodeAgent, DuckDuckGoSearchTool, InferenceClientModel)\n\nsearch_tool = DuckDuckGoSearchTool()\nagent = CodeAgent(\n    tools=[search_tool],\n    model=InferenceClientModel()\n)\n\nwith langfuse.start_as_current_span(\n    name=\"Smolagent-Trace\",\n    ) as span:\n    \n    # Run your application here\n    response = agent.run(\"What is the capital of Germany?\")\n \n    # Pass additional attributes to the span\n    span.update_trace(\n        input=\"What is the capital of Germany?\",\n        output=response,\n        user_id=\"smolagent-user-123\",\n        session_id=\"smolagent-session-123456789\",\n        tags=[\"city-question\", \"testing-agents\"],\n        metadata={\"email\": \"user@langfuse.com\"},\n        )\n \n# Flush events in short-lived applications\nlangfuse.flush()\n</code></pre>\n<p><img alt=\"通过添加额外指标来提升智能体的运行效果\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/smolagents-attributes.png\"/></p>\n<h4 id=\"4-user-feedback\">4. 用户反馈</h4>\n<p>如果您的智能体嵌入到用户界面中，您可以记录用户的直接反馈（比如在聊天界面中给出点赞/点踩）。以下是一个使用…的示例。 <a href=\"https://gradio.app/\" rel=\"noopener noreferrer\">Gradio</a> 使用简单的反馈机制来嵌入聊天功能。</p>\n<p>在下面的代码片段中，当用户发送聊天消息时，我们会在Langfuse中捕获该轨迹。如果用户对最后一个回答表示喜欢或不喜欢，我们就会为该轨迹附加一个分数。</p>\n<pre><code class=\"language-python\">import gradio as gr\nfrom smolagents import (CodeAgent, InferenceClientModel)\nfrom langfuse import get_client\n\nlangfuse = get_client()\n\nmodel = InferenceClientModel()\nagent = CodeAgent(tools=[], model=model, add_base_tools=True)\n\ntrace_id = None\n\ndef respond(prompt, history):\n    with langfuse.start_as_current_span(\n        name=\"Smolagent-Trace\"):\n        \n        # Run your application here\n        output = agent.run(prompt)\n\n        global trace_id\n        trace_id = langfuse.get_current_trace_id()\n\n    history.append({\"role\": \"assistant\", \"content\": str(output)})\n    return history\n\ndef handle_like(data: gr.LikeData):\n    # For demonstration, we map user feedback to a 1 (like) or 0 (dislike)\n    if data.liked:\n        langfuse.create_score(\n            value=1,\n            name=\"user-feedback\",\n            trace_id=trace_id\n        )\n    else:\n        langfuse.create_score(\n            value=0,\n            name=\"user-feedback\",\n            trace_id=trace_id\n        )\n\nwith gr.Blocks() as demo:\n    chatbot = gr.Chatbot(label=\"Chat\", type=\"messages\")\n    prompt_box = gr.Textbox(placeholder=\"Type your message...\", label=\"Your message\")\n\n    # When the user presses 'Enter' on the prompt, we run 'respond'\n    prompt_box.submit(\n        fn=respond,\n        inputs=[prompt_box, chatbot],\n        outputs=chatbot\n    )\n\n    # When the user clicks a 'like' button on a message, we run 'handle_like'\n    chatbot.like(handle_like, None, None)\n\ndemo.launch()\n</code></pre>\n<p>用户反馈随后会被捕获到您的可观测性工具中：</p>\n<p><img alt=\"用户反馈正在被收集到 Langfuse 中。\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/user-feedback-gradio.png\"/></p>\n<h4 id=\"5-llm-as-a-judge\">5. 作为裁判的大型语言模型</h4>\n<p>LLM-as-Judge是另一种自动评估智能体输出的方式。你可以单独调用一个LLM来评估输出的正确性、毒性、风格，或者你关心的任何其他标准。</p>\n<p><strong>工作流程</strong>:</p>\n<ol>\n<li>您定义了一个 <strong>评估模板</strong>例如，\"检查文本是否具有毒性。\"</li>\n<li>每次智能体生成输出时，您都需要将该输出与模板一起传递给您的“评判”大语言模型。</li>\n<li>智能体回复一个评分或标签，您需要将此评分或标签记录到您的可观测性工具中。</li>\n</ol>\n<p>Langfuse的示例：</p>\n<p><img alt=\"LLM作为裁判评估模板\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/evaluator-template.png\"/>\n<img alt=\"LLM作为评判器\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/evaluator.png\"/></p>\n<pre><code class=\"language-python\"># Example: Checking if the agent’s output is toxic or not.\nfrom smolagents import (CodeAgent, DuckDuckGoSearchTool, InferenceClientModel)\n\nsearch_tool = DuckDuckGoSearchTool()\nagent = CodeAgent(tools=[search_tool], model=InferenceClientModel())\n\nagent.run(\"Can eating carrots improve your vision?\")\n</code></pre>\n<p>可以看到，这个示例的回答被判断为“非毒性”。</p>\n<p><img alt=\"LLM作为裁判的评估分数\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/llm-as-a-judge-score.png\"/></p>\n<h4 id=\"6-observability-metrics-overview\">6. 可观测性指标概述</h4>\n<p>所有这些指标都可以一起在仪表板上可视化。这使你能够快速了解智能体在多个会话中的表现，并帮助你随时间跟踪质量指标。</p>\n<p><img alt=\"可观测性指标概述\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/langfuse-dashboard.png\"/></p>\n<h2 id=\"offline-evaluation\">离线评估</h2>\n<p>在线评估对于实时反馈至关重要，但你还需要 <strong>离线评估</strong>—在开发之前或开发过程中进行系统性检查。这有助于在将变更引入生产环境之前保持质量和可靠性。</p>\n<h3 id=\"dataset-evaluation\">数据集评估</h3>\n<p>在离线评估中，通常：</p>\n<ol>\n<li>提供一个基准数据集（包含提示和预期输出对）</li>\n<li>在该数据集上运行你的智能体</li>\n<li>将输出结果与预期结果进行比较，或采用额外的评分机制</li>\n</ol>\n<p>下面，我们用这个方法来演示。 <a href=\"https://huggingface.co/datasets/openai/gsm8k\" rel=\"noopener noreferrer\">GSM8K数据集</a>其中包含数学问题及其解答。</p>\n<pre><code class=\"language-python\">import pandas as pd\nfrom datasets import load_dataset\n\n# Fetch GSM8K from Hugging Face\ndataset = load_dataset(\"openai/gsm8k\", 'main', split='train')\ndf = pd.DataFrame(dataset)\nprint(\"First few rows of GSM8K dataset:\")\nprint(df.head())\n</code></pre>\n<p>接下来，我们在 Langfuse 中创建一个数据集实体来跟踪运行情况。然后，我们将数据集中的每个项目添加到系统中。（如果您不使用 Langfuse，可以简单地将这些项目存储在自己的数据库或本地文件中以供分析。）</p>\n<pre><code class=\"language-python\">from langfuse import get_client\nlangfuse = get_client()\n\nlangfuse_dataset_name = \"gsm8k_dataset_huggingface\"\n\n# Create a dataset in Langfuse\nlangfuse.create_dataset(\n    name=langfuse_dataset_name,\n    description=\"GSM8K benchmark dataset uploaded from Huggingface\",\n    metadata={\n        \"date\": \"2025-03-10\", \n        \"type\": \"benchmark\"\n    }\n)\n</code></pre>\n<pre><code class=\"language-python\">for idx, row in df.iterrows():\n    langfuse.create_dataset_item(\n        dataset_name=langfuse_dataset_name,\n        input={\"text\": row[\"question\"]},\n        expected_output={\"text\": row[\"answer\"]},\n        metadata={\"source_index\": idx}\n    )\n    if idx &gt;= 9: # Upload only the first 10 items for demonstration\n        break\n</code></pre>\n<p><img alt=\"Langfuse中的数据集项\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/example-dataset.png\"/></p>\n<h4 id=\"running-the-agent-on-the-dataset\">在数据集上运行智能体</h4>\n<p>我们定义了一个辅助函数 <code>run_smolagent()</code> 那个：</p>\n<ol>\n<li>启动 Langfuse 跨度</li>\n<li>在提示语上运行我们的智能体</li>\n<li>在 Langfuse 中记录跟踪 ID</li>\n</ol>\n<p>然后，我们遍历每个数据集项，运行智能体，并将追踪信息与数据集项关联起来。如果需要，我们还可以附加一个快速评估分数。</p>\n<pre><code class=\"language-python\">from opentelemetry.trace import format_trace_id\nfrom smolagents import (CodeAgent, InferenceClientModel, LiteLLMModel)\nfrom langfuse import get_client\n \nlangfuse = get_client()\n\n\n# Example: using InferenceClientModel or LiteLLMModel to access openai, anthropic, gemini, etc. models:\nmodel = InferenceClientModel()\n\nagent = CodeAgent(\n    tools=[],\n    model=model,\n    add_base_tools=True\n)\n\ndataset_name = \"gsm8k_dataset_huggingface\"\ncurrent_run_name = \"smolagent-notebook-run-01\" # Identifies this specific evaluation run\n \n# Assume 'run_smolagent' is your instrumented application function\ndef run_smolagent(question):\n    with langfuse.start_as_current_generation(name=\"qna-llm-call\") as generation:\n        # Simulate LLM call\n        result = agent.run(question)\n \n        # Update the trace with the input and output\n        generation.update_trace(\n            input= question,\n            output=result,\n        )\n \n        return result\n \ndataset = langfuse.get_dataset(name=dataset_name) # Fetch your pre-populated dataset\n \nfor item in dataset.items:\n \n    # Use the item.run() context manager\n    with item.run(\n        run_name=current_run_name,\n        run_metadata={\"model_provider\": \"Hugging Face\", \"temperature_setting\": 0.7},\n        run_description=\"Evaluation run for GSM8K dataset\"\n    ) as root_span: # root_span is the root span of the new trace for this item and run.\n        # All subsequent langfuse operations within this block are part of this trace.\n \n        # Call your application logic\n        generated_answer = run_smolagent(question=item.input[\"text\"])\n \n        print(item.input)\n</code></pre>\n<p>你可以对不同的智能体重复这个过程。</p>\n<ul>\n<li>模型（OpenAI GPT、本地大语言模型等）</li>\n<li>工具（搜索与不搜索）</li>\n<li>提示语（不同的系统消息）</li>\n</ul>\n<p>然后在你的可观测性工具中将它们并排比较：</p>\n<p><img alt=\"数据集运行概述\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/dataset_runs.png\"/>\n<img alt=\"数据集运行对比\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit2/dataset-run-comparison.png\"/></p>\n<h2 id=\"final-thoughts\">最后的思考</h2>\n<p>在这个笔记本中，我们介绍了如何：</p>\n<ol>\n<li><strong>设置可观测性</strong> 使用 smolagents 和 OpenTelemetry 导出工具</li>\n<li><strong>检查工具调用</strong> 通过运行一个简单的智能体</li>\n<li><strong>捕获详细指标</strong> 通过可观测性工具（成本、延迟等）</li>\n<li><strong>收集用户反馈</strong> 通过 Gradio 接口</li>\n<li><strong>使用大语言模型作为评判器</strong> 自动评估输出结果</li>\n<li><strong>进行离线评估</strong> 使用基准数据集</li>\n</ol>\n<p>🤗 编程愉快！</p>\n"
+}

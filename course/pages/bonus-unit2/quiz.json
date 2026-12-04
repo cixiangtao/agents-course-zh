@@ -1,0 +1,34 @@
+{
+  "title": "测验：智能体的评估",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "d38ff18847bf8d543c9113a440da4bee710db261d1190a55ab97e64cd78ccb06",
+  "sourcePath": "units/en/bonus-unit2/quiz.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-does-observability-in-ai-agents-primarily-refer-to",
+      "text": "Q1: 智能体中的可观测性主要指的是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-which-of-the-following-is-not-a-common-metric-monitored-in-agent-observability",
+      "text": "Q2: 以下哪一项不是在智能体可观测性中常见的监控指标？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-what-best-describes-offline-evaluation-of-an-ai-agent",
+      "text": "Q3: 什么最能描述AI智能体的离线评估？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-which-advantage-does-online-evaluation-of-agents-offer",
+      "text": "Q4: 智能体在线评估提供了哪些优势？"
+    },
+    {
+      "depth": 3,
+      "slug": "q5-what-role-does-opentelemetry-play-in-ai-agent-observability-and-evaluation",
+      "text": "Q5: OpenTelemetry在智能体可观测性和评估中扮演什么角色？"
+    }
+  ],
+  "html": "<span id=\"quiz-evaluating-ai-agents\"></span>\n<p>让我们评估一下你对本附加单元中介绍的智能体追踪和评估概念的理解程度。</p>\n<p>此测验是可选的，不评分。</p>\n<h3 id=\"q1-what-does-observability-in-ai-agents-primarily-refer-to\">Q1: 智能体中的可观测性主要指的是什么？</h3>\n<p>以下哪项陈述准确描述了智能体可观测性的目的？</p>\n<div><details><summary>这涉及通过日志、指标和范围追踪内部操作，以了解智能体的行为。</summary><p><b>正确</b> · <span>正确！可观测性意味着使用日志、指标和跨度来揭示智能体的内部运作机制。</span></p></details><details><summary>这完全专注于降低运行智能体的财务成本。</summary><p><b>错误</b> · <span>可观测性涉及成本，但其范围并不仅限于此。</span></p></details><details><summary>这仅指智能体的外部外观和用户界面。</summary><p><b>错误</b> · <span>可观测性关注的是内部流程，而非用户界面。</span></p></details><details><summary>它仅关注编码风格和代码美学。</summary><p><b>错误</b> · <span>在此上下文中，代码风格与可观测性无关。</span></p></details></div>\n<h3 id=\"q2-which-of-the-following-is-not-a-common-metric-monitored-in-agent-observability\">Q2: 以下哪一项不是在智能体可观测性中常见的监控指标？</h3>\n<p>选择通常不属于可观测性范畴的度量指标。</p>\n<div><details><summary>延迟</summary><p><b>错误</b> · <span>延迟通常被用来评估智能体的响应能力。</span></p></details><details><summary>智能体运行成本</summary><p><b>错误</b> · <span>监控成本是可观测性的一个关键方面。</span></p></details><details><summary>用户反馈和评分</summary><p><b>错误</b> · <span>用户反馈对于评估智能体的性能至关重要。</span></p></details><details><summary>智能体的代码行数</summary><p><b>正确</b> · <span>代码行数并不是一个典型的可观测性指标。</span></p></details></div>\n<h3 id=\"q3-what-best-describes-offline-evaluation-of-an-ai-agent\">Q3: 什么最能描述AI智能体的离线评估？</h3>\n<p>确定能够准确反映离线评估本质的陈述。</p>\n<div><details><summary>在实时环境中使用真实用户交互来评估智能体。</summary><p><b>错误</b> · <span>这描述的是在线评估，而非离线评估。</span></p></details><details><summary>使用已知真实值的精选数据集来评估智能体的性能。</summary><p><b>正确</b> · <span>正确！离线评估使用测试数据集来评估与已知答案的匹配程度。</span></p></details><details><summary>实时监控智能体的内部日志。</summary><p><b>错误</b> · <span>这更与可观测性相关，而非评估。</span></p></details><details><summary>在没有任何评估指标的情况下运行智能体。</summary><p><b>错误</b> · <span>这种方法无法提供有意义的见解。</span></p></details></div>\n<h3 id=\"q4-which-advantage-does-online-evaluation-of-agents-offer\">Q4: 智能体在线评估提供了哪些优势？</h3>\n<p>请选择最能反映在线评估优势的声明。</p>\n<div><details><summary>它提供了使用预定义数据集的受控测试场景。</summary><p><b>错误</b> · <span>受控测试是离线评估的好处，而非在线评估的好处。</span></p></details><details><summary>它捕捉了用户的实时互动和真实世界中的性能数据。</summary><p><b>正确</b> · <span>正确！在线评估通过实时监控智能体来提供洞察。</span></p></details><details><summary>这消除了进行任何离线测试和评估的需要。</summary><p><b>错误</b> · <span>离线评估和在线评估都是重要的，并且相互补充。</span></p></details><details><summary>它仅专注于降低智能体的计算成本。</summary><p><b>错误</b> · <span>成本监控是可观测性的一部分，并非在线评估的主要优势。</span></p></details></div>\n<h3 id=\"q5-what-role-does-opentelemetry-play-in-ai-agent-observability-and-evaluation\">Q5: OpenTelemetry在智能体可观测性和评估中扮演什么角色？</h3>\n<p>以下哪项陈述最能描述 OpenTelemetry在监控智能体中的作用？</p>\n<div><details><summary>它提供了一个标准化的框架来为代码添加工具调用，从而能够收集跟踪数据、指标和日志，以实现可观测性。</summary><p><b>正确</b> · <span>正确！OpenTelemetry对遥测数据的仪器化进行了标准化处理，这对于监控和诊断智能体行为至关重要。</span></p></details><details><summary>它作为手动调试的替代方案，能够自动修复代码问题。</summary><p><b>错误</b> · <span>不正确。OpenTelemetry用于收集遥测数据，而不是用于调试代码问题。</span></p></details><details><summary>它主要充当存储历史日志的数据库，不具备实时处理能力。</summary><p><b>错误</b> · <span>不正确。OpenTelemetry专注于实时遥测数据收集以及将数据导出到分析工具。</span></p></details><details><summary>它用于通过自动调整模型参数来优化智能体的计算性能。</summary><p><b>错误</b> · <span>不正确。OpenTelemetry侧重于可观测性，而非性能调优。</span></p></details></div>\n<p>恭喜你完成了这个测验！🎉 如果你有任何问题没有答对，建议重新复习这个补充单元的内容，以便更深入地理解。如果你表现不错，那么你可以继续探索智能体可观测性和评估方面的更高级主题了！</p>\n"
+}

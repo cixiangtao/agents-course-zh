@@ -1,0 +1,24 @@
+{
+  "title": "AI智能体可观测性 & 评估",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "3d3788f25e03573a3b2a52f5faeab15f46a7b4e421c1dd8c9e787ae0be60bc1a",
+  "sourcePath": "units/en/bonus-unit2/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "when-should-i-do-this-bonus-unit",
+      "text": "📚 我应该在什么时候进行这个附加单元训练？"
+    },
+    {
+      "depth": 2,
+      "slug": "what-youll-learn",
+      "text": "🤓 你将学到什么"
+    },
+    {
+      "depth": 2,
+      "slug": "ready-to-get-started",
+      "text": "🚀 准备好开始了吗？"
+    }
+  ],
+  "html": "<span id=\"ai-agent-observability-evaluation\"></span>\n<p><img alt=\"奖励单元2 缩略图\" src=\"https://langfuse.com/images/cookbook/huggingface-agent-course/agent-observability-and-evaluation.png\"/></p>\n<p>欢迎来到 <strong>奖励单元2</strong>! 在本章中，你将探索用于观察、评估以及最终提升智能体性能的高级策略。</p>\n<hr/>\n<h2 id=\"when-should-i-do-this-bonus-unit\">📚 我应该在什么时候进行这个附加单元训练？</h2>\n<p>这个附加单元非常适合以下情况：</p>\n<ul>\n<li><strong>开发和部署智能体：</strong> 您需要确保您的智能体在生产环境中能够稳定运行。</li>\n<li><strong>需要详细的洞察：</strong> 您希望诊断问题、优化性能，或了解智能体的内部运作机制。</li>\n<li><strong>旨在降低运营开销：</strong> 通过监控智能体的成本、延迟和执行细节，您可以高效地管理资源。</li>\n<li><strong>寻求持续改进：</strong> 您希望将实时用户反馈和自动化评估整合到您的AI应用中。</li>\n</ul>\n<p>简而言之，对于所有希望将智能体展示给用户的人来说！</p>\n<hr/>\n<h2 id=\"what-youll-learn\">🤓 你将学到什么</h2>\n<p>在本单元中，你将学习：</p>\n<ul>\n<li><strong>配置你的智能体：</strong> 了解如何通过 OpenTelemetry将可观测性工具集成到 <em>smolagents</em> 框架。</li>\n<li><strong>监控指标：</strong> 跟踪性能指标，如令牌使用量（成本）、延迟和错误记录。</li>\n<li><strong>实时评估：</strong> 了解实时评估的技术，包括收集用户反馈以及利用大型语言模型作为评估工具。</li>\n<li><strong>离线分析：</strong> 使用基准数据集（例如GSM8K）来测试和比较智能体的性能。</li>\n</ul>\n<hr/>\n<h2 id=\"ready-to-get-started\">🚀 准备好开始了吗？</h2>\n<p>在下一节中，你将学习智能体可观测性和评估的基础知识。之后，是时候实际体验一下了！</p>\n"
+}

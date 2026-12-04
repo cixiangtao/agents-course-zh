@@ -1,0 +1,8 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "a8a1d4cbd7751377dec2307d47e87ef9149989ffc4369a541c3dbecaab1bdc3d",
+  "sourcePath": "units/en/unit3/agentic-rag/conclusion.mdx",
+  "headings": [],
+  "html": "<span id=\"conclusion\"></span>\n<p>在本单元中，我们学习了如何创建一个智能体RAG系统，以帮助我们的友好邻居智能体阿尔弗雷德准备并管理一场盛大的晚宴。</p>\n<p>将 RAG 与智能体功能相结合，可以展示当具备以下特性时，AI 助手可以变得多么强大：</p>\n<ul>\n<li>获取结构化知识（嘉宾信息）</li>\n<li>实时信息获取能力（网络搜索）</li>\n<li>特定领域的工具（天气信息、中心统计）</li>\n<li>过去交互的记忆</li>\n</ul>\n<p>凭借这些功能，阿尔弗雷德现在已经具备了成为完美主持人的能力，能够回答关于嘉宾的问题，提供最新信息，并确保盛典顺利进行——甚至还能把握烟花表演的完美时机！</p>\n<blockquote>\n<p>[!TIP] 既然你已经构建了一个完整的智能体，你或许想要进行探索：</p>\n<ul>\n<li>为您的特定用例创建更专业的工具</li>\n<li>使用嵌入向量实现更先进的RAG系统</li>\n<li>构建智能体协作的多智能体系统</li>\n<li>将您的智能体作为服务进行部署，以便他人可以与其交互</li>\n</ul>\n</blockquote>\n"
+}

@@ -1,0 +1,39 @@
+{
+  "title": "快速测验1",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "28837a5ad68107986f8852b6867830213b8a60bcf201fa24879c3fa6487f4486",
+  "sourcePath": "units/en/unit1/quiz1.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-is-an-agent",
+      "text": "Q1: 智能体是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-what-is-the-role-of-planning-in-an-agent",
+      "text": "Q2: 智能体的规划作用是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-how-do-tools-enhance-an-agents-capabilities",
+      "text": "Q3: 工具如何提升智能体的能力？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-how-do-actions-differ-from-tools",
+      "text": "Q4: 智能体与工具有何不同？"
+    },
+    {
+      "depth": 3,
+      "slug": "q5-what-role-do-large-language-models-llms-play-in-agents",
+      "text": "Q5: 大型语言模型在智能体中起什么作用？"
+    },
+    {
+      "depth": 3,
+      "slug": "q6-which-of-the-following-best-demonstrates-an-ai-agent",
+      "text": "Q6: 以下哪一项最能体现一个AI智能体？"
+    }
+  ],
+  "html": "<h3 id=\"q1-what-is-an-agent\">Q1: 智能体是什么？</h3>\n<p>以下哪一项最能描述智能体？</p>\n<div><details><summary>一种能够推理、规划并使用工具与周围环境交互以实现特定目标的 AI 模型。</summary><p><b>正确</b> · <span>这个定义概括了智能体的基本特征。</span></p></details><details><summary>一种仅处理静态文本的系统，没有任何与周围环境进行动态交互或执行有意义动作的机制。</summary><p><b>错误</b> · <span>智能体必须能够执行动作并与其环境进行交互。</span></p></details><details><summary>一种仅能回答查询的对话智能体，不具备执行任何操作或与外部系统交互的能力。</summary><p><b>错误</b> · <span>这样的聊天机器人没有执行动作的能力，这与智能体有所不同。</span></p></details><details><summary>一个在线信息库，提供静态内容，但不具备执行任务或与用户进行主动交互的能力。</summary><p><b>错误</b> · <span>智能体与其环境进行主动交互，而不仅仅是提供静态信息。</span></p></details></div>\n<hr/>\n<h3 id=\"q2-what-is-the-role-of-planning-in-an-agent\">Q2: 智能体的规划作用是什么？</h3>\n<p>为什么智能体在采取行动之前需要计划？</p>\n<div><details><summary>主要存储或调用过去的互动，而不是规划一系列未来的行动。</summary><p><b>错误</b> · <span>规划是关于确定未来的行动，而不是存储过去的互动。</span></p></details><details><summary>决定执行动作的顺序，并选择满足用户需求所需的适当工具。</summary><p><b>正确</b> · <span>规划有助于智能体确定完成任务的最佳步骤和工具。</span></p></details><details><summary>执行一系列任意且不协调的动作，这些动作缺乏任何明确的策略或目标。</summary><p><b>错误</b> · <span>规划确保智能体的行动是有目的性的，而非随机的。</span></p></details><details><summary>仅进行文本转换或翻译，而忽略了制定有意识的行动序列或运用战略推理的任何过程。</summary><p><b>错误</b> · <span>规划是关于构建行动的结构，而不仅仅是转换文本。</span></p></details></div>\n<hr/>\n<h3 id=\"q3-how-do-tools-enhance-an-agents-capabilities\">Q3: 工具如何提升智能体的能力？</h3>\n<p>为什么智能体需要工具调用？</p>\n<div><details><summary>这些工具实际上没有任何实际作用，也无法提升智能体执行超出基本文本生成之外的动作的能力。</summary><p><b>错误</b> · <span>工具通过允许智能体执行超出文本生成的动作，从而扩展其能力。</span></p></details><details><summary>这些工具仅用于内存存储，没有任何能力来促进任务的执行或提升交互性能。</summary><p><b>错误</b> · <span>工具主要用于执行操作，而不仅仅是存储数据。</span></p></details><details><summary>这些工具严格限制了智能体的功能，使其只能生成文本，从而无法执行更广泛的互动操作。</summary><p><b>错误</b> · <span>相反，工具使智能体能够超越基于文本的响应。</span></p></details><details><summary>这些工具让智能体能够执行文本生成模型无法直接完成的任务，例如制作咖啡或生成图像。</summary><p><b>正确</b> · <span>这些工具使智能体能够与现实世界互动并完成任务。</span></p></details></div>\n<hr/>\n<h3 id=\"q4-how-do-actions-differ-from-tools\">Q4: 智能体与工具有何不同？</h3>\n<p>Actions和Tools之间的关键区别是什么？</p>\n<div><details><summary>行动是指智能体采取的步骤，而工具则是智能体可以用来执行这些行动的外部资源。</summary><p><b>正确</b> · <span>行动是更高层次的目标，而工具则是智能体可以调用的具体功能。</span></p></details><details><summary>智能体和工具是完全相同的组件，可以互换使用，它们之间没有明显区别。</summary><p><b>错误</b> · <span>不，行动是目标或任务，而工具是智能体用来实现这些目标的特定工具。</span></p></details><details><summary>工具被视为可用于各种功能的广泛实用工具，而动作则被错误地认为仅限于物理交互。</summary><p><b>错误</b> · <span>不一定。动作可以包含数字任务和物理任务。</span></p></details><details><summary>智能体在决定和执行动作时，必然需要使用大型语言模型，而工具则设计为无需此类依赖即可自主运行。</summary><p><b>错误</b> · <span>虽然大型语言模型有助于决定行动，但行动本身并不依赖于大型语言模型。</span></p></details></div>\n<hr/>\n<h3 id=\"q5-what-role-do-large-language-models-llms-play-in-agents\">Q5: 大型语言模型在智能体中起什么作用？</h3>\n<p>智能体如何为智能体的功能做出贡献？</p>\n<div><details><summary>大型语言模型仅充当存储信息的被动存储库，不具备主动处理输入或生成动态响应的能力。</summary><p><b>错误</b> · <span>大型语言模型能够主动处理文本输入并生成响应，而不仅仅是存储信息。</span></p></details><details><summary>大型语言模型充当智能体的推理“大脑”，处理文本输入以理解指令并制定行动方案。</summary><p><b>正确</b> · <span>大型语言模型使智能体能够解释、规划和决定下一步行动。</span></p></details><details><summary>人们错误地认为 LLM 仅用于图像处理，而实际上它们的主要功能是处理与生成文本。</summary><p><b>错误</b> · <span>大型语言模型主要处理文本，尽管它们有时也能与多模态输入进行交互。</span></p></details><details><summary>大型语言模型被认为与智能体的运行完全无关，这意味着它们在任何实际应用中都是完全多余的。</summary><p><b>错误</b> · <span>大型语言模型是现代智能体的核心组成部分。</span></p></details></div>\n<hr/>\n<h3 id=\"q6-which-of-the-following-best-demonstrates-an-ai-agent\">Q6: 以下哪一项最能体现一个AI智能体？</h3>\n<p>哪个现实世界的例子最能体现智能体在工作中的表现？</p>\n<div><details><summary>网站上的一个静态常见问题解答页面，提供固定的信息，缺乏任何交互性或动态响应功能。</summary><p><b>错误</b> · <span>静态的FAQ页面不会与用户进行动态交互或采取任何行动。</span></p></details><details><summary>一个简单的计算器，它根据固定的规则执行算术运算，没有任何推理或规划的能力。</summary><p><b>错误</b> · <span>计算器遵循固定的规则，而不进行推理或规划，因此它不是智能体。</span></p></details><details><summary>像 Siri 或 Alexa 这样的虚拟助手，能够理解语音命令，对命令进行推理，并执行诸如设置提醒或发送消息之类的任务。</summary><p><b>正确</b> · <span>这个示例包括推理、规划以及与环境的交互。</span></p></details><details><summary>一款视频游戏中的非玩家角色，其行为遵循固定的回应脚本，不具备推理、计划或使用外部工具的能力。</summary><p><b>错误</b> · <span>除非NPC能够推理、规划并使用工具，否则它无法作为AI智能体发挥作用。</span></p></details></div>\n<hr/>\n<p>恭喜你完成了这个测验🥳！如果你需要复习某些内容，请花时间重新学习这一章节，以巩固你的知识，然后再深入探索“智能体的大脑”：大型语言模型。</p>\n"
+}

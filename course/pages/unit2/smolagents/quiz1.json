@@ -1,0 +1,34 @@
+{
+  "title": "小测验（未评分）",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "9966d939c57221157cec41b186bb598372ec3b9ea01e1879068fe30e4b64b9a0",
+  "sourcePath": "units/en/unit2/smolagents/quiz1.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-is-one-of-the-primary-advantages-of-choosing-smolagents-over-other-frameworks",
+      "text": "Q1: 选择智能体作为工具调用的主要优势之一是什么？ smolagents 相比其他框架？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-in-which-scenario-would-you-likely-benefit-most-from-using-smolagents",
+      "text": "Q2: 在哪种情况下，使用 smolagents 可能会带来最大的好处？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-smolagents-offers-flexibility-in-model-integration-which-statement-best-reflects-its-approach",
+      "text": "Q3: smolagents在模型集成方面提供了灵活性。以下哪项陈述最能反映其方法？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-how-does-smolagents-handle-the-debate-between-code-based-actions-and-json-based-actions",
+      "text": "Q4: smolagents是如何处理基于代码的动作与基于JSON的动作之间的争论的？"
+    },
+    {
+      "depth": 3,
+      "slug": "q5-how-does-smolagents-integrate-with-the-hugging-face-hub-for-added-benefits",
+      "text": "Q5: smolagents是如何与Hugging Face Hub集成以提供额外优势的？"
+    }
+  ],
+  "html": "<span id=\"quiz1\"></span>\n<p>让我们来测试一下你对…的理解。 <code>smolagents</code> 来个快速测验吧！记住，自我测试有助于巩固学习，并帮助我们发现需要复习的环节。</p>\n<p>这是一个可选的测验，不会进行评分。</p>\n<h3 id=\"q1-what-is-one-of-the-primary-advantages-of-choosing-smolagents-over-other-frameworks\">Q1: 选择智能体作为工具调用的主要优势之一是什么？ <code>smolagents</code> 相比其他框架？</h3>\n<p>以下哪项陈述最能概括该智能体的核心优势 <code>smolagents</code> 方法？</p>\n<div><details><summary>它使用高度专业化的配置文件和陡峭的学习曲线，以确保只有经验丰富的开发人员才能使用它。</summary><p><b>错误</b> · <span>smolagents 的设计旨在实现简洁性和最小的代码复杂度，而不是陡峭的学习曲线。</span></p></details><details><summary>它支持以代码优先的方式开发，同时具有最少的抽象层次，使得智能体能够通过Python函数调用直接进行交互。</summary><p><b>正确</b> · <span>是的，smolagents强调一种直接、以代码为中心的设计，尽量减少抽象层次。</span></p></details><details><summary>它专注于基于 JSON 的操作，使得智能体无需编写任何代码。</summary><p><b>错误</b> · <span>虽然 smolagents 支持基于 JSON 的工具调用 (ToolCallingAgents)，但该库强调使用基于代码的方案，即 CodeAgents。</span></p></details><details><summary>它与单一的LLM提供商和专用硬件深度融合。</summary><p><b>错误</b> · <span>smolagents支持多种模型提供商，且不需要专用硬件。</span></p></details></div>\n<hr/>\n<h3 id=\"q2-in-which-scenario-would-you-likely-benefit-most-from-using-smolagents\">Q2: 在哪种情况下，使用 smolagents 可能会带来最大的好处？</h3>\n<p>哪种情况与 smolagents 最擅长的功能最为匹配？</p>\n<div><details><summary>快速原型设计或实验智能体逻辑，尤其是在应用程序相对简单的情况下</summary><p><b>正确</b> · <span>是的，smolagents 旨在实现简单且高效的智能体创建，无需复杂的设置流程。</span></p></details><details><summary>构建一种大规模企业系统，该系统需要数十种微服务以及实时数据管道。</summary><p><b>错误</b> · <span>虽然可能，但 smolagents 更侧重于轻量级、以代码为中心的实验，而非庞大的企业级基础设施。</span></p></details><details><summary>需要一种仅支持基于云的大型语言模型且禁止本地推理的框架</summary><p><b>错误</b> · <span>smolagents 提供了与本地或托管模型灵活集成的功能，并非仅适用于基于云的 LLM。</span></p></details><details><summary>一种需要高级编排、多模态感知以及即插即用型企业级功能的场景</summary><p><b>错误</b> · <span>虽然可以集成高级功能，但 smolagents 本身在核心部分非常轻量级且简洁。</span></p></details></div>\n<hr/>\n<h3 id=\"q3-smolagents-offers-flexibility-in-model-integration-which-statement-best-reflects-its-approach\">Q3: smolagents在模型集成方面提供了灵活性。以下哪项陈述最能反映其方法？</h3>\n<p>选择最能准确描述 smolagents 与 LLM 交互方式的描述。</p>\n<div><details><summary>它只提供了一个内置模型，不允许自定义集成。</summary><p><b>错误</b> · <span>smolagents支持多种不同的后端和用户定义的模型。</span></p></details><details><summary>这需要您为每个大型语言模型的使用实现自己的模型连接器。</summary><p><b>错误</b> · <span>有多种预构建的连接器，使得LLM集成变得简单直观。</span></p></details><details><summary>它仅与开源的LLM集成，而不与商业API集成。</summary><p><b>错误</b> · <span>smolagents可以与开源和商业模型API进行集成。</span></p></details><details><summary>它可以与多种大型语言模型一起使用，提供预定义的类，如 TransformersModel、InferenceClientModel 和 LiteLLMModel。</summary><p><b>正确</b> · <span>这是正确的。smolagents通过多种类支持灵活的模型集成。</span></p></details></div>\n<hr/>\n<h3 id=\"q4-how-does-smolagents-handle-the-debate-between-code-based-actions-and-json-based-actions\">Q4: smolagents是如何处理基于代码的动作与基于JSON的动作之间的争论的？</h3>\n<p>以下哪项陈述能够准确描述 smolagents 关于动作格式的理念？</p>\n<div><details><summary>它仅允许所有智能体任务使用基于 JSON 的操作，需要一个解析器来提取工具调用。</summary><p><b>错误</b> · <span>工具调用智能体使用基于 JSON 的调用方式，但 smolagents 还提供了一个主要的代码智能体选项，用于编写 Python 代码。</span></p></details><details><summary>该工具专注于通过智能体进行基于代码的操作，同时也支持使用工具调用进行基于JSON的操作，对应的工具调用智能体则被称为ToolCallingAgent。</summary><p><b>正确</b> · <span>是的，smolagents主要推荐基于代码的动作，但同时也为偏好或需要JSON格式的用户提供了替代方案。</span></p></details><details><summary>它禁止任何外部函数调用，而是要求所有逻辑都完全位于智能体内部。</summary><p><b>错误</b> · <span>smolagents 专门设计用于让大型语言模型能够外部调用工具或代码。</span></p></details><details><summary>用户需要在运行智能体之前，手动将每个代码片段转换为 JSON 对象。</summary><p><b>错误</b> · <span>smolagents可以在CodeAgent路径内自动生成代码片段，无需手动进行JSON转换。</span></p></details></div>\n<hr/>\n<h3 id=\"q5-how-does-smolagents-integrate-with-the-hugging-face-hub-for-added-benefits\">Q5: smolagents是如何与Hugging Face Hub集成以提供额外优势的？</h3>\n<p>以下哪项陈述准确描述了 Hub 集成的核心优势之一？</p>\n<div><details><summary>它会自动将所有公共模型升级到商业许可证级别。</summary><p><b>错误</b> · <span>智能体集成不会改变模型或工具的许可等级。</span></p></details><details><summary>这完全禁用了本地推理，只能使用远程模型。</summary><p><b>错误</b> · <span>如果用户愿意，他们仍然可以进行本地推理；向中心节点推送并不会覆盖本地使用。</span></p></details><details><summary>它允许您推送和共享智能体或工具，使它们能够被其他开发者轻松发现并重复使用。</summary><p><b>正确</b> · <span>smolagents支持将智能体和工具上传到HF Hub，以便其他人复用。</span></p></details><details><summary>它永久存储了所有基于代码的智能体，从而防止任何更新或版本控制。</summary><p><b>错误</b> · <span>Hub 仓库支持更新和版本控制，因此您可以随时修改基于代码的智能体。</span></p></details></div>\n<hr/>\n<p>恭喜你完成了这个测验！🎉 如果你有任何题目没有答对，建议重新复习一下。 <em>为何使用 smolagents</em> 本节为更深入理解而设。如果你掌握得不错，那么你可以继续探索 smolagents 中更高级的主题了！</p>\n"
+}

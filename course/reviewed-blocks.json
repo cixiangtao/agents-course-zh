@@ -1,0 +1,15 @@
+{
+  "7234a5bba3c27698ce6c64f6c6cb5656e947a22991abf209810ea05fd158b697": "<h1>智能体入门</h1>",
+  "8827beda0d6151a92cecd58151a491ac7d03d1c7595a938cb24bd7162dc15a6e": "<img alt=\"第 1 单元封面\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/thumbnail.jpg\"/>",
+  "3499518bac770d80834edc8e2f5543c1d816f7d49e18afff18cb4f8feca4e74a": "<p>欢迎来到第 1 单元！这一单元会带你掌握 <strong>AI 智能体的基础知识</strong>。</p>",
+  "65275ad7412649764f8bf632279a302311d4b85efe2a937e2a28dacfe012fea5": "<ul>\n<li><strong>认识智能体</strong>\n<ul>\n<li>什么是智能体？它怎样工作？</li>\n<li>智能体怎样通过推理和规划做决定？</li>\n</ul>\n</li>\n<li><strong>大语言模型（LLM）在智能体中的作用</strong>\n<ul>\n<li>大语言模型怎样充当智能体的“大脑”？</li>\n<li>大语言模型怎样用消息（Messages）来组织对话？</li>\n</ul>\n</li>\n<li><strong>工具与行动</strong>\n<ul>\n<li>智能体怎样使用外部工具与环境交互？</li>\n<li>怎样为自己的智能体编写并接入工具？</li>\n</ul>\n</li>\n<li><strong>智能体的工作流程</strong>\n<ul>\n<li><em>思考 → 行动 → 观察</em>。</li>\n</ul>\n</li>\n</ul>",
+  "c6f13ae0e8a221e9a453dcd349c67facb6e54ea5b946ad0c29c56c93ce1be594": "<p>学完这些内容后，你将使用 <code>smolagents</code> <strong>构建自己的第一个智能体</strong>！</p>",
+  "f92ad77c8e75dbeafe6293bf69ee216fae4db8354565a3f96df6b550d6a00c58": "<p>这个智能体名叫 Alfred。它将完成一个简单的任务，让你看到刚学到的概念如何用在实践中。</p>",
+  "a0de6beca2f8639b5c0beb94884c7791c66c97d401b7187d14e75a91f87ce835": "<p>你还会学到怎样<strong>把智能体发布到 Hugging Face Spaces</strong>，这样就能和朋友、同事分享它了。</p>",
+  "fab77a36ed7e537ad45bdff83f8475381780172cf19fa3ab60abae63a8ff3d02": "<p>单元末尾有一项测验。通过后，你将获得这门课的<strong>第一张证书</strong>——🎓 智能体基础证书。</p>",
+  "4c5536fc9d2e7edb1c034f02dc5507bf20ef59acbfe16037c5cfa91b1de14d0d": "<img alt=\"智能体基础证书示例\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/certificate-example.jpg\"/>",
+  "d3f7a44f1fa3b933eb49aba997e46209860f8097cf70cf654a6a379ba98e64e6": "<p>这一单元是你的起点。先在这里打好基础，再继续探索更深入的主题。</p>",
+  "80dcefaefb4fce949306611d774dcf6eceace484f7609d9b5579c99d046cd66e": "<img alt=\"第 1 单元学习计划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/whiteboard-no-check.jpg\"/>",
+  "a93903e0869ad5ffb120ecf43e78c5406615662e434b681e2a33b8af024a7df6": "<p>这一单元的内容很多，可以慢慢学，随时回来重读。</p>",
+  "5c394919ca50ed3dfc4a5398149911582d962c4648847f578b90c2ad75dcb98d": "<p>准备好了吗？我们开始吧！🚀</p>"
+}

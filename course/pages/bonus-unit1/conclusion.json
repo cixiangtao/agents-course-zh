@@ -1,0 +1,14 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "72e275f22fd6c9fe1da54c6639f184e7d5070c7996f38a2c4829915dfbfcd099",
+  "sourcePath": "units/en/bonus-unit1/conclusion.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "keep-learning-stay-awesome",
+      "text": "继续学习，保持出色 🤗"
+    }
+  ],
+  "html": "<span id=\"conclusion\"></span>\n<p>恭喜你完成了这个第一个附加单元 🥳</p>\n<p>你刚刚 <strong>掌握了理解工具调用的方法，以及如何对模型进行微调以执行工具调用。</strong>!</p>\n<p>如果现在我们有一个建议，那就是尝试 <strong>微调不同的模型</strong>。 <strong>学习的最佳方式就是尝试。</strong></p>\n<p>在下一个单元中，你将学习如何使用 <strong>最先进的框架，例如 <code>smolagents</code>, <code>LlamaIndex</code> 和 <code>LangGraph</code></strong>.</p>\n<p>最后，我们非常希望 <strong>想听听你对这门课程的看法，以及我们如何改进它。</strong>如果您有一些反馈，请👉 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">填写此表格</a></p>\n<h3 id=\"keep-learning-stay-awesome\">继续学习，保持出色 🤗</h3>\n"
+}

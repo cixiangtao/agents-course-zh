@@ -1,0 +1,44 @@
+{
+  "title": "简介 LangGraph",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "b7702d7a141aae95f8a1ef8f8d7fb3138301771d0d8c3071ba8b6bb742ac6d22",
+  "sourcePath": "units/en/unit2/langgraph/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "module-overview",
+      "text": "模块概述"
+    },
+    {
+      "depth": 3,
+      "slug": "1-what-is-langgraph-and-when-to-use-it",
+      "text": "1️⃣ LangGraph是什么，何时使用它？"
+    },
+    {
+      "depth": 3,
+      "slug": "2-building-blocks-of-langgraph",
+      "text": "2️⃣ LangGraph的构建基础"
+    },
+    {
+      "depth": 3,
+      "slug": "3-alfred-the-mail-sorting-butler",
+      "text": "3️⃣ 阿尔弗雷德，邮件分拣的智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "4-alfred-the-document-analyst-agent",
+      "text": "4️⃣ 智能体 Alfred，文档分析智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "5-quiz",
+      "text": "5️⃣ 测验"
+    },
+    {
+      "depth": 2,
+      "slug": "resources",
+      "text": "资源"
+    }
+  ],
+  "html": "<span id=\"introduction-to-langgraph\"></span>\n<img alt=\"单元2.3 缩略图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/LangGraph.png\"/>\n<p>欢迎来到我们旅程的下一环节，在这里你将学习 <strong>如何构建应用程序</strong> 使用 <a href=\"https://github.com/langchain-ai/langgraph\" rel=\"noopener noreferrer\"><code>LangGraph</code></a> 一种框架，旨在帮助您构建和协调复杂的LLM工作流程。</p>\n<p><code>LangGraph</code> 是一个允许你构建的框架 <strong>生产就绪</strong> 通过为您提供应用程序 <strong>控制</strong> 智能体在智能体的流程中发挥作用。</p>\n<h2 id=\"module-overview\">模块概述</h2>\n<p>在本单元中，你将了解到：</p>\n<h3 id=\"1-what-is-langgraph-and-when-to-use-it\">1️⃣ <a href=\"/agents-course-zh/unit2/langgraph/when_to_use_langgraph/\" rel=\"noopener noreferrer\">LangGraph是什么，何时使用它？</a></h3>\n<h3 id=\"2-building-blocks-of-langgraph\">2️⃣ <a href=\"/agents-course-zh/unit2/langgraph/building_blocks/\" rel=\"noopener noreferrer\">LangGraph的构建基础</a></h3>\n<h3 id=\"3-alfred-the-mail-sorting-butler\">3️⃣ <a href=\"/agents-course-zh/unit2/langgraph/first_graph/\" rel=\"noopener noreferrer\">阿尔弗雷德，邮件分拣的智能体</a></h3>\n<h3 id=\"4-alfred-the-document-analyst-agent\">4️⃣ <a href=\"/agents-course-zh/unit2/langgraph/document_analysis_agent/\" rel=\"noopener noreferrer\">智能体 Alfred，文档分析智能体</a></h3>\n<h3 id=\"5-quiz\">5️⃣ <a href=\"https://huggingface.co/learn/agents-course/en/unit2/langgraph/quizz1\" rel=\"noopener noreferrer\">测验</a></h3>\n<blockquote>\n<p>[!警告]\n本部分的示例需要访问一个强大的LLM/VLM模型。我们使用GPT-4o API来运行这些示例，因为其与LangGraph的兼容性最佳。</p>\n</blockquote>\n<p>到本单元结束时，你将能够构建健壮、有组织且可生产的应用程序！</p>\n<p>话虽如此，本节是对 LangGraph的介绍，而更高级的主题可以在免费的 LangChain 学院课程中找到： <a href=\"https://academy.langchain.com/courses/intro-to-langgraph\" rel=\"noopener noreferrer\">LangGraph简介</a></p>\n<p>让我们开始吧！</p>\n<h2 id=\"resources\">资源</h2>\n<ul>\n<li><a href=\"https://langchain-ai.github.io/langgraph/\" rel=\"noopener noreferrer\">LangGraph 智能体</a> - 智能体调用 LangGraph 的示例</li>\n<li><a href=\"https://academy.langchain.com/courses/intro-to-langgraph\" rel=\"noopener noreferrer\">LangChain学院</a> 来自LangChain的关于LangGraph的完整课程</li>\n</ul>\n"
+}

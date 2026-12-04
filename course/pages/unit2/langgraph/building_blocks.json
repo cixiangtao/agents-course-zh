@@ -1,0 +1,34 @@
+{
+  "title": "LangGraph的构建基础",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "cf8e76c9d3baee866c792540acc0d9b065b94d2b6a0d736c1c9bf60cd09b0f09",
+  "sourcePath": "units/en/unit2/langgraph/building_blocks.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "1-state",
+      "text": "状态"
+    },
+    {
+      "depth": 2,
+      "slug": "2-nodes",
+      "text": "2. 节点"
+    },
+    {
+      "depth": 2,
+      "slug": "3-edges",
+      "text": "3. 边缘"
+    },
+    {
+      "depth": 2,
+      "slug": "4-stategraph",
+      "text": "4. 状态图"
+    },
+    {
+      "depth": 2,
+      "slug": "whats-next",
+      "text": "接下来是什么？"
+    }
+  ],
+  "html": "<span id=\"building-blocks-of-langgraph\"></span>\n<p>要使用 LangGraph 构建应用程序，你需要了解其核心组件。让我们来探讨一下构成 LangGraph 应用程序的基本组成部分。</p>\n<img alt=\"构建基础\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/Building_blocks.png\"/>\n<p>在 LangGraph中的应用程序始于一个 <strong>entrypoint</strong>，并且根据执行情况，流程可能会转移到某个函数，直到达到终点。</p>\n<img alt=\"应用程序\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/application.png\"/>\n<h2 id=\"1-state\">状态</h2>\n<p><strong>状态</strong> 这是 LangGraph 的核心概念。它代表了流经你应用程序的所有信息。</p>\n<pre><code class=\"language-python\">from typing_extensions import TypedDict\n\nclass State(TypedDict):\n    graph_state: str\n</code></pre>\n<p>这个状态是 <strong>用户定义</strong>因此，这些字段应该精心设计，以包含决策过程中所需的所有数据！</p>\n<blockquote>\n<p>💡 <strong>提示：</strong> 仔细考虑你的应用程序在步骤之间需要跟踪哪些信息。</p>\n</blockquote>\n<h2 id=\"2-nodes\">2. 节点</h2>\n<p><strong>节点</strong> 都是 Python 函数。每个节点：</p>\n<ul>\n<li>以状态作为输入</li>\n<li>执行某些操作</li>\n<li>返回状态的更新信息</li>\n</ul>\n<pre><code class=\"language-python\">def node_1(state):\n    print(\"---Node 1---\")\n    return {\"graph_state\": state['graph_state'] +\" I am\"}\n\ndef node_2(state):\n    print(\"---Node 2---\")\n    return {\"graph_state\": state['graph_state'] +\" happy!\"}\n\ndef node_3(state):\n    print(\"---Node 3---\")\n    return {\"graph_state\": state['graph_state'] +\" sad!\"}\n</code></pre>\n<p>例如，节点可以包含：</p>\n<ul>\n<li><strong>智能体调用</strong>: 生成文本或做出决策</li>\n<li><strong>工具调用</strong>: 与外部系统交互</li>\n<li><strong>条件逻辑</strong>: 确定下一步行动</li>\n<li><strong>人工干预</strong>: 从用户处获取输入</li>\n</ul>\n<blockquote>\n<p>💡 <strong>信息：</strong> 一些对整个工作流程至关重要的节点，如START和END，直接存在于LangGraph中。</p>\n</blockquote>\n<h2 id=\"3-edges\">3. 边缘</h2>\n<p><strong>边</strong> 连接节点并定义通过你的图的可能路径：</p>\n<pre><code class=\"language-python\">import random\nfrom typing import Literal\n\ndef decide_mood(state) -&gt; Literal[\"node_2\", \"node_3\"]:\n    \n    # Often, we will use state to decide on the next node to visit\n    user_input = state['graph_state'] \n    \n    # Here, let's just do a 50 / 50 split between nodes 2, 3\n    if random.random() &lt; 0.5:\n\n        # 50% of the time, we return Node 2\n        return \"node_2\"\n    \n    # 50% of the time, we return Node 3\n    return \"node_3\"\n</code></pre>\n<p>边可以是：</p>\n<ul>\n<li><strong>直接</strong>: 始终从节点A前往节点B</li>\n<li><strong>条件性</strong>: 根据当前状态选择下一个节点</li>\n</ul>\n<h2 id=\"4-stategraph\">4. 状态图</h2>\n<p>这个 <strong>StateGraph</strong> 是包含整个智能体工作流程的容器：</p>\n<pre><code class=\"language-python\">from IPython.display import Image, display\nfrom langgraph.graph import StateGraph, START, END\n\n# Build graph\nbuilder = StateGraph(State)\nbuilder.add_node(\"node_1\", node_1)\nbuilder.add_node(\"node_2\", node_2)\nbuilder.add_node(\"node_3\", node_3)\n\n# Logic\nbuilder.add_edge(START, \"node_1\")\nbuilder.add_conditional_edges(\"node_1\", decide_mood)\nbuilder.add_edge(\"node_2\", END)\nbuilder.add_edge(\"node_3\", END)\n\n# Add\ngraph = builder.compile()\n</code></pre>\n<p>这样就可以进行可视化了！</p>\n<pre><code class=\"language-python\"># View\ndisplay(Image(graph.get_graph().draw_mermaid_png()))\n</code></pre>\n<img alt=\"图可视化\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/basic_graph.jpeg\"/>\n<p>但最重要的是，被调用：</p>\n<pre><code class=\"language-python\">graph.invoke({\"graph_state\" : \"Hi, this is Lance.\"})\n</code></pre>\n<p>输出：</p>\n<pre><code>---Node 1---\n---Node 3---\n{'graph_state': 'Hi, this is Lance. I am sad!'}\n</code></pre>\n<h2 id=\"whats-next\">接下来是什么？</h2>\n<p>在下一节中，我们将把这些概念付诸实践，构建我们的第一个图。这个图可以让Alfred接收你的电子邮件，对其进行分类，并在邮件是真实邮件的情况下给出初步的回复。</p>\n"
+}

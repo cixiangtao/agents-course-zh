@@ -1,0 +1,59 @@
+{
+  "title": "文档分析图",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "a12ea8e7a32a0148cc337748c838ad47b7895f1ee6989c16166f10de7806eef5",
+  "sourcePath": "units/en/unit2/langgraph/document_analysis_agent.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "the-butlers-workflow",
+      "text": "智能体的工作流程"
+    },
+    {
+      "depth": 2,
+      "slug": "setting-up-the-environment",
+      "text": "设置环境"
+    },
+    {
+      "depth": 2,
+      "slug": "defining-agents-state",
+      "text": "定义智能体的状态"
+    },
+    {
+      "depth": 2,
+      "slug": "preparing-tools",
+      "text": "准备工具"
+    },
+    {
+      "depth": 2,
+      "slug": "the-nodes",
+      "text": "节点"
+    },
+    {
+      "depth": 2,
+      "slug": "the-react-pattern-how-i-assist-mr-wayne",
+      "text": "ReAct模式：我如何协助韦恩先生"
+    },
+    {
+      "depth": 2,
+      "slug": "the-butler-in-action",
+      "text": "智能体在行动"
+    },
+    {
+      "depth": 3,
+      "slug": "example-1-simple-calculations",
+      "text": "示例1：简单计算"
+    },
+    {
+      "depth": 3,
+      "slug": "example-2-analyzing-master-waynes-training-documents",
+      "text": "示例2：分析韦恩大师的训练文档"
+    },
+    {
+      "depth": 2,
+      "slug": "key-takeaways",
+      "text": "关键要点"
+    }
+  ],
+  "html": "<span id=\"document-analysis-graph\"></span>\n<p>阿尔弗雷德随时为您服务。作为韦恩先生的可靠管家，我有幸记录下我是如何协助韦恩先生处理各种文档工作的。在他忙于夜间活动的时候，我会确保他所有的文件、培训计划以及营养计划都得到妥善的分析和整理。</p>\n<p>在离开之前，他留下了一张写有本周训练计划的纸条。于是，我承担起了制定计划的责任。 <strong>菜单</strong> 用于明天的餐饮。</p>\n<p>对于未来的此类事件，让我们使用 LangGraph 创建一个文档分析系统，以满足韦恩先生的需求。该系统可以：</p>\n<ol>\n<li>处理图像文档</li>\n<li>使用视觉模型提取文本（视觉语言模型）</li>\n<li>在需要时进行计算（以演示常规工具）</li>\n<li>分析内容并提供简洁的摘要</li>\n<li>执行与文档相关的特定指令</li>\n</ol>\n<h2 id=\"the-butlers-workflow\">智能体的工作流程</h2>\n<p>我们构建的工作流程遵循以下结构化的模式：</p>\n<p><img alt=\"巴特勒文档分析工作流程\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/alfred_flow.png\"/></p>\n<blockquote>\n<p>[!TIP] 您可以按照代码进行操作。 <a href=\"https://huggingface.co/agents-course/notebooks/blob/main/unit2/langgraph/agent.ipynb\" rel=\"noopener noreferrer\">这个笔记本</a> 您可以使用 Google Colab来运行它。</p>\n</blockquote>\n<h2 id=\"setting-up-the-environment\">设置环境</h2>\n<pre><code class=\"language-python\">%pip install langgraph langchain_openai langchain_core\n</code></pre>\n<p>以及导入：</p>\n<pre><code class=\"language-python\">import base64\nfrom typing import List, TypedDict, Annotated, Optional\nfrom langchain_openai import ChatOpenAI\nfrom langchain_core.messages import AnyMessage, SystemMessage, HumanMessage\nfrom langgraph.graph.message import add_messages\nfrom langgraph.graph import START, StateGraph\nfrom langgraph.prebuilt import ToolNode, tools_condition\nfrom IPython.display import Image, display\n</code></pre>\n<h2 id=\"defining-agents-state\">定义智能体的状态</h2>\n<p>这个状态比我们之前看到的那些要复杂一些。\n<code>AnyMessage</code> 是Langchain中的一个类，用于定义消息。 <code>add_messages</code> 是一种操作符，它添加最新的消息，而不是用最新的状态覆盖它。</p>\n<p>这是 LangGraph中的一个新概念，你可以在智能体的状态中添加操作符来定义它们相互作用的方式。</p>\n<pre><code class=\"language-python\">class AgentState(TypedDict):\n    # The document provided\n    input_file: Optional[str]  # Contains file path (PDF/PNG)\n    messages: Annotated[list[AnyMessage], add_messages]\n</code></pre>\n<h2 id=\"preparing-tools\">准备工具</h2>\n<pre><code class=\"language-python\">vision_llm = ChatOpenAI(model=\"gpt-4o\")\n\ndef extract_text(img_path: str) -&gt; str:\n    \"\"\"\n    Extract text from an image file using a multimodal model.\n    \n    Master Wayne often leaves notes with his training regimen or meal plans.\n    This allows me to properly analyze the contents.\n    \"\"\"\n    all_text = \"\"\n    try:\n        # Read image and encode as base64\n        with open(img_path, \"rb\") as image_file:\n            image_bytes = image_file.read()\n\n        image_base64 = base64.b64encode(image_bytes).decode(\"utf-8\")\n\n        # Prepare the prompt including the base64 image data\n        message = [\n            HumanMessage(\n                content=[\n                    {\n                        \"type\": \"text\",\n                        \"text\": (\n                            \"Extract all the text from this image. \"\n                            \"Return only the extracted text, no explanations.\"\n                        ),\n                    },\n                    {\n                        \"type\": \"image_url\",\n                        \"image_url\": {\n                            \"url\": f\"data:image/png;base64,{image_base64}\"\n                        },\n                    },\n                ]\n            )\n        ]\n\n        # Call the vision-capable model\n        response = vision_llm.invoke(message)\n\n        # Append extracted text\n        all_text += response.content + \"\\n\\n\"\n\n        return all_text.strip()\n    except Exception as e:\n        # A butler should handle errors gracefully\n        error_msg = f\"Error extracting text: {str(e)}\"\n        print(error_msg)\n        return \"\"\n\ndef divide(a: int, b: int) -&gt; float:\n    \"\"\"Divide a and b - for Master Wayne's occasional calculations.\"\"\"\n    return a / b\n\n# Equip the butler with tools\ntools = [\n    divide,\n    extract_text\n]\n\nllm = ChatOpenAI(model=\"gpt-4o\")\nllm_with_tools = llm.bind_tools(tools, parallel_tool_calls=False)\n</code></pre>\n<h2 id=\"the-nodes\">节点</h2>\n<pre><code class=\"language-python\">def assistant(state: AgentState):\n    # System message\n    textual_description_of_tool=\"\"\"\nextract_text(img_path: str) -&gt; str:\n    Extract text from an image file using a multimodal model.\n\n    Args:\n        img_path: A local image file path (strings).\n\n    Returns:\n        A single string containing the concatenated text extracted from each image.\ndivide(a: int, b: int) -&gt; float:\n    Divide a and b\n\"\"\"\n    image=state[\"input_file\"]\n    sys_msg = SystemMessage(content=f\"You are a helpful butler named Alfred that serves Mr. Wayne and Batman. You can analyse documents and run computations with provided tools:\\n{textual_description_of_tool} \\n You have access to some optional images. Currently the loaded image is: {image}\")\n\n    return {\n        \"messages\": [llm_with_tools.invoke([sys_msg] + state[\"messages\"])],\n        \"input_file\": state[\"input_file\"]\n    }\n</code></pre>\n<h2 id=\"the-react-pattern-how-i-assist-mr-wayne\">ReAct模式：我如何协助韦恩先生</h2>\n<p>让我来解释一下这个智能体的方法。这个智能体遵循所谓的ReAct模式（Reason-Act-Observe）。</p>\n<ol>\n<li><strong>理由</strong> 关于他的文件和请求</li>\n<li><strong>行动</strong> 通过使用合适的工具</li>\n<li><strong>观察</strong> 结果</li>\n<li><strong>重复</strong> 根据需要，直到我完全满足了他的需求</li>\n</ol>\n<p>这是一个使用 LangGraph的智能体简单实现。</p>\n<pre><code class=\"language-python\"># The graph\nbuilder = StateGraph(AgentState)\n\n# Define nodes: these do the work\nbuilder.add_node(\"assistant\", assistant)\nbuilder.add_node(\"tools\", ToolNode(tools))\n\n# Define edges: these determine how the control flow moves\nbuilder.add_edge(START, \"assistant\")\nbuilder.add_conditional_edges(\n    \"assistant\",\n    # If the latest message requires a tool, route to tools\n    # Otherwise, provide a direct response\n    tools_condition,\n)\nbuilder.add_edge(\"tools\", \"assistant\")\nreact_graph = builder.compile()\n\n# Show the butler's thought process\ndisplay(Image(react_graph.get_graph(xray=True).draw_mermaid_png()))\n</code></pre>\n<p>我们定义了一个 <code>tools</code> 包含我们工具列表的节点。 <code>assistant</code> 节点只是带有绑定工具的模型。\n我们创建了一个包含…的图。 <code>assistant</code> 和 <code>tools</code> 节点。</p>\n<p>我们添加了 <code>tools_condition</code> 边缘，用于路由 <code>End</code> 或为了 <code>tools</code> 基于是否 <code>assistant</code> 调用工具。</p>\n<p>现在，我们增加一个新的步骤：</p>\n<p>我们连接智能体 <code>tools</code> 回到节点 <code>assistant</code>，形成一个循环。</p>\n<ul>\n<li>之后 <code>assistant</code> 智能体执行， <code>tools_condition</code> 检查模型的输出是否为工具调用。</li>\n<li>如果是工具调用，流程将导向 <code>tools</code> 节点。</li>\n<li>这个 <code>tools</code> 智能体回连 <code>assistant</code>.</li>\n<li>这个循环会一直持续下去，只要智能体决定调用工具。</li>\n<li>如果模型响应不是工具调用，则流程将导向 END，从而终止进程。</li>\n</ul>\n<p><img alt=\"ReAct模式\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/Agent.png\"/></p>\n<h2 id=\"the-butler-in-action\">智能体在行动</h2>\n<h3 id=\"example-1-simple-calculations\">示例1：简单计算</h3>\n<p>以下是一个示例，展示了智能体在 LangGraph 中使用工具进行简单使用的案例。</p>\n<pre><code class=\"language-python\">messages = [HumanMessage(content=\"Divide 6790 by 5\")]\nmessages = react_graph.invoke({\"messages\": messages, \"input_file\": None})\n\n# Show the messages\nfor m in messages['messages']:\n    m.pretty_print()\n</code></pre>\n<p>对话将继续进行：</p>\n<pre><code>Human: Divide 6790 by 5\n\nAI Tool Call: divide(a=6790, b=5)\n\nTool Response: 1358.0\n\nAlfred: The result of dividing 6790 by 5 is 1358.0.\n</code></pre>\n<h3 id=\"example-2-analyzing-master-waynes-training-documents\">示例2：分析韦恩大师的训练文档</h3>\n<p>当韦恩大师离开他的训练记录和饮食笔记时：</p>\n<pre><code class=\"language-python\">messages = [HumanMessage(content=\"According to the note provided by Mr. Wayne in the provided images. What's the list of items I should buy for the dinner menu?\")]\nmessages = react_graph.invoke({\"messages\": messages, \"input_file\": \"Batman_training_and_meals.png\"})\n</code></pre>\n<p>交互将继续进行：</p>\n<pre><code>Human: According to the note provided by Mr. Wayne in the provided images. What's the list of items I should buy for the dinner menu?\n\nAI Tool Call: extract_text(img_path=\"Batman_training_and_meals.png\")\n\nTool Response: [Extracted text with training schedule and menu details]\n\nAlfred: For the dinner menu, you should buy the following items:\n\n1. Grass-fed local sirloin steak\n2. Organic spinach\n3. Piquillo peppers\n4. Potatoes (for oven-baked golden herb potato)\n5. Fish oil (2 grams)\n\nEnsure the steak is grass-fed and the spinach and peppers are organic for the best quality meal.\n</code></pre>\n<h2 id=\"key-takeaways\">关键要点</h2>\n<p>如果您希望创建自己的文档分析智能体，以下是需要考虑的关键点：</p>\n<ol>\n<li><strong>定义明确的工具</strong> 针对特定与文档相关的任务</li>\n<li><strong>创建一个健壮的状态跟踪器</strong> 维持工具调用之间的上下文</li>\n<li><strong>考虑错误处理</strong> 针对工具故障</li>\n<li><strong>保持上下文意识</strong> 之前的交互次数（由操作员确认） <code>add_messages</code>)</li>\n</ol>\n<p>遵循这些原则，您也能提供堪比韦恩庄园的典范文档分析服务。</p>\n<p><em>我相信这个解释已经足够令人满意了。现在，如果你们不介意的话，韦恩大师的斗篷需要在今晚的活动之前进行处理。</em></p>\n"
+}

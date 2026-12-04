@@ -1,0 +1,19 @@
+{
+  "title": "考试时间到了！",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "f9cc3ac2be0edd13dbfc4f7485bced49232daf5084f7a63ce226715bd30835ce",
+  "sourcePath": "units/en/unit2/smolagents/final_quiz.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "instructions",
+      "text": "说明"
+    },
+    {
+      "depth": 2,
+      "slug": "quiz",
+      "text": "测验 🚀"
+    }
+  ],
+  "html": "<span id=\"exam-time\"></span>\n<p>在研读这些材料方面做得很好。 <code>smolagents</code>你已经取得了很大的成就。现在，是时候用一个小测验来检验你的知识了。🧠</p>\n<h2 id=\"instructions\">说明</h2>\n<ul>\n<li>这个测验包含代码问题。</li>\n<li>你将获得指导，以完成这些代码片段。</li>\n<li>仔细阅读说明，并相应地完成代码片段。</li>\n<li>对于每个问题，你将得到结果和一些反馈。</li>\n</ul>\n<p>🧘 <strong>该测验没有评分，也未经过认证。</strong>这是关于你理解的内容。 <code>smolagents</code> 了解库以及判断是否应该花更多时间在处理书面材料上。在接下来的单元中，你将通过用例和项目来检验这些知识。</p>\n<p>让我们开始吧！</p>\n<h2 id=\"quiz\">测验 🚀</h2>\n<iframe loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-presentation\" src=\"https://agents-course-unit2-smolagents-quiz.hf.space\" title=\"课程互动内容\"></iframe>\n<p>您还可以访问该测验 👉 <a href=\"https://huggingface.co/spaces/agents-course/unit2_smolagents_quiz\" rel=\"noopener noreferrer\">这里</a></p>\n"
+}

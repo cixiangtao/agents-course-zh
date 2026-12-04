@@ -1,0 +1,14 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "bf7c690933b22962b877e8c6655a66fcd2d6816caeaf03da860b4398ef5252a5",
+  "sourcePath": "units/en/unit1/conclusion.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "keep-learning-stay-awesome",
+      "text": "继续学习，保持出色 🤗"
+    }
+  ],
+  "html": "<span id=\"conclusion\"></span>\n<p>恭喜你完成了第一个单元 🥳</p>\n<p>你刚刚 <strong>掌握了智能体的基础知识</strong> 你现在已经创建了自己的第一个智能体！</p>\n<p>这是 <strong>如果你仍然对这些元素感到困惑，请理解是正常的。</strong>智能体是一个复杂的主题，通常需要一段时间才能完全理解。</p>\n<p><strong>花时间真正掌握这些材料</strong> 在继续之前，重要的是在进入有趣的部分之前，要掌握这些元素并打下坚实的基础。</p>\n<p>如果你通过了测验，别忘了领取你的证书 🎓 👉 <a href=\"https://huggingface.co/spaces/agents-course/unit1-certification-app\" rel=\"noopener noreferrer\">这里</a></p>\n<img alt=\"智能体基础证书示例\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/certificate-example.jpg\"/>\n<p>在下一个（奖励）单元中，你将学习到 <strong>对智能体进行微调以执行函数调用（即能够根据用户提示调用工具）</strong>.</p>\n<p>最后，我们非常希望 <strong>想听听你对这门课程的看法，以及我们如何改进它。</strong>如果您有一些反馈，请👉 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">填写此表格</a></p>\n<h3 id=\"keep-learning-stay-awesome\">继续学习，保持出色 🤗</h3>\n"
+}

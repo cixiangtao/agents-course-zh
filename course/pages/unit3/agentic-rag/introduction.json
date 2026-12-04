@@ -1,0 +1,19 @@
+{
+  "title": "智能体在用例中的使用介绍",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "a68f38b36280ecdb4403b764086551212c916b350ec69b571cc84920b42bb8f5",
+  "sourcePath": "units/en/unit3/agentic-rag/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "a-gala-to-remember",
+      "text": "难忘的盛会"
+    },
+    {
+      "depth": 2,
+      "slug": "the-gala-requirements",
+      "text": "Gala 要求"
+    }
+  ],
+  "html": "<span id=\"introduction-to-use-case-for-agentic-rag\"></span>\n<p><img alt=\"智能体RAG横幅\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit3/agentic-rag/thumbnail.jpg\"/></p>\n<p>在本单元中，我们将帮助我们的智能体阿尔弗雷德，他负责主持这场盛大活动，通过使用Agentic RAG来创建一个工具，以便能够回答有关活动宾客的问题。</p>\n<blockquote>\n<p>[!TIP]  \n这是一个适用于智能体的“现实世界”用例，你可以将其用于自己的项目或工作场所。如果你想更深入地了解这个项目的效果，为什么不尝试在自己的应用场景中应用它呢？也可以在 Discord 上分享你的经验。</p>\n</blockquote>\n<p>您可以选择课程中讨论的任何框架用于此用例。我们为每个框架提供了单独标签页中的代码示例。</p>\n<h2 id=\"a-gala-to-remember\">难忘的盛会</h2>\n<p>现在，是时候用一个实际的用例来实践一下了。让我们开始吧！</p>\n<p><strong>你决定举办本世纪最奢华、最盛大的派对。</strong> 这意味着豪华的宴席、迷人的舞者、著名的DJ、精美的饮品、令人叹为观止的烟花表演，以及更多精彩活动。</p>\n<p>阿尔弗雷德，你友好的智能体，正准备为这次聚会满足你的所有需求，并且 <strong>阿尔弗雷德将自行管理所有事务。</strong>为此，他需要获取关于该活动的所有信息，包括菜单、宾客、日程安排、天气预报等等！</p>\n<p>不仅如此，他还必须确保这次聚会能够取得成功。 <strong>他必须能够回答关于派对期间发生的任何问题。</strong>同时处理可能出现的意外情况。</p>\n<p>他无法独自完成这项工作，因此我们需要确保阿尔弗雷德能够获取所需的所有信息和工具。</p>\n<p>首先，让我们给他一份关于盛大的硬性要求清单。</p>\n<h2 id=\"the-gala-requirements\">Gala 要求</h2>\n<p>在智能体时代，一个受过适当教育的人 <strong>文艺复兴</strong> 需要具备三个主要特征。 <strong>体育、文化和科学知识</strong>因此，我们需要确保用我们的知识给客人留下深刻印象，为他们提供一次真正难忘的晚会。不过，为了避免任何冲突，有一些注意事项需要遵守。 <strong>像政治和宗教这样的主题，在庆典活动中应避免涉及。</strong> 这应该是一个有趣的聚会，不会有与信仰和理想相关的冲突。</p>\n<p>按照礼仪， <strong>一个好的智能体应该了解客人的背景。</strong>包括他们的兴趣和追求。一个出色的主持人还会与客人闲聊，并分享彼此的故事。</p>\n<p>最后，我们需要确保我们已经做好了准备。 <strong>一些关于天气的常识</strong> 为了确保我们能够持续获得实时更新，从而完美地安排烟花表演的时机，并以盛大的方式结束庆典！🎆</p>\n<p>如你所见，阿尔弗雷德需要大量的信息来举办这场盛大活动。\n幸运的是，我们可以通过提供一些信息来帮助并协助阿尔弗雷德做好准备。 <strong>检索增强生成（RAG）训练！</strong></p>\n<p>让我们先创建智能体所需的工具，以便阿尔弗雷德能够举办这场盛大活动！</p>\n"
+}

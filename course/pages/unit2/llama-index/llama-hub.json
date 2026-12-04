@@ -1,0 +1,19 @@
+{
+  "title": "LlamaHub简介",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "b52d62fe8a0f4d97af2af5ae3e42cbf05c2aa4af72dcd92ba2db86471b89dbc2",
+  "sourcePath": "units/en/unit2/llama-index/llama-hub.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "installation",
+      "text": "安装"
+    },
+    {
+      "depth": 2,
+      "slug": "usage",
+      "text": "使用方式"
+    }
+  ],
+  "html": "<span id=\"introduction-to-the-llamahub\"></span>\n<p><strong>LlamaHub是一个包含数百种集成、智能体和工具的注册表，你可以在LlamaIndex中使用它们。</strong></p>\n<p><img alt=\"LlamaHub\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/llama-index/llama-hub.png\"/></p>\n<p>在本课程中，我们将使用多种集成方式，因此我们先来看看 LlamaHub 以及它如何帮助我们。</p>\n<p>让我们来看看如何找到并安装所需组件的依赖库。</p>\n<h2 id=\"installation\">安装</h2>\n<p>LlamaIndex的安装说明以结构化的形式提供。 <strong>概述 <a href=\"https://llamahub.ai/\" rel=\"noopener noreferrer\">LlamaHub</a></strong>这一开始可能会让人感到有些难以应对，但大多数情况下 <strong>安装命令通常遵循易于记忆的格式。</strong>:</p>\n<pre><code class=\"language-bash\">pip install llama-index-{component-type}-{framework-name}\n</code></pre>\n<p>让我们尝试使用以下方式安装用于大型语言模型和嵌入组件的依赖项： <a href=\"https://llamahub.ai/l/llms/llama-index-llms-huggingface-api?from=llms\" rel=\"noopener noreferrer\">Hugging Face推理API集成</a>.</p>\n<pre><code class=\"language-bash\">pip install llama-index-llms-huggingface-api llama-index-embeddings-huggingface\n</code></pre>\n<h2 id=\"usage\">使用方式</h2>\n<p>安装完成后，我们可以查看使用模式。你会注意到，导入路径遵循安装命令！\n在下面，我们可以看到工具调用的示例。 <strong>Hugging Face推理API用于LLM组件</strong>.</p>\n<pre><code class=\"language-python\">from llama_index.llms.huggingface_api import HuggingFaceInferenceAPI\nimport os\nfrom dotenv import load_dotenv\n\n# Load the .env file\nload_dotenv()\n\n# Retrieve HF_TOKEN from the environment variables\nhf_token = os.getenv(\"HF_TOKEN\")\n\nllm = HuggingFaceInferenceAPI(\n    model_name=\"Qwen/Qwen2.5-Coder-32B-Instruct\",\n    temperature=0.7,\n    max_tokens=100,\n    token=hf_token,\n    provider=\"auto\"\n)\n\nresponse = llm.complete(\"Hello, how are you?\")\nprint(response)\n# I am good, how can I help you today?\n</code></pre>\n<p>太好了，我们现在知道如何找到、安装以及使用所需组件的集成功能了。\n<strong>让我们更深入地了解各个组成部分。</strong> 看看我们如何利用它们来构建自己的智能体。</p>\n"
+}

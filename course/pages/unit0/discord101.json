@@ -1,0 +1,29 @@
+{
+  "title": "（可选）Discord入门",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "4cd8813673405a3089afbd6b23c8ee14a8dc07aa6e3fe5e326469a9916a6e1c8",
+  "sourcePath": "units/en/unit0/discord101.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "the-agents-course-on-hugging-faces-discord-community",
+      "text": "Hugging Face的Discord社区中的智能体课程"
+    },
+    {
+      "depth": 2,
+      "slug": "tips-for-using-discord-effectively",
+      "text": "有效使用 Discord 的提示"
+    },
+    {
+      "depth": 3,
+      "slug": "how-to-join-a-server",
+      "text": "如何加入服务器"
+    },
+    {
+      "depth": 3,
+      "slug": "how-to-use-discord-effectively",
+      "text": "如何有效使用Discord"
+    }
+  ],
+  "html": "<span id=\"discord-101\"></span>\n<img alt=\"Discord礼仪\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/discord-etiquette.jpg\"/>\n<p>本指南旨在帮助您开始使用 Discord，这是一个在游戏和机器学习社区中流行的免费聊天平台。</p>\n<p>加入 Hugging Face 社区 Discord 服务器， <strong>拥有超过100,000名成员</strong>，通过点击 <a href=\"https://discord.gg/UrrTSsSyjb\" rel=\"noopener noreferrer\">这里</a>这是一个与他人建立联系的好地方！</p>\n<h2 id=\"the-agents-course-on-hugging-faces-discord-community\">Hugging Face的Discord社区中的智能体课程</h2>\n<p>在 Discord 上开始可能会有点令人不知所措，因此这里有一份快速指南，帮助您进行导航。</p>\n<p>HF社区服务器拥有一个充满活力的社区，成员们对各个领域都有浓厚的兴趣，通过论文讨论、活动等方式提供了学习的机会。</p>\n<p>之后 <a href=\"http://hf.co/join/discord\" rel=\"noopener noreferrer\">注册</a>，在智能体中介绍自己 <code>#introduce-yourself</code> 通道。</p>\n<p>我们为智能体课程创建了4个频道：</p>\n<ul>\n<li><code>agents-course-announcements</code>：用于 <strong>最新课程信息</strong>.</li>\n<li><code>🎓-agents-course-general</code>：用于 <strong>一般讨论和闲聊</strong>.</li>\n<li><code>agents-course-questions</code>：为了 <strong>提问并帮助你的同学</strong>.</li>\n<li><code>agents-course-showcase</code>：为了 <strong>展示你最优秀的智能体</strong>.</li>\n</ul>\n<p>此外，您还可以查看：</p>\n<ul>\n<li><code>smolagents</code>：用于 <strong>与库进行讨论和支持</strong>.</li>\n</ul>\n<h2 id=\"tips-for-using-discord-effectively\">有效使用 Discord 的提示</h2>\n<h3 id=\"how-to-join-a-server\">如何加入服务器</h3>\n<p>如果你不太熟悉 Discord，不妨看看这个。 <a href=\"https://support.discord.com/hc/en-us/articles/360034842871-How-do-I-join-a-Server#h_01FSJF9GT2QJMS2PRAW36WNBS8\" rel=\"noopener noreferrer\">指南</a> 关于如何连接服务器。</p>\n<p>以下是步骤的简要总结：</p>\n<ol>\n<li>点击 <a href=\"https://discord.gg/UrrTSsSyjb\" rel=\"noopener noreferrer\">邀请链接</a>.</li>\n<li>使用您的 Discord 账户登录，如果您还没有账户，请创建一个。</li>\n<li>验证你并非人工智能智能体！</li>\n<li>设置你的昵称和头像。</li>\n<li>点击“加入服务器”。</li>\n</ol>\n<h3 id=\"how-to-use-discord-effectively\">如何有效使用Discord</h3>\n<p>以下是一些有效使用 Discord 的提示：</p>\n<ul>\n<li><strong>语音通道</strong> 虽然文本聊天更为常用，但还有其他可用的方式。</li>\n<li>可以使用工具调用来格式化文本 <strong>Markdown 风格</strong>这特别适用于编写代码。请注意，Markdown在链接方面并不适用。</li>\n<li>考虑开启以下主题： <strong>长谈</strong> 为了组织讨论。</li>\n</ul>\n<p>希望这份指南对您有所帮助！如果您有任何问题，请随时在 Discord 上向我们提问 🤗。</p>\n"
+}

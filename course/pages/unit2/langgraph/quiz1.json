@@ -1,0 +1,34 @@
+{
+  "title": "测试你对 LangGraph的理解",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "5d256707b01e28fcd6f5ab29808ec202fd49c326751c7432f2dd0fbc6ca13be8",
+  "sourcePath": "units/en/unit2/langgraph/quiz1.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-is-the-primary-purpose-of-langgraph",
+      "text": "Q1: LangGraph的主要用途是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-in-the-context-of-the-control-vs-freedom-trade-off-where-does-langgraph-stand",
+      "text": "Q2: 在“控制与自由”的权衡背景下，LangGraph处于什么位置？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-what-role-does-state-play-in-langgraph",
+      "text": "Q3: 在 LangGraph中，State扮演什么角色？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-what-is-a-conditional-edge-in-langgraph",
+      "text": "Q4: LangGraph中的条件边是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q5-how-does-langgraph-help-address-the-hallucination-problem-in-llms",
+      "text": "Q5: LangGraph如何帮助解决LLM中的幻觉问题？"
+    }
+  ],
+  "html": "<span id=\"test-your-understanding-of-langgraph\"></span>\n<p>让我们来测试一下你对…的理解。 <code>LangGraph</code> 来个快速小测验吧！这将有助于巩固我们迄今为止所涵盖的关键概念。</p>\n<p>这是一个可选的测验，不会进行评分。</p>\n<h3 id=\"q1-what-is-the-primary-purpose-of-langgraph\">Q1: LangGraph的主要用途是什么？</h3>\n<p>以下哪项陈述最能描述 LangGraph 的用途？</p>\n<div><details><summary>用于构建包含大型语言模型的应用程序控制流程的框架</summary><p><b>正确</b> · <span>LangGraph 是专门设计用于帮助构建和管理使用大型语言模型的应用程序的控制流程的。</span></p></details><details><summary>一个提供与不同大语言模型交互的接口的库。</summary><p><b>错误</b> · <span>这更好地描述了 LangChain的角色，它提供了用于模型交互的标准接口。LangGraph则专注于控制流程。</span></p></details><details><summary>用于工具调用的智能体库</summary><p><b>错误</b> · <span>虽然 LangGraph 与智能体协同工作，但 LangGraph 的主要功能是“编排”。</span></p></details></div>\n<hr/>\n<h3 id=\"q2-in-the-context-of-the-control-vs-freedom-trade-off-where-does-langgraph-stand\">Q2: 在“控制与自由”的权衡背景下，LangGraph处于什么位置？</h3>\n<p>以下哪项陈述最能描述 LangGraph在智能体设计方面的方法？</p>\n<div><details><summary>LangGraph 最大化了智能体的自由度，使 LLM 能够独立做出所有决策。</summary><p><b>错误</b> · <span>LangGraph实际上更注重控制而非自由性，为LLM工作流程提供了结构。</span></p></details><details><summary>LangGraph 在严格控制执行流程的同时，仍能够利用 LLM 的能力进行决策。</summary><p><b>正确</b> · <span>当需要对智能体的执行进行控制时，LangGraph表现出色，通过结构化工作流程实现可预测的行为。</span></p></details></div>\n<hr/>\n<h3 id=\"q3-what-role-does-state-play-in-langgraph\">Q3: 在 LangGraph中，State扮演什么角色？</h3>\n<p>请选择对 LangGraph中的State描述最准确的一种。</p>\n<div><details><summary>State 是 LLM 的最新一代产品。</summary><p><b>错误</b> · <span>状态是 LangGraph 中用户定义的类，并非由 LLM 生成。其字段由用户定义，其值可以由 LLM 填充。</span></p></details><details><summary>状态仅用于跟踪执行过程中的错误。</summary><p><b>错误</b> · <span>智能体的用途远不止于错误追踪。不过，这仍然是有用的。</span></p></details><details><summary>状态代表了流经智能体应用程序的信息。</summary><p><b>正确</b> · <span>状态是 LangGraph 的核心，包含了在步骤之间做出决策所需的所有信息。你需要提供用于计算的字段，而节点可以修改这些值以进行分支决策。</span></p></details><details><summary>状态仅在处理外部 API 时相关。</summary><p><b>错误</b> · <span>状态是所有 LangGraph 应用的基础，不仅仅是与外部 API 交互的应用。</span></p></details></div>\n<h3 id=\"q4-what-is-a-conditional-edge-in-langgraph\">Q4: LangGraph中的条件边是什么？</h3>\n<p>选择最准确的描述。</p>\n<div><details><summary>一个用于根据条件的评估来决定下一个要执行的节点的边。</summary><p><b>正确</b> · <span>条件性边允许你的图根据当前状态做出动态路由决策，从而在你的工作流程中创建分支逻辑。</span></p></details><details><summary>仅在特定条件满足时才会被遵循的边</summary><p><b>错误</b> · <span>条件性边控制应用程序的流向，是针对输出进行控制的，而不是输入。</span></p></details><details><summary>需要用户确认后才能继续进行的边</summary><p><b>错误</b> · <span>条件性边是基于程序性条件来建立的，而不是基于用户交互需求。</span></p></details></div>\n<hr/>\n<h3 id=\"q5-how-does-langgraph-help-address-the-hallucination-problem-in-llms\">Q5: LangGraph如何帮助解决LLM中的幻觉问题？</h3>\n<p>选择最佳答案。</p>\n<div><details><summary>LangGraph通过限制LLM的响应来完全消除幻觉。</summary><p><b>错误</b> · <span>没有任何框架能够完全消除大型语言模型产生的幻觉，LangGraph也不例外。</span></p></details><details><summary>LangGraph 提供了结构化工作流程，可用于验证和确认大型语言模型的输出结果。</summary><p><b>正确</b> · <span>通过创建具有验证步骤、验证节点和错误处理路径的结构化工作流程，LangGraph有助于减少幻觉的影响。</span></p></details><details><summary>LangGraph对幻觉没有影响。</summary><p><b>错误</b> · <span>LangGraph对工作流程的结构化方法可以在一定程度上降低幻觉的发生，但会牺牲处理速度。</span></p></details></div>\n<p>恭喜你完成了测验！🎉 如果你错过了任何问题，请考虑复习之前的部分，以加深你的理解。接下来，我们将探讨 LangGraph 的更高级功能，并了解如何构建更复杂的智能体工作流程。</p>\n"
+}

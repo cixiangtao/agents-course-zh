@@ -1,0 +1,14 @@
+{
+  "title": "简介",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "1e3cfb374d1b8c5cb7cf156e8aa97afa42ee1e252cfe28a590a1a02d450f4fe3",
+  "sourcePath": "units/en/bonus-unit3/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "want-to-go-further",
+      "text": "想要更进一步吗？"
+    }
+  ],
+  "html": "<span id=\"introduction\"></span>\n<img alt=\"奖励单元3：游戏中的AI\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit3/pokemon_thumbnail.png\"/>\n<p>🎶我想成为最优秀的……🎶</p>\n<p>欢迎来到这个课程 <strong>奖励单位</strong>，在这里你将探索这个令人兴奋的交叉点 <strong>智能体与游戏</strong>! 🎮🤖</p>\n<p>想象一个游戏，其中非可玩角色（NPC）不仅仅遵循预设的台词，而是进行动态对话，适应你的策略，并随着故事的推进而不断进化。这就是结合这些技术的力量。 <strong>大型语言模型与游戏中的智能体行为</strong>：为……打开大门 <strong>前所未有的 emergent storytelling 和 gameplay</strong>.</p>\n<p>在这个附加单元中，你将：</p>\n<ul>\n<li>学习如何构建能够参与的智能体。 <strong>宝可梦式回合制对战</strong></li>\n<li>与之对抗，甚至在线挑战其他智能体</li>\n</ul>\n<p>我们已经看到 <a href=\"https://www.anthropic.com/research/visible-extended-thinking\" rel=\"noopener noreferrer\">一些</a> <a href=\"https://www.twitch.tv/gemini_plays_pokemon\" rel=\"noopener noreferrer\">示例</a> 在利用大语言模型进行 Pokémon 游戏的人工智能社区中，在本单元中，你将学习如何运用你在课程中学到的知识，通过自己的智能体来复制这一过程。</p>\n<img alt=\"Claude 玩宝可梦\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit3/claude-plays-pokemon.png\"/>\n<h2 id=\"want-to-go-further\">想要更进一步吗？</h2>\n<ul>\n<li>\n<p>🎓 <strong>游戏中的大型语言模型大师课程</strong>深入探索游戏开发，参加我们的完整课程 <a href=\"https://hf.co/learn/ml-games-course\" rel=\"noopener noreferrer\">游戏机器学习课程</a>.</p>\n</li>\n<li>\n<p>📘 <strong>获取AI操作手册</strong>: 发现洞察、想法和实用技巧 <a href=\"https://thomassimonini.substack.com/\" rel=\"noopener noreferrer\">游戏开发者的人工智能操作手册</a>其中探索了智能游戏设计的未来。</p>\n</li>\n</ul>\n<p>但在我们构建之前，让我们先看看智能体已经在游戏中如何被使用。 <strong>四个鼓舞人心的现实世界案例</strong>.</p>\n"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "什么是 LangGraph ?",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "545b4c1fdb372954676b8ad5b5e5bf2f7246c699fbd16577c8dedc83c7a9537b",
+  "sourcePath": "units/en/unit2/langgraph/when_to_use_langgraph.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "is-langgraph-different-from-langchain",
+      "text": "是 LangGraph 不同于 LangChain ?"
+    },
+    {
+      "depth": 2,
+      "slug": "when-should-i-use-langgraph",
+      "text": "我应该在什么时候使用 LangGraph ?"
+    },
+    {
+      "depth": 3,
+      "slug": "control-vs-freedom",
+      "text": "控制与自由"
+    },
+    {
+      "depth": 2,
+      "slug": "how-does-langgraph-work",
+      "text": "LangGraph是如何工作的？"
+    },
+    {
+      "depth": 2,
+      "slug": "how-is-it-different-from-regular-python-why-do-i-need-langgraph",
+      "text": "它与普通的 Python 有什么不同？为什么我需要 LangGraph？"
+    }
+  ],
+  "html": "<span id=\"what-is-langgraph\"></span>\n<p><code>LangGraph</code> 是由某机构开发的框架。 <a href=\"https://www.langchain.com/\" rel=\"noopener noreferrer\">LangChain</a> <strong>管理集成大型语言模型的应用程序的控制流程</strong>.</p>\n<h2 id=\"is-langgraph-different-from-langchain\">是 <code>LangGraph</code> 不同于 <code>LangChain</code>?</h2>\n<p>LangChain提供了一个标准接口，用于与模型和其他组件进行交互，适用于检索、大语言模型调用和工具调用。LangChain的某些类可以在LangGraph中使用，但并非必须使用。</p>\n<p>这些包各不相同，可以单独使用，但最终，你在网上找到的所有资源都是需要同时结合使用这两种包的。</p>\n<h2 id=\"when-should-i-use-langgraph\">我应该在什么时候使用 <code>LangGraph</code>?</h2>\n<h3 id=\"control-vs-freedom\">控制与自由</h3>\n<p>在设计 AI 应用程序时，你面临一个基本的权衡问题： <strong>控制</strong> 和 <strong>自由</strong>:</p>\n<ul>\n<li><strong>自由</strong> 为你的智能体提供了更多的空间，使其能够发挥创造力并应对意想不到的问题。</li>\n<li><strong>控制</strong> 可以确保可预测的行为，并维护防护机制。</li>\n</ul>\n<p>代码智能体，就像你在……中遇到的那些。 <em>smolagents</em>它们非常灵活。它们可以在一个动作步骤中调用多个工具，创建自己的工具等。然而，这种行为会使它们比使用JSON的普通智能体更难以预测且难以控制！</p>\n<p><code>LangGraph</code> 处于另一端，在需要的时候会表现出色。 <strong>\"控制\"</strong> 在智能体的执行过程中。</p>\n<p>LangGraph在需要以下情况时特别有价值： <strong>控制你的应用程序</strong>它提供了工具，帮助你构建出一个遵循可预测流程的应用程序，同时还能充分利用大型语言模型的能力。</p>\n<p>简单来说，如果你的应用程序涉及一系列需要以特定方式协调的步骤，并且每个节点都需要做出决策，那么就需要使用智能体来实现。 <strong>LangGraph 提供了您所需的结构。</strong>.</p>\n<p>例如，假设我们想要构建一个LLM助手，该助手能够针对某些文档回答一些问题。</p>\n<p>由于大型语言模型最擅长理解文本，因此在能够回答问题时，你需要将其他复杂的形式（如图表、表格）转换为文本。不过，这一选择取决于你所拥有的文档类型！</p>\n<p>这是一个我选择表示为这样的分支：</p>\n<img alt=\"控制流\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/flow.png\"/>\n<blockquote>\n<p>💡 <strong>提示：</strong> 左侧部分不是智能体，因为这里没有涉及工具调用。但右侧部分需要编写一些代码来查询 xls 文件（转换为 pandas 格式并进行处理）。</p>\n</blockquote>\n<p>虽然这种分支是确定性的，但也可以设计基于大型语言模型输出的分支，使其变得非确定性。</p>\n<p>LangGraph 表现出色的关键场景包括：</p>\n<ul>\n<li><strong>多步推理过程</strong> 这需要对流程进行明确的控制</li>\n<li><strong>需要状态持久化的应用</strong> 步骤之间</li>\n<li><strong>结合确定性逻辑与人工智能能力的系统</strong></li>\n<li><strong>需要人工干预的工作流程</strong></li>\n<li><strong>复杂的智能体架构</strong> 多个智能体协同工作</li>\n</ul>\n<p>本质上，只要可能的话， <strong>作为人类</strong>根据每个智能体的输出来设计一系列动作，并据此决定接下来要执行什么。在这种情况下，LangGraph正是适合你的框架！</p>\n<p><code>LangGraph</code> 在我看来，这是市场上最适合生产的智能体框架。</p>\n<h2 id=\"how-does-langgraph-work\">LangGraph是如何工作的？</h2>\n<p>本质上， <code>LangGraph</code> 使用有向图结构来定义应用程序的流程：</p>\n<ul>\n<li><strong>节点</strong> 表示个体处理步骤（如调用大型语言模型、使用工具或做出决策）。</li>\n<li><strong>边</strong> 定义步骤之间可能的转换。</li>\n<li><strong>状态</strong> 它是用户定义的，并由用户维护，在执行过程中会在节点之间传递。在决定下一个要针对的节点时，我们会查看这个当前状态。</li>\n</ul>\n<p>在下一章中，我们将更深入地探讨这些基础模块！</p>\n<h2 id=\"how-is-it-different-from-regular-python-why-do-i-need-langgraph\">它与普通的 Python 有什么不同？为什么我需要 LangGraph？</h2>\n<p>你可能会想：“我可以用普通的 Python 代码和 if-else 语句来处理所有这些流程，对吧？”</p>\n<p>虽然从技术上讲是正确的，但LangGraph提供了 <strong>一些优势</strong> 使用纯 Python 来构建复杂的系统。你可以不使用 LangGraph 来构建相同的应用程序，但这样能更轻松地创建工具和抽象层次。</p>\n<p>它包含状态管理、可视化展示、日志记录（追踪）、内置的人工干预等功能。</p>\n"
+}

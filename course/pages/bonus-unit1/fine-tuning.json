@@ -1,0 +1,24 @@
+{
+  "title": "让我们对您的模型进行优化以改进函数调用性能。",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "a5c6d1b698def034058831568c837fe000634b2adb671a861658d7cbce8e3281",
+  "sourcePath": "units/en/bonus-unit1/fine-tuning.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "how-do-we-train-our-model-for-function-calling",
+      "text": "我们如何训练我们的智能体以进行函数调用？"
+    },
+    {
+      "depth": 2,
+      "slug": "lora-low-rank-adaptation-of-large-language-models",
+      "text": "LoRA（大型语言模型的低秩适应）"
+    },
+    {
+      "depth": 2,
+      "slug": "fine-tuning-a-model-for-function-calling",
+      "text": "对模型进行函数调用微调"
+    }
+  ],
+  "html": "<span id=\"lets-fine-tune-your-model-for-function-calling\"></span>\n<p>我们现在已经准备好对第一个用于函数调用的模型进行微调了 🔥。</p>\n<h2 id=\"how-do-we-train-our-model-for-function-calling\">我们如何训练我们的智能体以进行函数调用？</h2>\n<blockquote>\n<p>答案：我们需要 <strong>数据</strong></p>\n</blockquote>\n<p>模型训练过程可以分为3个步骤：</p>\n<ol>\n<li>\n<p><strong>该模型是在大量数据上进行预训练的。</strong>该步骤的输出是 <strong>预训练模型</strong>例如， <a href=\"https://huggingface.co/google/gemma-2-2b\" rel=\"noopener noreferrer\">google/gemma-2-2b</a>这是一个基础模型，只知道如何... <strong>在不具备强大指令遵循能力的情况下预测下一个令牌</strong>.</p>\n</li>\n<li>\n<p>为了在聊天环境中发挥作用，该模型需要 <strong>微调</strong> 遵循指令。在这一步中，可以由模型创造者、开源社区、您或任何其他人来对其进行训练。例如， <a href=\"https://huggingface.co/google/gemma-2-2b-it\" rel=\"noopener noreferrer\">google/gemma-2-2b-it</a> 是由 Google 的 Gemma 项目团队开发的一款指令微调模型。</p>\n</li>\n<li>\n<p>该模型随后可以 <strong>对齐</strong> 根据创作者的偏好。例如，一个客户服务聊天模型，必须永远不对客户表现出不礼貌的行为。</p>\n</li>\n</ol>\n<p>通常，像Gemini或Mistral这样的完整产品 <strong>将这三个步骤全部完成</strong>而你在 Hugging Face 上能找到的模型已经完成了这一训练过程中的一个或多个步骤。</p>\n<p>在本教程中，我们将基于智能体构建一种工具调用模型。 <a href=\"https://huggingface.co/google/gemma-2-2b-it\" rel=\"noopener noreferrer\">google/gemma-2-2b-it</a>我们选择了经过微调的模型。 <a href=\"https://huggingface.co/google/gemma-2-2b-it\" rel=\"noopener noreferrer\">google/gemma-2-2b-it</a> 而不是基础模型 <a href=\"https://huggingface.co/google/gemma-2-2b\" rel=\"noopener noreferrer\">google/gemma-2-2b</a> 因为经过微调的模型已经针对我们的使用场景进行了优化。</p>\n<p>从预训练模型开始 <strong>需要更多的训练来学习指令遵循、聊天以及功能调用。</strong>.</p>\n<p>从指令调优模型开始， <strong>我们减少了模型需要学习的信息量。</strong>.</p>\n<h2 id=\"lora-low-rank-adaptation-of-large-language-models\">LoRA（大型语言模型的低秩适应）</h2>\n<p>LoRA是一种流行且轻量级的训练技术，它显著地 <strong>减少可训练参数的数量</strong>.</p>\n<p>其工作原理是 <strong>在模型中插入较少的新权重作为适配器来进行训练</strong>这使得使用 LoRA 进行训练的速度更快，内存使用更高效，并且生成的模型权重更小（仅几百兆字节），因此更容易存储和共享。</p>\n<img alt=\"LoRA推理\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/blog_multi-lora-serving_LoRA.gif\"/>\n<p>LoRA 的工作方式是通过向 Transformer 层添加成对的秩分解矩阵来实现，通常重点关注线性层。在训练过程中，我们会“冻结”模型的其余部分，只更新那些新添加的智能体的权重。</p>\n<p>通过这样做，智能体的数量 <strong>参数</strong> 我们需要大幅减少训练量，因为我们只需要更新适配器的权重。</p>\n<p>在推理过程中，输入数据会被传递给智能体和基础模型，或者这些智能体权重可以与基础模型合并，从而不会增加额外的延迟开销。</p>\n<p>LoRA在适应方面特别有用 <strong>大型</strong> 将语言模型应用于特定任务或领域，同时保持资源需求在可控范围内。这有助于减少内存需求。 <strong>必需的</strong> 来训练一个模型。</p>\n<p>如果您想了解更多关于 LoRA 的工作原理，请查看以下内容。 <a href=\"https://huggingface.co/learn/nlp-course/chapter11/4?fw=pt\" rel=\"noopener noreferrer\">教程</a>.</p>\n<h2 id=\"fine-tuning-a-model-for-function-calling\">对模型进行函数调用微调</h2>\n<p>您可以访问教程笔记本 👉 <a href=\"https://huggingface.co/agents-course/notebooks/blob/main/bonus-unit1/bonus-unit1.ipynb\" rel=\"noopener noreferrer\">这里</a>.</p>\n<p>然后，点击 <a href=\"https://colab.research.google.com/#fileId=https://huggingface.co/agents-course/notebooks/blob/main/bonus-unit1/bonus-unit1.ipynb\" rel=\"noopener noreferrer\"><img alt=\"在 Colab 中打开\" src=\"https://colab.research.google.com/assets/colab-badge.svg\"/></a> 能够在 Colab 笔记本中运行它。</p>\n"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "LlamaIndex简介",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "2d211d7ab745e3d0f89aab01cc460832b13a52dc04366a8b458e0c3d005388b3",
+  "sourcePath": "units/en/unit2/llama-index/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "what-makes-llamaindex-special",
+      "text": "是什么让 LlamaIndex 如此特别？"
+    }
+  ],
+  "html": "<span id=\"introduction-to-llamaindex\"></span>\n<p>欢迎来到本模块，在这里你将学习如何使用基于 LLM 的智能体来构建智能体。 <a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer\">LlamaIndex</a> 工具集。</p>\n<p>LlamaIndex是 <strong>一个完整的工具包，用于利用索引和工作流程，基于数据创建由大型语言模型驱动的智能体。</strong>对于本课程，我们将重点介绍帮助在 LlamaIndex 中构建智能体的三个主要部分： <strong>组件</strong>, <strong>智能体与工具调用</strong> 和 <strong>工作流程</strong>.</p>\n<p><img alt=\"LlamaIndex\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/llama-index/thumbnail.png\"/></p>\n<p>让我们来看看 LlamaIndex 的这些关键组成部分，以及它们如何帮助智能体工作：</p>\n<ul>\n<li><strong>组件</strong>这些是你在 LlamaIndex 中使用的基本构建模块。其中包括提示、模型和数据库等。这些组件通常有助于将 LlamaIndex 与其他工具和库连接起来。</li>\n<li><strong>工具</strong>工具是提供特定功能的组件，如搜索、计算或访问外部服务。它们是使智能体能够执行任务的基石。</li>\n<li><strong>智能体</strong>智能体是能够使用工具并做出决策的自主组件。它们协调工具的使用以实现复杂的目标。</li>\n<li><strong>工作流程</strong>: 是一种逐步处理逻辑的过程。工作流或智能体工作流是一种无需明确使用智能体即可构建智能体行为的方式。</li>\n</ul>\n<h2 id=\"what-makes-llamaindex-special\">是什么让 LlamaIndex 如此特别？</h2>\n<p>虽然 LlamaIndex 在某些方面与其他框架如 smolagents 类似，但它有一些关键优势：</p>\n<ul>\n<li><strong>清晰工作流程系统</strong>: 工作流程有助于逐步分解智能体应如何做出决策的过程，采用事件驱动和异步优先的语法。这有助于您清晰地组织和构建逻辑。</li>\n<li><strong>使用 LlamaParse 进行高级文档解析</strong>LlamaParse是专门为LlamaIndex设计的，因此集成非常流畅，尽管这是一个付费功能。</li>\n<li><strong>许多现成可用的组件</strong>LlamaIndex已经存在一段时间了，因此它可以与许多其他框架协同工作。这意味着它拥有许多经过测试且可靠的组件，比如大型语言模型、检索器、索引等等。</li>\n<li><strong>LlamaHub</strong>: 是一个包含数百种这些组件、智能体和工具的注册表，你可以在 LlamaIndex 中使用它们。</li>\n</ul>\n<p>所有这些概念在不同场景中都是必需的，以创建有用的智能体。\n在接下来的章节中，我们将详细探讨每一个概念。\n掌握这些概念之后，我们将利用我们的学习成果来 <strong>使用智能体创建应用案例</strong>!</p>\n<p>获得 LlamaIndex 真是令人兴奋，对吧？那么，我们还在等什么呢？让我们开始吧。 <strong>使用LlamaHub找到并安装我们需要的集成！🚀</strong></p>\n"
+}

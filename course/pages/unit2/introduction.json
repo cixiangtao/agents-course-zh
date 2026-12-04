@@ -1,0 +1,19 @@
+{
+  "title": "智能体框架介绍",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "dadb19bc0617472e5c72e885f4d1367565dcbe08598c7bb675acc5a8acc82223",
+  "sourcePath": "units/en/unit2/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "when-to-use-an-agentic-framework",
+      "text": "何时使用智能体框架"
+    },
+    {
+      "depth": 2,
+      "slug": "agentic-frameworks-units",
+      "text": "智能体框架单元"
+    }
+  ],
+  "html": "<span id=\"introduction-to-agentic-frameworks\"></span>\n<img alt=\"缩略图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/thumbnail.jpg\"/>\n<p>欢迎来到这个第二单元，在这里 <strong>我们将探索不同的智能体框架。</strong> 可用于构建强大的智能体应用程序。</p>\n<p>我们将研究：</p>\n<ul>\n<li>在单元2.1中： <a href=\"https://huggingface.co/docs/smolagents/en/index\" rel=\"noopener noreferrer\">smolagents</a></li>\n<li>在单元2.2中： <a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer\">LlamaIndex</a></li>\n<li>在单元2.3中： <a href=\"https://www.langchain.com/langgraph\" rel=\"noopener noreferrer\">LangGraph</a></li>\n</ul>\n<p>让我们开始吧！🕵</p>\n<h2 id=\"when-to-use-an-agentic-framework\">何时使用智能体框架</h2>\n<p>智能体框架是 <strong>在围绕大型语言模型构建应用程序时，并非总是需要这样做。</strong>它们为工作流程提供了灵活性，以便高效地完成特定任务，但并非总是必需的。</p>\n<p>有时， <strong>预定义的工作流程就足够了</strong> 为了满足用户需求，实际上并不需要智能体框架。如果构建智能体的方法很简单，比如使用一系列提示语，那么使用纯代码可能就足够了。其优势在于开发者将能够 <strong>对系统拥有完全的控制和了解，无需抽象化</strong>.</p>\n<p>然而，当工作流程变得更加复杂时，例如让一个大型语言模型调用函数或使用多个智能体时，这些抽象概念就变得非常有用。</p>\n<p>考虑到这些想法，我们已经能够识别出一些功能的必要性：</p>\n<ul>\n<li>An <em>LLM 引擎</em> 支撑该系统的因素。</li>\n<li>A <em>工具列表</em> 该智能体可以访问。</li>\n<li>A <em>解析器</em> 用于从LLM输出中提取工具调用。</li>\n<li>A <em>系统提示</em> 与解析器同步。</li>\n<li>A <em>内存系统</em>.</li>\n<li><em>错误日志记录和重试机制</em> 控制大型语言模型的错误。</li>\n</ul>\n<p>我们将探讨这些主题在各种框架中的解决方式，包括 <code>smolagents</code>, <code>LlamaIndex</code>，以及 <code>LangGraph</code>.</p>\n<h2 id=\"agentic-frameworks-units\">智能体框架单元</h2>\n<table>\n<thead>\n<tr>\n<th>框架</th>\n<th>描述</th>\n<th>单元作者</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><a href=\"/agents-course-zh/unit2/smolagents/introduction/\" rel=\"noopener noreferrer\">smolagents</a></td>\n<td>由 Hugging Face 开发的智能体框架。</td>\n<td>Sergio Paniego <a href=\"https://huggingface.co/sergiopaniego\" rel=\"noopener noreferrer\">HF</a> - <a href=\"https://x.com/sergiopaniego\" rel=\"noopener noreferrer\">X智能体</a> - <a href=\"https://www.linkedin.com/in/sergio-paniego-blanco\" rel=\"noopener noreferrer\">Linkedin</a></td>\n</tr>\n<tr>\n<td><a href=\"/agents-course-zh/unit2/llama-index/introduction/\" rel=\"noopener noreferrer\">Llama-Index</a></td>\n<td>端到端工具调用，用于将带有上下文增强功能的AI智能体部署到生产环境</td>\n<td>David Berenstein - <a href=\"https://huggingface.co/davidberenstein1957\" rel=\"noopener noreferrer\">HF</a> - <a href=\"https://x.com/davidberenstei\" rel=\"noopener noreferrer\">X智能体</a> - <a href=\"https://www.linkedin.com/in/davidberenstein\" rel=\"noopener noreferrer\">Linkedin</a></td>\n</tr>\n<tr>\n<td><a href=\"/agents-course-zh/unit2/langgraph/introduction/\" rel=\"noopener noreferrer\">LangGraph</a></td>\n<td>允许智能体进行有状态编排的智能体</td>\n<td>Joffrey THOMAS - <a href=\"https://huggingface.co/Jofthomas\" rel=\"noopener noreferrer\">HF</a> - <a href=\"https://x.com/Jthmas404\" rel=\"noopener noreferrer\">X智能体</a> - <a href=\"https://www.linkedin.com/in/joffrey-thomas\" rel=\"noopener noreferrer\">Linkedin</a></td>\n</tr>\n</tbody>\n</table>\n"
+}

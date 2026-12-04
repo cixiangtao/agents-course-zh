@@ -1,0 +1,29 @@
+{
+  "title": "小测验（未评分）",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "c094a08132f159427a9f6fc910cf443e06814d7e5af597404b772b8f227b4bbf",
+  "sourcePath": "units/en/unit2/llama-index/quiz1.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-is-a-queryengine",
+      "text": "Q1: 什么是QueryEngine？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-what-is-the-purpose-of-functiontools",
+      "text": "Q2: FunctionTools的用途是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-what-are-toolspecs-in-llamaindex",
+      "text": "Q3: LlamaIndex中的Toolspecs是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-what-is-required-to-create-a-tool",
+      "text": "Q4: 创建工具需要什么？"
+    }
+  ],
+  "html": "<span id=\"quiz1\"></span>\n<p>到目前为止，我们已经讨论了 LlamaIndex 中使用的关键组件和工具。\n现在是时候做一个简短的测验了，因为 <strong>自我测试</strong> 这是学习和的最佳方式 <a href=\"https://www.coursera.org/lecture/learning-how-to-learn/illusions-of-competence-BuFzf\" rel=\"noopener noreferrer\">避免能力的错觉</a>这将帮助你找到 <strong>在这里，你需要巩固你的知识</strong>.</p>\n<p>这是一个可选的测验，不会进行评分。</p>\n<h3 id=\"q1-what-is-a-queryengine\">Q1: 什么是QueryEngine？</h3>\n<p>以下哪一项最能描述 QueryEngine 组件？</p>\n<div><details><summary>一个仅处理静态文本且没有任何检索能力的系统。</summary><p><b>错误</b> · <span>智能体必须能够检索和处理相关信息。</span></p></details><details><summary>一个在 RAG 过程中负责查找和检索相关信息的智能体。</summary><p><b>正确</b> · <span>这体现了 QueryEngine 组件的核心功能。</span></p></details><details><summary>一种仅存储向量嵌入而不具备搜索功能的工具。</summary><p><b>错误</b> · <span>A QueryEngine的功能不仅仅是存储嵌入向量——它还会主动搜索和检索信息。</span></p></details><details><summary>一个仅评估响应质量的组件。</summary><p><b>错误</b> · <span>评估与QueryEngine的主要检索目的是相互独立的。</span></p></details></div>\n<hr/>\n<h3 id=\"q2-what-is-the-purpose-of-functiontools\">Q2: FunctionTools的用途是什么？</h3>\n<p>为什么智能体需要工具调用？</p>\n<div><details><summary>处理大量数据存储。</summary><p><b>错误</b> · <span>FunctionTools并非主要用于数据存储。</span></p></details><details><summary>将 Python 函数转换为智能体可以使用的工具。</summary><p><b>正确</b> · <span>FunctionTools将Python函数封装起来，使其能够被智能体访问。</span></p></details><details><summary>允许智能体创建随机函数定义。</summary><p><b>错误</b> · <span>FunctionTools 的具体作用是为智能体提供函数支持。</span></p></details><details><summary>仅处理文本数据。</summary><p><b>错误</b> · <span>FunctionTools可以处理各种类型的函数，而不仅仅是文本处理。</span></p></details></div>\n<hr/>\n<h3 id=\"q3-what-are-toolspecs-in-llamaindex\">Q3: LlamaIndex中的Toolspecs是什么？</h3>\n<p>工具规范的主要目的是什么？</p>\n<div><details><summary>它们是多余的组件，并不增加功能。</summary><p><b>错误</b> · <span>工具规范在 LlamaIndex 生态系统中发挥着重要作用。</span></p></details><details><summary>它们是由社区创建的、能够扩展智能体能力的工具集合。</summary><p><b>正确</b> · <span>工具规范使得社区能够共享和复用工具。</span></p></details><details><summary>它们仅用于内存管理。</summary><p><b>错误</b> · <span>工具规范旨在提供工具，而非管理内存。</span></p></details><details><summary>它们仅适用于文本处理。</summary><p><b>错误</b> · <span>工具规范可以包含各种类型的工具，而不仅仅是文本处理工具。</span></p></details></div>\n<hr/>\n<h3 id=\"q4-what-is-required-to-create-a-tool\">Q4: 创建工具需要什么？</h3>\n<p>创建工具时，需要包含哪些信息？</p>\n<div><details><summary>必须定义一个函数、一个名称以及描述。</summary><p><b>错误</b> · <span>虽然这些都属于一个工具的一部分，但其名称和描述可以从函数和文档字符串中解析得出。</span></p></details><details><summary>只需要提供名称即可。</summary><p><b>错误</b> · <span>为了正确编写工具文档，还需要提供函数的定义以及描述/文档字符串。</span></p></details><details><summary>只需要描述信息即可。</summary><p><b>错误</b> · <span>需要一个函数，这样当智能体选择工具时，我们就有代码可以运行了。</span></p></details><details><summary>只需要该函数即可。</summary><p><b>正确</b> · <span>名称和描述默认采用提供函数的名称和文档字符串。</span></p></details></div>\n<hr/>\n<p>恭喜你完成了这个测验🥳，如果你遗漏了一些内容，请花时间重新阅读相关章节以巩固你的知识。如果你通过了这个测验，那么你就已经准备好更深入地学习如何使用这些组件了！</p>\n"
+}

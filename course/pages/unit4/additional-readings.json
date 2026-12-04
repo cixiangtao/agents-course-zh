@@ -1,0 +1,19 @@
+{
+  "title": "那么现在呢？我应该学习哪些主题？",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "96b859303e53ab9d8ffa5c121f52445de77a7a201fcac982249fff64c83fc1d0",
+  "sourcePath": "units/en/unit4/additional-readings.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "model-context-protocol-mcp",
+      "text": "🔌 模型上下文协议 (MCP)"
+    },
+    {
+      "depth": 2,
+      "slug": "agent-to-agent-a2a-protocol",
+      "text": "🤝 智能体到智能体协议 (A2A)"
+    }
+  ],
+  "html": "<span id=\"and-now-what-topics-i-should-learn\"></span>\n<p>智能体人工智能是一个快速发展的领域，理解基础协议对于构建智能、自主的系统至关重要。</p>\n<p>您应该熟悉以下两个重要标准：</p>\n<ul>\n<li>这个 <strong>模型上下文协议 (MCP)</strong></li>\n<li>这个 <strong>智能体对智能体协议（A2A）</strong></li>\n</ul>\n<h2 id=\"model-context-protocol-mcp\">🔌 模型上下文协议 (MCP)</h2>\n<p>这个 <strong>模型上下文协议 (MCP)</strong> by Anthropic是一种开放标准，它能够让AI模型实现安全且无缝的协作。 <strong>与外部工具、数据源和应用进行连接</strong>，使智能体更加有能力且自主。</p>\n<p>将 MCP 视为 <strong>通用适配器</strong>就像 USB-C 接口一样，它允许 AI 模型接入各种数字环境。 <strong>无需为每个智能体进行自定义集成</strong>.</p>\n<p>MCP正在整个行业中迅速获得关注，像OpenAI和Google这样的大型公司已经开始采用它。</p>\n<p>📚 了解更多：</p>\n<ul>\n<li><a href=\"https://www.anthropic.com/news/model-context-protocol\" rel=\"noopener noreferrer\">Anthropic的官方公告和文档</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Model_Context_Protocol\" rel=\"noopener noreferrer\">MCP在维基百科上的内容</a></li>\n<li><a href=\"https://huggingface.co/blog/Kseniase/mcp\" rel=\"noopener noreferrer\">关于MCP的博客</a></li>\n</ul>\n<h2 id=\"agent-to-agent-a2a-protocol\">🤝 智能体到智能体协议 (A2A)</h2>\n<p>谷歌已经开发了 <strong>智能体对智能体（A2A）协议</strong> 作为 Anthropic 的模型上下文协议 (MCP) 的补充。</p>\n<p>当MCP将智能体与外部工具连接时， <strong>A2A 使智能体相互连接</strong>为智能体协作的多智能体系统铺平了道路，这些系统可以共同协作以解决复杂问题。</p>\n<p>📚 深入了解A2A：</p>\n<ul>\n<li><a href=\"https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/\" rel=\"noopener noreferrer\">谷歌的A2A公告</a></li>\n</ul>\n"
+}

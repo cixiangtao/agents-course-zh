@@ -1,0 +1,8 @@
+{
+  "title": "智能体入门",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "ef1c0e7aa6b57b52ec0324602ca8ff1c10b5337e50e11a3433f1911e8c57acf5",
+  "sourcePath": "units/en/unit1/introduction.mdx",
+  "headings": [],
+  "html": "<span id=\"introduction-to-agents\"></span>\n<img alt=\"第 1 单元封面\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/thumbnail.jpg\"/>\n<p>欢迎来到第 1 单元！这一单元会带你掌握 <strong>AI 智能体的基础知识</strong>。</p>\n<ul>\n<li><strong>认识智能体</strong>\n<ul>\n<li>什么是智能体？它怎样工作？</li>\n<li>智能体怎样通过推理和规划做决定？</li>\n</ul>\n</li>\n<li><strong>大语言模型（LLM）在智能体中的作用</strong>\n<ul>\n<li>大语言模型怎样充当智能体的“大脑”？</li>\n<li>大语言模型怎样用消息（Messages）来组织对话？</li>\n</ul>\n</li>\n<li><strong>工具与行动</strong>\n<ul>\n<li>智能体怎样使用外部工具与环境交互？</li>\n<li>怎样为自己的智能体编写并接入工具？</li>\n</ul>\n</li>\n<li><strong>智能体的工作流程</strong>\n<ul>\n<li><em>思考 → 行动 → 观察</em>。</li>\n</ul>\n</li>\n</ul>\n<p>学完这些内容后，你将使用 <code>smolagents</code> <strong>构建自己的第一个智能体</strong>！</p>\n<p>这个智能体名叫 Alfred。它将完成一个简单的任务，让你看到刚学到的概念如何用在实践中。</p>\n<p>你还会学到怎样<strong>把智能体发布到 Hugging Face Spaces</strong>，这样就能和朋友、同事分享它了。</p>\n<p>单元末尾有一项测验。通过后，你将获得这门课的<strong>第一张证书</strong>——🎓 智能体基础证书。</p>\n<img alt=\"智能体基础证书示例\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/certificate-example.jpg\"/>\n<p>这一单元是你的起点。先在这里打好基础，再继续探索更深入的主题。</p>\n<img alt=\"第 1 单元学习计划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/whiteboard-no-check.jpg\"/>\n<p>这一单元的内容很多，可以慢慢学，随时回来重读。</p>\n<p>准备好了吗？我们开始吧！🚀</p>\n"
+}

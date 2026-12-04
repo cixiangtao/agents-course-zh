@@ -1,0 +1,8 @@
+{
+  "title": "智能体检索增强生成（RAG）",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "aec0d326637c37a73871c1ee034ccae2529844c6ab029e1e97430f5a7e8c1713",
+  "sourcePath": "units/en/unit3/agentic-rag/agentic-rag.mdx",
+  "headings": [],
+  "html": "<span id=\"agentic-retrieval-augmented-generation-rag\"></span>\n<p>在本单元中，我们将探讨如何利用智能体技术来帮助阿尔弗雷德为这场精彩的庆典做好准备。</p>\n<blockquote>\n<p>[!TIP]  \n我们知道在之前的单元中已经讨论过检索增强生成（RAG）和智能体驱动的RAG，所以如果你已经熟悉这些概念，可以跳过这部分内容。</p>\n</blockquote>\n<p>大型语言模型在庞大的数据上进行训练，以学习通用知识。然而，这些智能体的世界知识模型所掌握的信息可能并不总是相关且是最新的。\n<strong>RAG通过从数据中找到并检索相关信息，并将这些信息传递给LLM来解决这个问题。</strong></p>\n<p><img alt=\"RAG\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/llama-index/rag.png\"/></p>\n<p>现在，思考一下Alfred的工作方式：</p>\n<ol>\n<li>我们请智能体帮忙策划一场盛大晚宴。</li>\n<li>智能体需要找到最新的新闻和天气信息。</li>\n<li>阿尔弗雷德需要整理和搜索客人的信息。</li>\n</ol>\n<p>正如阿尔弗雷德需要搜索你的家庭信息以提供帮助一样，任何智能体也需要一种方式来查找和理解相关数据。\n<strong>智能体式RAG是一种利用智能体来回答关于您的数据的问题的强大方法。</strong> 我们可以向 Alfred 传递各种工具，以帮助它回答问题。然而，Alfred 并非会自动在文档之上回答问题，而是可以选择使用其他工具或流程来回答问题。</p>\n<p><img alt=\"智能体RAG\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/llama-index/agentic-rag.png\"/></p>\n<p>让我们开始吧 <strong>构建我们的智能体RAG工作流程！</strong></p>\n<p>首先，我们将创建一个RAG工具来检索关于受邀者的最新信息。接下来，我们将开发用于网络搜索、天气更新以及Hugging Face Hub模型下载统计的工具。最后，我们将把这些工具整合起来，让我们的智能体RAG代理发挥作用！</p>\n"
+}

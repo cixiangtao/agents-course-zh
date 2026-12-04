@@ -1,0 +1,29 @@
+{
+  "title": "快速自我检查（未评分）",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "a5a7a7e929ca376496a7df51a2f88370c27122c3ea16bdb541f4fb107ceee5ec",
+  "sourcePath": "units/en/unit2/llama-index/quiz2.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-is-the-purpose-of-agentworkflow-in-llamaindex",
+      "text": "Q1: 在 LlamaIndex 中，AgentWorkflow 的用途是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-what-object-is-used-for-keeping-track-of-the-state-of-the-workflow",
+      "text": "Q2: 用于跟踪工作流程状态的对象是什么？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-which-method-should-be-used-if-you-want-an-agent-to-remember-previous-interactions",
+      "text": "Q3: 如果想要智能体记住之前的互动，应该使用哪种方法？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-what-is-a-key-feature-of-agentic-rag",
+      "text": "Q4: 智能体的关键特性是什么？"
+    }
+  ],
+  "html": "<span id=\"quiz2\"></span>\n<p>什么？！又是一场测验？我们明白的，我们明白的……😅 但这个简短的、无需评分的测验还是来了。 <strong>帮助你巩固刚刚学到的关键概念</strong>.</p>\n<p>此测验涵盖了智能体的工作流程和交互——这是构建高效AI智能体的重要组成部分。</p>\n<h3 id=\"q1-what-is-the-purpose-of-agentworkflow-in-llamaindex\">Q1: 在 LlamaIndex 中，AgentWorkflow 的用途是什么？</h3>\n<div><details><summary>运行一个或多个带有工具的智能体</summary><p><b>正确</b> · <span>是的，AgentWorkflow是快速创建一个包含一个或多个智能体的系统的主要方式。</span></p></details><details><summary>创建一种能够无需内存即可查询您数据的智能体。</summary><p><b>错误</b> · <span>不，AgentWorkflow的功能更强大，QueryEngine适用于对数据的简单查询。</span></p></details><details><summary>自动为智能体构建工具</summary><p><b>错误</b> · <span>智能体不构建工具，这是开发者的职责。</span></p></details><details><summary>管理智能体的内存和状态</summary><p><b>错误</b> · <span>管理内存和状态并非AgentWorkflow的主要目的。</span></p></details></div>\n<hr/>\n<h3 id=\"q2-what-object-is-used-for-keeping-track-of-the-state-of-the-workflow\">Q2: 用于跟踪工作流程状态的对象是什么？</h3>\n<div><details><summary>状态</summary><p><b>错误</b> · <span>状态并非管理工作流程状态的正确对象。</span></p></details><details><summary>上下文</summary><p><b>正确</b> · <span>上下文是用于跟踪工作流程状态的合适对象。</span></p></details><details><summary>工作流程状态</summary><p><b>错误</b> · <span>WorkflowState 不是正确的对象。</span></p></details><details><summary>管理</summary><p><b>错误</b> · <span>管理不是工作流程状态的有效对象。</span></p></details></div>\n<hr/>\n<h3 id=\"q3-which-method-should-be-used-if-you-want-an-agent-to-remember-previous-interactions\">Q3: 如果想要智能体记住之前的互动，应该使用哪种方法？</h3>\n<div><details><summary>run(query_str)</summary><p><b>错误</b> · <span>.run(query_str) 不会保留对话历史记录。</span></p></details><details><summary>智能体(chat, query_str, ctx=ctx)</summary><p><b>错误</b> · <span>chat() 不是工作流程中的有效方法。</span></p></details><details><summary>交互(query_str)</summary><p><b>错误</b> · <span>interact() 不是智能体交互的有效方法。</span></p></details><details><summary>运行(query_str, ctx=ctx)</summary><p><b>正确</b> · <span>通过传递和维护上下文，我们可以维持状态！</span></p></details></div>\n<hr/>\n<h3 id=\"q4-what-is-a-key-feature-of-agentic-rag\">Q4: 智能体的关键特性是什么？</h3>\n<div><details><summary>它只能使用基于文档的工具，以在RAG工作流程中回答问题。</summary><p><b>错误</b> · <span>智能体RAG可以使用不同的工具，包括基于文档的工具。</span></p></details><details><summary>它无需工具就能自动回答问题，就像聊天机器人一样。</summary><p><b>错误</b> · <span>智能体确实使用工具来回答问题。</span></p></details><details><summary>它可以决定使用任何工具来回答问题，包括 RAG 工具。</summary><p><b>正确</b> · <span>智能体式RAG具有使用不同工具来回答问题的灵活性。</span></p></details><details><summary>它仅适用于函数调用智能体。</summary><p><b>错误</b> · <span>智能体RAG并不局限于函数调用智能体。</span></p></details></div>\n<hr/>\n<p>明白了吗？太好了！现在让我们开始吧。 <strong>简要回顾一下这个单元的内容！</strong></p>\n"
+}

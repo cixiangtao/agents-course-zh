@@ -1,0 +1,54 @@
+{
+  "title": "什么是智能体？",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "7b40365e7f037ae8dbc6d94fb570ff92a43d038a489824b91e06105d2a17e3d7",
+  "sourcePath": "units/en/unit1/what-are-agents.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "the-big-picture-alfred-the-agent",
+      "text": "整体视图：阿尔弗雷德智能体"
+    },
+    {
+      "depth": 2,
+      "slug": "lets-go-more-formal",
+      "text": "让我们更正式一些"
+    },
+    {
+      "depth": 3,
+      "slug": "the-spectrum-of-agency",
+      "text": "“智能体”的谱系"
+    },
+    {
+      "depth": 2,
+      "slug": "what-type-of-ai-models-do-we-use-for-agents",
+      "text": "我们为智能体使用了哪种类型的 AI 模型？"
+    },
+    {
+      "depth": 2,
+      "slug": "how-does-an-ai-take-action-on-its-environment",
+      "text": "智能体如何对其环境采取行动？"
+    },
+    {
+      "depth": 2,
+      "slug": "what-type-of-tasks-can-an-agent-do",
+      "text": "智能体可以执行哪种类型的任务？"
+    },
+    {
+      "depth": 3,
+      "slug": "example-1-personal-virtual-assistants",
+      "text": "示例1：个人虚拟助手"
+    },
+    {
+      "depth": 3,
+      "slug": "example-2-customer-service-chatbots",
+      "text": "示例2：客户服务聊天机器人"
+    },
+    {
+      "depth": 3,
+      "slug": "example-3-ai-non-playable-character-in-a-video-game",
+      "text": "示例3：视频游戏中的非可玩人工智能角色"
+    }
+  ],
+  "html": "<span id=\"what-is-an-agent\"></span>\n<img alt=\"第 1 单元学习计划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/whiteboard-no-check.jpg\"/>\n<p>在本节的最后，您将对智能体的概念及其在人工智能中的各种应用有更深入的了解。</p>\n<p>为了解释智能体是什么，让我们从一个类比开始。</p>\n<h2 id=\"the-big-picture-alfred-the-agent\">整体视图：阿尔弗雷德智能体</h2>\n<p>认识一下阿尔弗雷德。阿尔弗雷德是一个智能体。 <strong>智能体</strong>.</p>\n<img alt=\"这是阿尔弗雷德。\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/this-is-alfred.jpg\"/>\n<p>想象一下阿尔弗雷德 <strong>接收命令</strong>例如：“Alfred，我想要一杯咖啡。”</p>\n<img alt=\"我想要一杯咖啡\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/coffee-please.jpg\"/>\n<p>因为阿尔弗雷德 <strong>理解自然语言</strong>他迅速理解了我们的请求。</p>\n<p>在履行订单之前，阿尔弗雷德会进行 <strong>推理与规划</strong>，弄清楚他需要采取的步骤和使用的工具：</p>\n<ol>\n<li>前往厨房</li>\n<li>使用咖啡机</li>\n<li>煮咖啡</li>\n<li>把咖啡拿回来</li>\n</ol>\n<img alt=\"理由与计划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/reason-and-plan.jpg\"/>\n<p>一旦他有了计划，他 <strong>必须行动</strong>为了执行他的计划， <strong>他可以使用他所知道的工具列表中的工具。</strong>.</p>\n<p>在这种情况下，为了制作咖啡，他使用了一台咖啡机。他激活咖啡机来冲泡咖啡。</p>\n<img alt=\"制作咖啡\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/make-coffee.jpg\"/>\n<p>最后，阿尔弗雷德给我们带来了刚煮好的咖啡。</p>\n<img alt=\"带咖啡来\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/bring-coffee.jpg\"/>\n<p>这就是智能体的功能： <strong>能够进行推理、规划并与环境交互的 AI 模型</strong>.</p>\n<p>我们称之为智能体，因为它具有 <em>智能体</em>，也就是它具有与环境交互的能力。</p>\n<img alt=\"智能体进程\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/process.jpg\"/>\n<h2 id=\"lets-go-more-formal\">让我们更正式一些</h2>\n<p>现在您已经了解了整体情况，下面给出更精确的定义：</p>\n<blockquote>\n<p>智能体是一种利用AI模型与其环境进行交互的系统，以实现用户定义的目標。它结合了推理、规划以及执行动作的功能（通常通过外部工具来实现），以完成任务。</p>\n</blockquote>\n<p>将智能体想象为有两个主要部分：</p>\n<ol>\n<li><strong>智能体</strong></li>\n</ol>\n<p>这就是所有思维发生的地方。AI模型 <strong>处理推理和规划</strong>它做出决定 <strong>根据情况采取何种行动</strong>.</p>\n<ol start=\"2\">\n<li><strong>智能体（能力与工具）</strong></li>\n</ol>\n<p>这部分代表 <strong>智能体能够完成的所有事情</strong>.</p>\n<p>这个 <strong>可能的行为范围</strong> 取决于智能体的选择 <strong>已配备</strong>例如，因为人类没有翅膀，所以他们无法进行“飞行”动作。 <strong>动作</strong>，但它们可以执行 <strong>动作</strong> 如“行走”、“奔跑”、“跳跃”、“抓取”等。</p>\n<h3 id=\"the-spectrum-of-agency\">“智能体”的谱系</h3>\n<p>根据这一定义，智能体存在于一个不断增加的自主性的连续谱上：</p>\n<table>\n<thead>\n<tr>\n<th>智能体级别</th>\n<th>描述</th>\n<th>这被称为</th>\n<th>示例模式</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>☆☆☆</td>\n<td>智能体的输出对程序流程没有影响。</td>\n<td>简单处理器</td>\n<td><code>process_llm_output(llm_response)</code></td>\n</tr>\n<tr>\n<td>★☆☆</td>\n<td>智能体输出决定了基本的控制流程</td>\n<td>路由器</td>\n<td><code>if llm_decision(): path_a() else: path_b()</code></td>\n</tr>\n<tr>\n<td>★★☆</td>\n<td>智能体输出决定了功能的执行方式</td>\n<td>工具调用者</td>\n<td><code>run_function(llm_chosen_tool, llm_chosen_args)</code></td>\n</tr>\n<tr>\n<td>★★★</td>\n<td>智能体输出控制迭代和程序的继续运行。</td>\n<td>多步智能体</td>\n<td><code>while llm_should_continue(): execute_next_step()</code></td>\n</tr>\n<tr>\n<td>★★★</td>\n<td>一个智能体工作流程可以启动另一个智能体工作流程。</td>\n<td>多智能体</td>\n<td><code>if llm_trigger(): execute_agent()</code></td>\n</tr>\n</tbody>\n</table>\n<p>表格 <a href=\"https://huggingface.co/docs/smolagents/conceptual_guides/intro_agents\" rel=\"noopener noreferrer\">smolagents概念指南</a>.</p>\n<h2 id=\"what-type-of-ai-models-do-we-use-for-agents\">我们为智能体使用了哪种类型的 AI 模型？</h2>\n<p>在智能体中最常见的 AI 模型是 LLM（大型语言模型），它 <strong>文本</strong> 作为输入和输出 <strong>文本</strong> 同样。</p>\n<p>著名的例子包括 <strong>GPT-4</strong> 从 <strong>OpenAI</strong>, <strong>Llama</strong> 从 <strong>Meta</strong>, <strong>Gemini</strong> 从 <strong>谷歌</strong>等。这些智能体在大量的文本上进行过训练，能够很好地进行泛化。我们将在后面进一步了解大型语言模型。 <a href=\"/agents-course-zh/unit1/what-are-llms/\" rel=\"noopener noreferrer\">下一节</a>.</p>\n<blockquote>\n<p>[!TIP]  \n也可以使用接受其他输入的模型作为智能体的核心模型。例如，视觉语言模型（VLM），它类似于大型语言模型，但还能理解图像作为输入。目前我们主要关注大型语言模型，其他选项将在后面讨论。</p>\n</blockquote>\n<h2 id=\"how-does-an-ai-take-action-on-its-environment\">智能体如何对其环境采取行动？</h2>\n<p>大型语言模型是非常出色的模型，但是 <strong>它们只能生成文本</strong>.</p>\n<p>然而，如果你请求像 HuggingChat 或 ChatGPT 这样的知名聊天应用程序生成图像，它们是能够做到的！这怎么可能呢？</p>\n<p>答案是，HuggingChat、ChatGPT及类似应用的开发者实现了额外的功能（称为 <strong>工具</strong>, 即智能体可以用来创建图像。</p>\n<figure>\n<img alt=\"Eiffel Brocolis\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/eiffel_brocolis.jpg\"/>\n<figcaption>该模型使用了一种图像生成工具来生成这张图片。\n</figcaption>\n</figure>\n<p>我们将进一步了解这些工具。 <a href=\"/agents-course-zh/unit1/tools/\" rel=\"noopener noreferrer\">工具</a> 章节。</p>\n<h2 id=\"what-type-of-tasks-can-an-agent-do\">智能体可以执行哪种类型的任务？</h2>\n<p>智能体可以执行我们通过以下方式实现的任何任务。 <strong>工具</strong> 完成 <strong>动作</strong>.</p>\n<p>例如，如果我编写一个智能体来充当我的个人助手（就像 Siri 一样），并在我的电脑上运行它，然后让它“给我的经理发送一封邮件，请求推迟今天的会议”，我可以给它一些代码来发送邮件。这将成为智能体在需要发送邮件时可以使用的新工具。我们可以用 Python 来编写这段代码。</p>\n<pre><code class=\"language-python\">def send_message_to(recipient, message):\n    \"\"\"Useful to send an e-mail message to a recipient\"\"\"\n    ...\n</code></pre>\n<p>正如我们将看到的，大型语言模型会在需要时生成代码来运行工具，从而完成所需的任务。</p>\n<pre><code class=\"language-python\">send_message_to(\"Manager\", \"Can we postpone today's meeting?\")\n</code></pre>\n<p>这个 <strong>工具的设计非常重要，它对智能体的质量有着重大影响。</strong>某些任务需要专门设计的工具来完成，而另一些任务则可以使用像\"web_search\"这样的通用工具来解决。</p>\n<blockquote>\n<p>请注意 <strong>行为与工具并不相同。</strong>例如，一个动作可能涉及使用多个工具来完成。</p>\n</blockquote>\n<p>允许智能体与其环境进行交互 <strong>允许公司和个人在现实生活中使用</strong>.</p>\n<h3 id=\"example-1-personal-virtual-assistants\">示例1：个人虚拟助手</h3>\n<p>像Siri、Alexa或Google Assistant这样的虚拟助手，在它们代表用户使用数字环境进行交互时，充当智能体。</p>\n<p>它们接收用户查询，分析上下文，从数据库中检索信息，并提供响应或触发操作（如设置提醒、发送消息或控制智能设备）。</p>\n<h3 id=\"example-2-customer-service-chatbots\">示例2：客户服务聊天机器人</h3>\n<p>许多公司将智能体部署为与顾客用自然语言交互的代理。</p>\n<p>这些智能体可以回答问题、指导用户完成故障排除步骤、在内部数据库中打开问题，甚至还可以完成交易操作。</p>\n<p>它们预先定义的目标可能包括提高用户满意度、缩短等待时间或提高销售转化率。通过直接与客户互动、从对话中学习以及随时间调整回应方式，它们展示了智能体运作的核心原则。</p>\n<h3 id=\"example-3-ai-non-playable-character-in-a-video-game\">示例3：视频游戏中的非可玩人工智能角色</h3>\n<p>由大语言模型驱动的 AI 智能体可以使非可玩角色更加生动和不可预测。</p>\n<p>与其遵循固定的行为树，它们可以 <strong>根据上下文做出回应，适应与玩家的互动</strong>，并生成更细腻的对话。这种灵活性有助于创造更逼真、更具吸引力的角色，这些角色会随着玩家的行为而发展。</p>\n<hr/>\n<p>总结来说，智能体是一种系统，它使用AI模型（通常是大型语言模型）作为其核心推理引擎，以实现以下功能：</p>\n<ul>\n<li>\n<p><strong>理解自然语言：</strong>  以有意义的方式解释并响应人类指令。</p>\n</li>\n<li>\n<p><strong>理由与计划：</strong> 分析信息，做出决策，并制定策略来解决问题。</p>\n</li>\n<li>\n<p><strong>与其环境进行交互：</strong> 收集信息，采取行动，并观察这些行动的结果。</p>\n</li>\n</ul>\n<p>现在你已经对智能体有了基本的了解，让我们通过一个简短的、无需评分的测验来巩固你的理解。之后，我们将深入探讨“智能体的大脑”： <a href=\"/agents-course-zh/unit1/what-are-llms/\" rel=\"noopener noreferrer\">大语言模型</a>.</p>\n"
+}

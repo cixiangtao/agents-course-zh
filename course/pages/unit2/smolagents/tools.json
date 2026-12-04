@@ -1,0 +1,74 @@
+{
+  "title": "工具",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "5c1ca84e93f1cfd05297559ab8a16e965999977abeacb715b6bc311fadf3aae5",
+  "sourcePath": "units/en/unit2/smolagents/tools.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "tool-creation-methods",
+      "text": "工具创建方法"
+    },
+    {
+      "depth": 3,
+      "slug": "the-tool-decorator",
+      "text": "这个 @tool 装饰器"
+    },
+    {
+      "depth": 4,
+      "slug": "generating-a-tool-that-retrieves-the-highest-rated-catering",
+      "text": "生成一款能够检索评分最高的餐饮服务的工具"
+    },
+    {
+      "depth": 3,
+      "slug": "defining-a-tool-as-a-python-class",
+      "text": "将智能体定义为 Python 类"
+    },
+    {
+      "depth": 4,
+      "slug": "generating-a-tool-to-generate-ideas-about-the-superhero-themed-party",
+      "text": "生成工具以产生关于超级英雄主题派对的想法"
+    },
+    {
+      "depth": 2,
+      "slug": "default-toolbox",
+      "text": "默认工具箱"
+    },
+    {
+      "depth": 2,
+      "slug": "sharing-and-importing-tools",
+      "text": "共享和导入工具"
+    },
+    {
+      "depth": 3,
+      "slug": "sharing-a-tool-to-the-hub",
+      "text": "向中心共享工具"
+    },
+    {
+      "depth": 3,
+      "slug": "importing-a-tool-from-the-hub",
+      "text": "从中心导入工具"
+    },
+    {
+      "depth": 3,
+      "slug": "importing-a-hugging-face-space-as-a-tool",
+      "text": "将 Hugging Face 空间作为工具导入"
+    },
+    {
+      "depth": 3,
+      "slug": "importing-a-langchain-tool",
+      "text": "导入 LangChain 工具"
+    },
+    {
+      "depth": 3,
+      "slug": "importing-a-tool-collection-from-any-mcp-server",
+      "text": "从任何MCP服务器导入工具集合"
+    },
+    {
+      "depth": 2,
+      "slug": "resources",
+      "text": "资源"
+    }
+  ],
+  "html": "<p><a href=\"https://colab.research.google.com/#fileId=https://huggingface.co/agents-course/notebooks/blob/main/unit2/smolagents/tools.ipynb\" rel=\"noopener noreferrer\">Google Colab</a></p>\n<p><a href=\"http://hf.co/join/discord\" rel=\"noopener noreferrer\">Discord</a></p>\n<span id=\"tools\"></span>\n<p>正如我们在文中探讨的那样 <a href=\"/agents-course-zh/unit1/tools/\" rel=\"noopener noreferrer\">单元1</a>, 智能体使用工具执行各种操作。 <code>smolagents</code>，工具被视为 <strong>智能体在智能体系统中可以调用的函数</strong>.</p>\n<p>要与工具交互，LLM需要一个 <strong>接口描述</strong> 包含以下关键组件：</p>\n<ul>\n<li><strong>名称</strong>这个工具叫什么名字？</li>\n<li><strong>工具描述</strong>该工具的功能是什么</li>\n<li><strong>输入类型与描述</strong>该工具接受的参数有哪些</li>\n<li><strong>输出类型</strong>智能体返回的内容</li>\n</ul>\n<p>例如，在准备韦恩庄园的派对时，阿尔弗雷德需要各种工具来收集信息——从搜索餐饮服务到寻找派对主题创意。下面是一个简单的工具调用界面的示例：</p>\n<ul>\n<li><strong>名称：</strong> <code>web_search</code></li>\n<li><strong>工具描述：</strong> 在网络上搜索特定查询</li>\n<li><strong>输入</strong> <code>query</code> (string) - 用于查询的搜索词</li>\n<li><strong>输出：</strong> 包含搜索结果的字符串</li>\n</ul>\n<p>通过使用这些智能体，Alfred能够做出明智的决策，并收集到规划完美派对所需的所有信息。</p>\n<p>下面，您可以查看一个动画，展示了如何管理工具调用：</p>\n<p><img alt=\"智能体流程：https://huggingface.co/docs/smolagents/conceptual_guides/react\" src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/Agent_ManimCE.gif\"/></p>\n<h2 id=\"tool-creation-methods\">工具创建方法</h2>\n<p>在 <code>smolagents</code>, 工具可以以两种方式定义:</p>\n<ol>\n<li><strong>使用 <code>@tool</code> 装饰器</strong> 对于简单的基于函数的工具</li>\n<li><strong>创建智能体的子类 <code>Tool</code></strong> 以实现更复杂的功能</li>\n</ol>\n<h3 id=\"the-tool-decorator\">这个 <code>@tool</code> 装饰器</h3>\n<p>这个 <code>@tool</code> 装饰器是 <strong>定义简单工具的推荐方法</strong>在底层，smolagents会解析关于该函数的基本信息。因此，如果你为该函数命名得当，并编写了良好的文档字符串，那么LLM使用该函数就会更加方便。</p>\n<p>采用这种方法，我们定义了一个具有以下特性的函数：</p>\n<ul>\n<li><strong>清晰且描述性的函数名称</strong> 这有助于智能体理解其目的。</li>\n<li><strong>对输入和输出类型的提示</strong> 以确保正确使用。</li>\n<li><strong>详细描述</strong>，包括一个 <code>Args:</code> 每个参数都明确描述的章节。这些描述为大型语言模型提供了宝贵的上下文信息，因此仔细编写这些描述非常重要。</li>\n</ul>\n<h4 id=\"generating-a-tool-that-retrieves-the-highest-rated-catering\">生成一款能够检索评分最高的餐饮服务的工具</h4>\n<img alt=\"阿尔弗雷德餐饮\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/smolagents/alfred-catering.jpg\"/>\n<blockquote>\n<p>[!TIP] 您可以按照代码进行操作。 <a href=\"https://huggingface.co/agents-course/notebooks/blob/main/unit2/smolagents/tools.ipynb\" rel=\"noopener noreferrer\">这个笔记本</a> 您可以使用 Google Colab来运行它。</p>\n</blockquote>\n<p>让我们假设阿尔弗雷德已经决定了派对的菜单，但现在他需要帮助为这么多的客人准备食物。为此，他希望聘请一家餐饮服务公司，并需要找到评价最高的服务选项。阿尔弗雷德可以利用一个工具来搜索他所在地区最好的餐饮服务。</p>\n<p>以下是阿尔弗雷德如何使用智能体的示例： <code>@tool</code> 用于实现这一目标的装饰器：</p>\n<pre><code class=\"language-python\">from smolagents import CodeAgent, InferenceClientModel, tool\n\n# Let's pretend we have a function that fetches the highest-rated catering services.\n@tool\ndef catering_service_tool(query: str) -&gt; str:\n    \"\"\"\n    This tool returns the highest-rated catering service in Gotham City.\n\n    Args:\n        query: A search term for finding catering services.\n    \"\"\"\n    # Example list of catering services and their ratings\n    services = {\n        \"Gotham Catering Co.\": 4.9,\n        \"Wayne Manor Catering\": 4.8,\n        \"Gotham City Events\": 4.7,\n    }\n\n    # Find the highest rated catering service (simulating search query filtering)\n    best_service = max(services, key=services.get)\n\n    return best_service\n\n\nagent = CodeAgent(tools=[catering_service_tool], model=InferenceClientModel())\n\n# Run the agent to find the best catering service\nresult = agent.run(\n    \"Can you give me the name of the highest-rated catering service in Gotham City?\"\n)\n\nprint(result)   # Output: Gotham Catering Co.\n</code></pre>\n<h3 id=\"defining-a-tool-as-a-python-class\">将智能体定义为 Python 类</h3>\n<p>这种方法涉及创建一个智能体的子类。 <a href=\"https://huggingface.co/docs/smolagents/v1.8.1/en/reference/tools#smolagents.Tool\" rel=\"noopener noreferrer\"><code>Tool</code></a>对于复杂的工具，我们可以实现一个类而不是一个Python函数。这个类通过元数据来封装该函数，以帮助LLM有效地理解如何使用它。在这个类中，我们定义了：</p>\n<ul>\n<li><code>name</code>: 该工具的名称。</li>\n<li><code>description</code>: 用于填充智能体系统提示语的描述。</li>\n<li><code>inputs</code>: 一个带有键的字典 <code>type</code> 和 <code>description</code>提供信息以帮助 Python 解释器处理输入。</li>\n<li><code>output_type</code>: 指定预期的输出类型。</li>\n<li><code>forward</code>: 包含要执行的推理逻辑的方法。</li>\n</ul>\n<p>下面，我们可以看到一个使用工具构建的示例。 <code>Tool</code> 以及如何将其整合到 <code>CodeAgent</code>.</p>\n<h4 id=\"generating-a-tool-to-generate-ideas-about-the-superhero-themed-party\">生成工具以产生关于超级英雄主题派对的想法</h4>\n<p>阿尔弗雷德在宅邸的派对是一 <strong>超级英雄主题活动</strong>但是，他需要一些创意性的想法来让这个活动真正与众不同。作为一名出色的主持人，他希望用一个独特的主题来给嘉宾们带来惊喜。</p>\n<p>为此，他可以使用一个智能体，该智能体能够根据给定的类别生成超级英雄主题的派对创意。这样，阿尔弗雷德就能找到完美的派对主题，让宾客惊叹不已。</p>\n<pre><code class=\"language-python\">from smolagents import Tool, CodeAgent, InferenceClientModel\n\nclass SuperheroPartyThemeTool(Tool):\n    name = \"superhero_party_theme_generator\"\n    description = \"\"\"\n    This tool suggests creative superhero-themed party ideas based on a category.\n    It returns a unique party theme idea.\"\"\"\n\n    inputs = {\n        \"category\": {\n            \"type\": \"string\",\n            \"description\": \"The type of superhero party (e.g., 'classic heroes', 'villain masquerade', 'futuristic Gotham').\",\n        }\n    }\n\n    output_type = \"string\"\n\n    def forward(self, category: str):\n        themes = {\n            \"classic heroes\": \"Justice League Gala: Guests come dressed as their favorite DC heroes with themed cocktails like 'The Kryptonite Punch'.\",\n            \"villain masquerade\": \"Gotham Rogues' Ball: A mysterious masquerade where guests dress as classic Batman villains.\",\n            \"futuristic Gotham\": \"Neo-Gotham Night: A cyberpunk-style party inspired by Batman Beyond, with neon decorations and futuristic gadgets.\"\n        }\n\n        return themes.get(category.lower(), \"Themed party idea not found. Try 'classic heroes', 'villain masquerade', or 'futuristic Gotham'.\")\n\n# Instantiate the tool\nparty_theme_tool = SuperheroPartyThemeTool()\nagent = CodeAgent(tools=[party_theme_tool], model=InferenceClientModel())\n\n# Run the agent to generate a party theme idea\nresult = agent.run(\n    \"What would be a good superhero party idea for a 'villain masquerade' theme?\"\n)\n\nprint(result)  # Output: \"Gotham Rogues' Ball: A mysterious masquerade where guests dress as classic Batman villains.\"\n</code></pre>\n<p>借助这个工具，阿尔弗雷德将成为终极超级主持人，用一场超级英雄主题的派对给客人留下难忘的印象！🦸‍♂️🦸‍♀️</p>\n<h2 id=\"default-toolbox\">默认工具箱</h2>\n<p><code>smolagents</code> 它附带一套预构建的工具，可以直接注入到你的智能体中。 <a href=\"https://huggingface.co/docs/smolagents/guided_tour?build-a-tool=Decorate+a+function+with+%40tool#default-toolbox\" rel=\"noopener noreferrer\">默认工具箱</a> 包含：</p>\n<ul>\n<li><strong>Python智能体工具</strong></li>\n<li><strong>最终答案工具</strong></li>\n<li><strong>用户输入工具</strong></li>\n<li><strong>DuckDuckGoSearchTool</strong></li>\n<li><strong>GoogleSearchTool</strong></li>\n<li><strong>访问网页工具</strong></li>\n</ul>\n<p>阿尔弗雷德可以使用各种工具来确保韦恩庄园的派对万无一失：</p>\n<ul>\n<li>\n<p>首先，他可以使用 <code>DuckDuckGoSearchTool</code> 寻找具有创意的超级英雄主题派对创意。</p>\n</li>\n<li>\n<p>对于餐饮方面，他将依赖 <code>GoogleSearchTool</code> 寻找在Gotham中评价最高的服务。</p>\n</li>\n<li>\n<p>为了管理座位安排，阿尔弗雷德可以使用智能体进行计算。 <code>PythonInterpreterTool</code>.</p>\n</li>\n<li>\n<p>一旦所有信息收集完毕，他会使用以下方法来整理计划： <code>FinalAnswerTool</code>.</p>\n</li>\n</ul>\n<p>借助这些工具，Alfred确保体验既卓越又无缝。🦇💡</p>\n<h2 id=\"sharing-and-importing-tools\">共享和导入工具</h2>\n<p>最强大的功能之一是 <strong>smolagents</strong> 其能力在于能够在 Hub 上共享自定义工具，并无缝集成社区创建的工具。这包括与 <strong>HF Spaces</strong> 和 <strong>LangChain 工具</strong>显著提升了阿尔弗雷德在策划韦恩庄园难忘派对方面的能力。🎭</p>\n<p>通过这些集成，Alfred可以接入先进的事件规划工具——无论是调整灯光以营造完美的氛围，还是为派对策划理想的播放列表，或是与Gotham最优秀的餐饮服务商进行协调。</p>\n<p>以下是一些示例，展示了这些功能如何提升聚会体验：</p>\n<h3 id=\"sharing-a-tool-to-the-hub\">向中心共享工具</h3>\n<p>将你自定义的智能体分享给社区非常简单！只需使用 Hugging Face 账户将其上传即可。 <code>push_to_hub()</code> 方法。</p>\n<p>例如，阿尔弗雷德可以分享他的 <code>party_theme_tool</code> 帮助其他人在哥谭找到最佳的餐饮服务。具体步骤如下：</p>\n<pre><code class=\"language-python\">party_theme_tool.push_to_hub(\"{your_username}/party_theme_tool\", token=\"&lt;YOUR_HUGGINGFACEHUB_API_TOKEN&gt;\")\n</code></pre>\n<h3 id=\"importing-a-tool-from-the-hub\">从中心导入工具</h3>\n<p>您可以轻松导入其他用户创建的智能体。 <code>load_tool()</code> 例如，Alfred可能希望使用AI生成一张派对的宣传图片。他不必从头开始构建工具，而是可以利用社区中预定义的工具。</p>\n<pre><code class=\"language-python\">from smolagents import load_tool, CodeAgent, InferenceClientModel\n\nimage_generation_tool = load_tool(\n    \"m-ric/text-to-image\",\n    trust_remote_code=True\n)\n\nagent = CodeAgent(\n    tools=[image_generation_tool],\n    model=InferenceClientModel()\n)\n\nagent.run(\"Generate an image of a luxurious superhero-themed party at Wayne Manor with made-up superheros.\")\n</code></pre>\n<h3 id=\"importing-a-hugging-face-space-as-a-tool\">将 Hugging Face 空间作为工具导入</h3>\n<p>您还可以将 HF Space 作为工具导入。 <code>Tool.from_space()</code>这为与社区中的数千个空间进行集成提供了可能性，这些空间可以执行从图像生成到数据分析的各种任务。</p>\n<p>该工具将使用Gradio后端与这些空间进行连接。 <code>gradio_client</code>，所以一定要通过安装它来实现 <code>pip</code> 如果你还没有它。</p>\n<p>对于该活动，Alfred可以使用现有的HF Space来生成用于公告的AI生成图像（而不是我们之前提到的预构建工具）。让我们开始构建吧！</p>\n<pre><code class=\"language-python\">from smolagents import CodeAgent, InferenceClientModel, Tool\n\nimage_generation_tool = Tool.from_space(\n    \"black-forest-labs/FLUX.1-schnell\",\n    name=\"image_generator\",\n    description=\"Generate an image from a prompt\"\n)\n\nmodel = InferenceClientModel(\"Qwen/Qwen2.5-Coder-32B-Instruct\")\n\nagent = CodeAgent(tools=[image_generation_tool], model=model)\n\nagent.run(\n    \"Improve this prompt, then generate an image of it.\",\n    additional_args={'user_prompt': 'A grand superhero-themed party at Wayne Manor, with Alfred overseeing a luxurious gala'}\n)\n</code></pre>\n<h3 id=\"importing-a-langchain-tool\">导入 LangChain 工具</h3>\n<p>我们将讨论 <code>LangChain</code> 在后续章节中将会介绍框架。目前，我们注意到我们可以在 smolagents 的工作流程中重用 LangChain 工具！</p>\n<p>可以使用以下方式轻松加载 LangChain 工具： <code>Tool.from_langchain()</code> 方法。阿尔弗雷德，永远追求完美的人，正在为韦恩庄园举办一场壮观的超级英雄之夜做准备，而韦恩一家此时不在家。为了确保每一个细节都超出预期，他利用LangChain工具来寻找顶级娱乐创意。</p>\n<p>通过使用 <code>Tool.from_langchain()</code>阿尔弗雷德轻松地为他的智能体添加了高级搜索功能，只需几个命令就能发现独特的派对创意和服务。</p>\n<p>他是这么做的：</p>\n<p>我们首先需要安装 <code>langchain</code> 集成用于 <code>smolagents</code>.</p>\n<pre><code class=\"language-bash\">pip install -U langchain-community\n</code></pre>\n<p>安装 langchain 集成后，请确保设置您的 SerpAPI 密钥。这对于基于搜索的工具来说是必要的。 <code>SerpAPITool</code>:</p>\n<pre><code class=\"language-python\">os.environ['SERPAPI_API_KEY'] = '...'\n</code></pre>\n<p>您可以创建一个SerpAPI密钥。 <a href=\"https://serpapi.com/\" rel=\"noopener noreferrer\">这里</a></p>\n<pre><code class=\"language-python\">from langchain.agents import load_tools\nfrom smolagents import CodeAgent, InferenceClientModel, Tool\n\nsearch_tool = Tool.from_langchain(load_tools([\"serpapi\"])[0])\n\nagent = CodeAgent(tools=[search_tool], model=model)\n\nagent.run(\"Search for luxury entertainment ideas for a superhero-themed event, such as live performances and interactive experiences.\")\n</code></pre>\n<h3 id=\"importing-a-tool-collection-from-any-mcp-server\">从任何MCP服务器导入工具集合</h3>\n<p><code>smolagents</code> 还允许从数百个可用的MCP服务器中导入工具。 <a href=\"https://glama.ai/mcp/servers\" rel=\"noopener noreferrer\">glama.ai</a> 或 <a href=\"https://smithery.ai\" rel=\"noopener noreferrer\">smithery.ai</a>如果您想深入了解MCP，可以查看我们的 <a href=\"https://huggingface.co/learn/mcp-course/\" rel=\"noopener noreferrer\">免费 MCP课程</a>.</p>\n<details>\n<summary>安装 mcp 客户端</summary>\n<p>我们首先需要安装 <code>mcp</code> 集成用于 <code>smolagents</code>.</p>\n<pre><code class=\"language-bash\">pip install \"smolagents[mcp]\"\n</code></pre>\n</details>\n<p>MCP服务器工具可以如下方式加载到ToolCollection对象中：</p>\n<pre><code class=\"language-python\">import os\nfrom smolagents import ToolCollection, CodeAgent\nfrom mcp import StdioServerParameters\nfrom smolagents import InferenceClientModel\n\n\nmodel = InferenceClientModel(\"Qwen/Qwen2.5-Coder-32B-Instruct\")\n\n\nserver_parameters = StdioServerParameters(\n    command=\"uvx\",\n    args=[\"--quiet\", \"pubmedmcp@0.1.3\"],\n    env={\"UV_PYTHON\": \"3.12\", **os.environ},\n)\n\nwith ToolCollection.from_mcp(server_parameters, trust_remote_code=True) as tool_collection:\n    agent = CodeAgent(tools=[*tool_collection.tools], model=model, add_base_tools=True)\n    agent.run(\"Please find a remedy for hangover.\")\n</code></pre>\n<p>通过这种设置，智能体能够快速发现豪华的娱乐选项，确保哥谭的精英宾客拥有难忘的体验。这个工具帮助他策划出完美的超级英雄主题活动，为韦恩庄园服务！🎉</p>\n<h2 id=\"resources\">资源</h2>\n<ul>\n<li><a href=\"https://huggingface.co/docs/smolagents/tutorials/tools\" rel=\"noopener noreferrer\">工具教程</a> 探索本教程，了解如何有效地使用工具。</li>\n<li><a href=\"https://huggingface.co/docs/smolagents/v1.8.1/en/reference/tools\" rel=\"noopener noreferrer\">工具文档</a> 关于工具的全面参考文档。</li>\n<li><a href=\"https://huggingface.co/docs/smolagents/v1.8.1/en/guided_tour#tools\" rel=\"noopener noreferrer\">工具指南</a> 一份逐步指导的教程，帮助您高效地构建和利用工具。</li>\n<li><a href=\"https://huggingface.co/docs/smolagents/tutorials/building_good_agents\" rel=\"noopener noreferrer\">构建高效的智能体</a> 一份关于开发可靠且高性能的自定义函数智能体最佳实践指南。</li>\n</ul>\n"
+}

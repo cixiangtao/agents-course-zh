@@ -1,0 +1,8 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "8d3a9918add89403232d12ac3b35892f9e0e3edec2aa88145c25c1f2d497222f",
+  "sourcePath": "units/en/bonus-unit3/conclusion.mdx",
+  "headings": [],
+  "html": "<span id=\"conclusion\"></span>\n<p>如果你已经走到了这里，恭喜你！🥳 你已经成功构建了自己的 Pokémon 战斗智能体！⚔️🎮</p>\n<p>你已经掌握了基础知识 <strong>智能体工作流程</strong>，连接了一个 <strong>LLM</strong> 将其部署到一个游戏环境中，并让一个智能体准备好应对战斗中的挑战。</p>\n<p>但这段旅程并未就此结束！\n现在你已经让第一个智能体运行起来了，思考一下如何进一步改进它：</p>\n<ul>\n<li>你能改进它的战略思维吗？</li>\n<li>记忆机制或反馈循环如何改变其性能？</li>\n<li>哪些实验可以帮助使其在战斗中更具竞争力？</li>\n</ul>\n<p>我们非常希望听到您对这门课程的看法，以及我们如何能让它更适合未来的学习者。<br/>\n收到反馈了吗？👉 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">填写此表格</a></p>\n<p>感谢您与我们一起学习，请记住：</p>\n<p><strong>持续学习，持续训练，持续奋斗，保持出色！</strong> 🤗</p>\n"
+}

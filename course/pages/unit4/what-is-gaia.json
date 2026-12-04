@@ -1,0 +1,29 @@
+{
+  "title": "什么是GAIA？",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "15ba56f3dbc3a94edc64bc8994762a2567820fd6970925571ca6033dd018a4eb",
+  "sourcePath": "units/en/unit4/what-is-gaia.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "gaias-core-principles",
+      "text": "🌱 GAIA的核心原则"
+    },
+    {
+      "depth": 2,
+      "slug": "difficulty-levels",
+      "text": "难度等级"
+    },
+    {
+      "depth": 2,
+      "slug": "example-of-a-hard-gaia-question",
+      "text": "一个困难型GAIA问题的示例"
+    },
+    {
+      "depth": 2,
+      "slug": "live-evaluation",
+      "text": "实时评估"
+    }
+  ],
+  "html": "<span id=\"what-is-gaia\"></span>\n<p><a href=\"https://huggingface.co/papers/2311.12983\" rel=\"noopener noreferrer\">GAIA</a> 是 <strong>用于评估 AI 助手在现实世界任务中的性能的基准测试</strong> 这需要一系列核心能力的结合——例如推理能力、多模态理解能力、网络浏览能力以及熟练的工具使用能力。</p>\n<p>该内容在论文中被介绍。 <em>\"<a href=\"https://huggingface.co/papers/2311.12983\" rel=\"noopener noreferrer\">GAIA：通用人工智能助手的性能基准测试</a>\"</em>.</p>\n<p>该基准测试的特点 <strong>466个精心策划的问题</strong> 那些 <strong>概念上对人类来说很简单</strong>，然而 <strong>对当前的人工智能系统来说极具挑战性</strong>.</p>\n<p>为了说明这种差距：</p>\n<ul>\n<li><strong>人类</strong>：~92%的成功率</li>\n<li><strong>GPT-4 带插件版</strong>: ~15%</li>\n<li><strong>深度研究（OpenAI）</strong>: 验证集上的 67.36%</li>\n</ul>\n<p>GAIA 指出了当前 AI 模型的局限性，并提供了一个严格的基准测试，以评估实现真正通用型 AI 助手方面的进展。</p>\n<h2 id=\"gaias-core-principles\">🌱 GAIA的核心原则</h2>\n<p>GAIA 是围绕以下支柱精心设计的：</p>\n<ul>\n<li>🔍 <strong>现实世界中的难度</strong>: 任务需要多步推理、多模态理解以及工具调用。</li>\n<li>🧾 <strong>人类可解释性</strong>：尽管对 AI 来说很困难，但这些任务在概念上仍然很简单，人类也能轻松理解。</li>\n<li>🛡️ <strong>非游戏性</strong>: 正确的答案需要完整的任务执行，这使得蛮力方法无效。</li>\n<li>🧰 <strong>评估的简洁性</strong>：回答简洁、事实明确且不含糊——非常适合用于基准测试。</li>\n</ul>\n<h2 id=\"difficulty-levels\">难度等级</h2>\n<p>GAIA任务被组织成 <strong>三个不同复杂度的层次</strong>，每个智能体都测试特定的技能：</p>\n<ul>\n<li><strong>一级</strong>: 需要不到5个步骤，且工具使用量极少。</li>\n<li><strong>二级</strong>: 涉及更复杂的推理以及多个智能体之间的协作，需要5-10个步骤。</li>\n<li><strong>等级3</strong>：需要长期的规划以及各种工具的高级集成。</li>\n</ul>\n<p><img alt=\"GAIA层级\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit4/gaia_levels.png\"/></p>\n<h2 id=\"example-of-a-hard-gaia-question\">一个困难型GAIA问题的示例</h2>\n<blockquote>\n<p>在2008年的画作《乌兹别克斯坦的刺绣》中展示的哪些水果被用作1949年10月那艘远洋班轮的早餐菜单的一部分？这艘班轮后来被用作电影《最后的航行》的浮桥。请列出这些食物的名称，并以逗号分隔的形式排列，按照画作中从12点方向开始的顺时针顺序排列。请将每个水果的名称使用复数形式列出。</p>\n</blockquote>\n<p>如你所见，这个问题从多个方面对人工智能系统提出了挑战：</p>\n<ul>\n<li>需要一个 <strong>结构化响应格式</strong></li>\n<li>涉及 <strong>多模态推理</strong> （例如，分析图像）</li>\n<li>需求 <strong>多跳检索</strong> 相互依赖的事实：\n<ul>\n<li>识别画作中的果实</li>\n<li>发现使用了哪艘远洋班轮 <em>最后的航行</em></li>\n<li>查阅1949年10月那艘船的早餐菜单</li>\n</ul>\n</li>\n<li>需要 <strong>正确的排序</strong> 以及按正确顺序解决的高级规划</li>\n</ul>\n<p>这种任务凸显了独立大语言模型常常存在的不足，这使得GAIA成为理想的基准测试平台。 <strong>基于智能体的系统</strong> 能够推理、检索并在多个步骤和模态上进行执行。</p>\n<p><img alt=\"GAIA 能力图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit4/gaia_capabilities.png\"/></p>\n<h2 id=\"live-evaluation\">实时评估</h2>\n<p>为了鼓励持续的基准测试， <strong>GAIA提供了一个在Hugging Face上托管的公共排行榜。</strong>，在这里你可以对模型进行测试 <strong>300个测试问题</strong>.</p>\n<p>👉 查看排行榜 <a href=\"https://huggingface.co/spaces/gaia-benchmark/leaderboard\" rel=\"noopener noreferrer\">这里</a></p>\n<iframe loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-presentation\" src=\"https://gaia-benchmark-leaderboard.hf.space\" title=\"课程互动内容\"></iframe>\n<p>想要深入了解GAIA吗？</p>\n<ul>\n<li>📄 <a href=\"https://huggingface.co/papers/2311.12983\" rel=\"noopener noreferrer\">阅读完整论文</a></li>\n<li>📄 <a href=\"https://openai.com/index/introducing-deep-research/\" rel=\"noopener noreferrer\">Deep Research发布了由OpenAI撰写的文章</a></li>\n<li>📄 <a href=\"https://huggingface.co/blog/open-deep-research\" rel=\"noopener noreferrer\">开源深度研究——解放我们的搜索智能体</a></li>\n</ul>\n"
+}

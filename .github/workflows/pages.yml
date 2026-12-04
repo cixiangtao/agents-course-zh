@@ -17,12 +17,15 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build && python3 scripts/verify.py
       - name: Record published revision
         run: git rev-parse HEAD > dist/site-revision.txt
       - uses: actions/upload-pages-artifact@v5

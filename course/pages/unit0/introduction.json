@@ -1,0 +1,69 @@
+{
+  "title": "欢迎来到🤗智能体课程",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "0e1e31447a78304abff1c9f0601db7039de726c4a1a26b52698f5e378deae03b",
+  "sourcePath": "units/en/unit0/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "expect",
+      "text": "这门课程能带来什么收获？"
+    },
+    {
+      "depth": 2,
+      "slug": "course-look-like",
+      "text": "这门课程是什么样的？"
+    },
+    {
+      "depth": 2,
+      "slug": "syllabus",
+      "text": "课程大纲是什么？"
+    },
+    {
+      "depth": 2,
+      "slug": "what-are-the-prerequisites",
+      "text": "有哪些先决条件？"
+    },
+    {
+      "depth": 2,
+      "slug": "tools",
+      "text": "我需要哪些工具？"
+    },
+    {
+      "depth": 2,
+      "slug": "certification-process",
+      "text": "认证流程"
+    },
+    {
+      "depth": 2,
+      "slug": "recommended-pace",
+      "text": "推荐的节奏是多少？"
+    },
+    {
+      "depth": 2,
+      "slug": "advice",
+      "text": "如何充分利用这门课程？"
+    },
+    {
+      "depth": 2,
+      "slug": "who-are-we",
+      "text": "我们是谁"
+    },
+    {
+      "depth": 2,
+      "slug": "acknowledgments",
+      "text": "致谢"
+    },
+    {
+      "depth": 2,
+      "slug": "contribute",
+      "text": "我发现了漏洞，或者我想改进这个课程。"
+    },
+    {
+      "depth": 2,
+      "slug": "questions",
+      "text": "我仍然有一些疑问。"
+    }
+  ],
+  "html": "<span id=\"introduction\"></span>\n<figure>\n<img alt=\"AI智能体课程缩略图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/thumbnail.jpg\"/>\n<figcaption>图像的背景是使用以下方法生成的： <a href=\"https://scenario.com/\" rel=\"noopener noreferrer\">Scenario.com</a>\n</figcaption>\n</figure>\n<p>欢迎来到当今人工智能中最令人兴奋的话题： <strong>智能体</strong>!</p>\n<p>这门免费课程将带你踏上一段旅程。 <strong>从初学者到专家</strong>在理解、使用和构建智能体方面。</p>\n<p>这个第一部分将帮助你进行智能体的引入：</p>\n<ul>\n<li>发现 <strong>课程大纲</strong>.</li>\n<li><strong>选择路径</strong> 你将要进行（无论是自我审核还是认证流程）。</li>\n<li><strong>获取有关认证过程的更多信息</strong>.</li>\n<li>了解这门课程背后的团队。</li>\n<li>创建你的 <strong>Hugging Face账号</strong>.</li>\n<li><strong>注册我们的Discord服务器</strong>，并与你的同学和我们一起见面。</li>\n</ul>\n<p>让我们开始吧！</p>\n<h2 id=\"expect\">这门课程能带来什么收获？</h2>\n<p>在本课程中，你将：</p>\n<ul>\n<li>📖 学习智能体开发 <strong>理论、设计与实践。</strong></li>\n<li>🧑‍💻 学习 <strong>使用成熟的 AI 智能体库</strong> 例如 <a href=\"https://huggingface.co/docs/smolagents/en/index\" rel=\"noopener noreferrer\">smolagents</a>, <a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer\">LlamaIndex</a>，以及 <a href=\"https://langchain-ai.github.io/langgraph/\" rel=\"noopener noreferrer\">LangGraph</a>.</li>\n<li>💾 <strong>分享你的智能体</strong> 在 Hugging Face Hub 上，探索由社区创建的智能体。</li>\n<li>🏆 参与那些你将能够参与的挑战。 <strong>评估你的智能体与其他学生的表现。</strong></li>\n<li>🎓 <strong>获得结业证书</strong> 通过完成任务。</li>\n</ul>\n<p>而且还有更多！</p>\n<p>在本课程结束时，你将理解 <strong>智能体如何工作以及如何使用最新的库和工具来构建自己的智能体</strong>.</p>\n<p>别忘了 <strong><a href=\"https://bit.ly/hf-learn-agents\" rel=\"noopener noreferrer\">注册课程！</a></strong></p>\n<p>我们尊重您的隐私。我们收集您的电子邮件地址是为了能够 <strong>每次发布某个单元时都会向您发送链接，并为您提供有关挑战和更新的信息。</strong>).</p>\n<h2 id=\"course-look-like\">这门课程是什么样的？</h2>\n<p>该课程包含以下内容：</p>\n<ul>\n<li><em>基础单元</em>在这里你可以学习智能体。 <strong>理论中的概念</strong>.</li>\n<li><em>实践操作</em>：在这里你可以学习到 <strong>使用现有的 AI 智能体库</strong> 在独特的环境中训练你的智能体。这些实践部分将包括 <strong>Hugging Face Spaces</strong> 在预配置的环境中。</li>\n<li><em>用例分配</em>：在这里，你将运用所学的概念来解决你自己选择的现实世界问题。</li>\n<li><em>挑战</em>：你将让你的智能体在挑战中与其他智能体竞争。此外还将有 <a href=\"https://huggingface.co/spaces/agents-course/Students_leaderboard\" rel=\"noopener noreferrer\">排行榜</a> 以便您比较智能体的性能。</li>\n</ul>\n<p>这个 <strong>本课程是一个动态的项目，会随着您的反馈和贡献而不断发展和完善！</strong> 请随意 <a href=\"https://github.com/huggingface/agents-course\" rel=\"noopener noreferrer\">GitHub上的未解决问题和拉取请求</a>，并在我们的Discord服务器中进行讨论。</p>\n<p>完成课程后，您也可以提交您的反馈意见。  <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">👉 使用此表格</a></p>\n<h2 id=\"syllabus\">课程大纲是什么？</h2>\n<p>以下是 <strong>课程总体大纲</strong>每个单元都会发布更详细的主题列表。</p>\n<table>\n<thead>\n<tr>\n<th>章节</th>\n<th>主题</th>\n<th>描述</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>入局</td>\n<td>为您配备将使用的工具和平台。</td>\n</tr>\n<tr>\n<td>1</td>\n<td>智能体基础</td>\n<td>解释工具、思想、行动、观察及其格式。解释大型语言模型、消息、特殊标记和聊天模板。使用Python函数作为工具展示一个简单的使用案例。</td>\n</tr>\n<tr>\n<td>2</td>\n<td>框架</td>\n<td>了解这些基础功能是如何在流行的库中被实现的：smolagents、LangGraph、LLamaIndex</td>\n</tr>\n<tr>\n<td>3</td>\n<td>使用场景</td>\n<td>让我们构建一些实际的应用场景（欢迎有经验的智能体构建者提交PRs 🤗）</td>\n</tr>\n<tr>\n<td>4</td>\n<td>最终作业</td>\n<td>为选定的基准测试构建智能体，并证明你对智能体的理解能力  🚀</td>\n</tr>\n</tbody>\n</table>\n<p>除了主要的教学大纲外，你还有3个附加单元：</p>\n<ul>\n<li><em>奖励单元1</em> : 为函数调用微调大型语言模型</li>\n<li><em>奖励单元2</em> : 智能体可观测性与评估</li>\n<li><em>奖励单元3</em> ：游戏中的智能体</li>\n</ul>\n<p>例如，在Bonus Unit 3中，你将学习如何构建自己的智能体以进行宝可梦对战🥊。</p>\n<h2 id=\"what-are-the-prerequisites\">有哪些先决条件？</h2>\n<p>要能够跟随这门课程，你应该具备以下条件：</p>\n<ul>\n<li>Python 基础知识</li>\n<li>LLM的基础知识（我们在第一单元中有一个部分来回顾它们是什么）</li>\n</ul>\n<h2 id=\"tools\">我需要哪些工具？</h2>\n<p>你只需要两样东西：</p>\n<ul>\n<li><em>计算机</em> 在互联网连接的情况下。</li>\n<li>A <em>Hugging Face 账户</em>：用于推送和加载模型、智能体，以及创建空间。如果您还没有账户，可以创建一个。 <strong><a href=\"https://hf.co/join\" rel=\"noopener noreferrer\">这里</a></strong> （它是免费的）。\n<img alt=\"所需课程工具\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/tools.jpg\"/></li>\n</ul>\n<h2 id=\"certification-process\">认证流程</h2>\n<img alt=\"两条路径\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/three-paths.jpg\"/>\n<p>你可以选择跟随这门课程。 <em>在审计模式下</em>，或者进行这些活动 <em>获取我们将颁发的两份证书中的一份</em>.</p>\n<p>如果你参与这个课程的学习，你可以选择参与所有的挑战并完成作业。 <strong>无需通知我们</strong>.</p>\n<p>认证流程是 <strong>完全免费</strong>:</p>\n<ul>\n<li><em>获取基础认证</em>你需要完成课程的单元1。本课程适用于希望了解智能体最新趋势的学生。</li>\n<li><em>获得结业证书</em>你需要完成单元1，这是我们课程中提出的其中一个用例任务，以及最后的挑战。</li>\n</ul>\n<p>有 <strong>没有截止日期</strong> 用于认证流程。</p>\n<h2 id=\"recommended-pace\">推荐的节奏是多少？</h2>\n<p>本课程的每一章都是为了 <strong>将在1周内完成，每周大约需要3-4小时的工作。</strong>.</p>\n<p>我们为您提供推荐的节奏：</p>\n<img alt=\"推荐节奏\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/recommended-pace.jpg\"/>\n<h2 id=\"advice\">如何充分利用这门课程？</h2>\n<p>为了充分利用这门课程，我们提供一些建议：</p>\n<ol>\n<li><a href=\"https://discord.gg/UrrTSsSyjb\" rel=\"noopener noreferrer\">在 Discord 中加入学习小组</a>: 分组学习总是更容易。为此，您需要加入我们的Discord服务器并验证您的Hugging Face账户。</li>\n<li><strong>完成测验和作业</strong>学习的最佳方式是通过实践和自我评估。</li>\n<li><strong>定义一个调度方案以保持同步</strong>: 您可以使用下面我们推荐的进度安排，或者自行制定计划。</li>\n</ol>\n<img alt=\"课程建议\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/advice.jpg\"/>\n<h2 id=\"who-are-we\">我们是谁</h2>\n<p>本课程由……维护。 <a href=\"https://huggingface.co/burtenshaw\" rel=\"noopener noreferrer\">本·伯滕肖</a> 和 <a href=\"https://huggingface.co/sergiopaniego\" rel=\"noopener noreferrer\">Sergio Paniego</a>如果您有任何问题，请通过Hub联系我们！</p>\n<h2 id=\"acknowledgments\">致谢</h2>\n<p>我们想对以下为本课程做出宝贵贡献的人士表示感谢：</p>\n<ul>\n<li><strong><a href=\"https://huggingface.co/Jofthomas\" rel=\"noopener noreferrer\">乔弗利·托马斯</a></strong> – 用于编写和开发课程。</li>\n<li><strong><a href=\"https://huggingface.co/ThomasSimonini\" rel=\"noopener noreferrer\">托马斯·西蒙尼尼</a></strong> – 用于编写和开发课程。</li>\n<li><strong><a href=\"https://huggingface.co/pcuenq\" rel=\"noopener noreferrer\">Pedro Cuenca</a></strong> – 用于引导课程并提供反馈。</li>\n<li><strong><a href=\"https://huggingface.co/m-ric\" rel=\"noopener noreferrer\">Aymeric Roucher</a></strong> – 对于他出色的演示内容（解码和最终智能体）以及他在 smolagents 方面的帮助。</li>\n<li><strong><a href=\"https://huggingface.co/Xenova\" rel=\"noopener noreferrer\">Joshua Lochner</a></strong> – 他对令牌化技术的出色演示。</li>\n<li><strong><a href=\"https://huggingface.co/qgallouedec\" rel=\"noopener noreferrer\">昆廷·加洛埃德</a></strong> – 感谢他在课程内容上的帮助。</li>\n<li><strong><a href=\"https://huggingface.co/davidberenstein1957\" rel=\"noopener noreferrer\">大卫·贝伦斯坦</a></strong> – 感谢他在课程内容和版务方面的帮助。</li>\n<li><strong><a href=\"https://huggingface.co/SSSSSSSiao\" rel=\"noopener noreferrer\">夏夏 (ShawnSiao)</a></strong> – 该课程的中文翻译者。</li>\n<li><strong><a href=\"https://huggingface.co/nordicsushi\" rel=\"noopener noreferrer\">黄佳明</a></strong> – 该课程的中文翻译者。</li>\n<li><strong><a href=\"https://github.com/knoel99\" rel=\"noopener noreferrer\">Kim Noel</a></strong> - 该课程的法语翻译者。</li>\n<li><strong><a href=\"https://huggingface.co/lbourdois\" rel=\"noopener noreferrer\">洛伊克·布尔多伊斯</a></strong> - 该课程的法语翻译者 <a href=\"https://www.catie.fr/\" rel=\"noopener noreferrer\">CATIE</a>.</li>\n</ul>\n<h2 id=\"contribute\">我发现了漏洞，或者我想改进这个课程。</h2>\n<p>贡献是 <strong>欢迎</strong> 🤗</p>\n<ul>\n<li>如果您 <em>在笔记本中发现了一个漏洞 🐛</em>，请 <a href=\"https://github.com/huggingface/agents-course/issues\" rel=\"noopener noreferrer\">打开问题提交窗口</a> 和 <strong>描述问题</strong>.</li>\n<li>如果您 <em>想要改进课程</em>，你可以 <a href=\"https://github.com/huggingface/agents-course/pulls\" rel=\"noopener noreferrer\">打开一个Pull请求。</a></li>\n<li>如果您 <em>想要添加一节完整的内容或一个新的单元</em>，最好的方法是 <a href=\"https://github.com/huggingface/agents-course/issues\" rel=\"noopener noreferrer\">打开问题提交窗口</a> 和 <strong>在开始编写之前，描述您想要添加的内容，这样我们可以为您提供指导。</strong>.</li>\n</ul>\n<h2 id=\"questions\">我仍然有一些疑问。</h2>\n<p>请在我们的平台上提出您的问题。 <a href=\"https://discord.gg/UrrTSsSyjb\" rel=\"noopener noreferrer\">Discord服务器 #智能体课程问题。</a></p>\n<p>现在你已经掌握了所有信息，让我们开始吧 ⛵</p>\n<img alt=\"智能体加入时间\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit0/time-to-onboard.jpg\"/>\n"
+}

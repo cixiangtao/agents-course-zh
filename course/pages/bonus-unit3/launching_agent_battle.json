@@ -1,0 +1,24 @@
+{
+  "title": "启动您的宝可梦战斗智能体",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "0fd544b6e1c97fe74d74203c854c43837210aca9e926a1f14d0ded506259ba3c",
+  "sourcePath": "units/en/bonus-unit3/launching_agent_battle.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "battle-the-stream-agent",
+      "text": "智能体对抗流智能体！"
+    },
+    {
+      "depth": 2,
+      "slug": "pokémon-battle-agent-challenger",
+      "text": "宝可梦智能体挑战者"
+    },
+    {
+      "depth": 3,
+      "slug": "how-to-launch-your-agent",
+      "text": "如何启动您的智能体"
+    }
+  ],
+  "html": "<span id=\"launching-your-pokémon-battle-agent\"></span>\n<p>现在是战斗的时候了！⚡️</p>\n<h2 id=\"battle-the-stream-agent\"><strong>智能体对抗流智能体！</strong></h2>\n<p>如果您不想自己构建智能体，只是对智能体在宝可梦中的战斗潜力感到好奇，我们将举办一场自动化的直播。 <a href=\"https://www.twitch.tv/jofthomas\" rel=\"noopener noreferrer\">Twitch</a></p>\n<iframe loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-presentation\" src=\"https://jofthomas-twitch-streaming.hf.space\" title=\"课程互动内容\"></iframe>\n<p>在流式环境中与智能体进行对抗时，可以：</p>\n<p>参考下面的翻译：</p>\n<ol>\n<li>前往 <strong>《宝可梦对决太空》</strong>: <a href=\"https://huggingface.co/spaces/Jofthomas/Pokemon_showdown\" rel=\"noopener noreferrer\">链接在此</a></li>\n<li><strong>选择你的名字</strong> (右上角)</li>\n<li>查找 <strong>当前智能体的用户名</strong>. 检查：\n<ul>\n<li>这个 <strong>流显示</strong>: <a href=\"https://www.twitch.tv/jofthomas\" rel=\"noopener noreferrer\">链接在此</a></li>\n</ul>\n</li>\n<li><strong>搜索</strong> 对于 Showdown Space 上那个用户名来说 <strong>发送战斗邀请</strong>.</li>\n</ol>\n<p><em>注意：</em> 一次只能有一个智能体在线！请确保您使用的名称是正确的。</p>\n<h2 id=\"pokémon-battle-agent-challenger\">宝可梦智能体挑战者</h2>\n<p>如果你在上一节中自己创建了Pokémon Battle Agent，你可能会想： <strong>如何将其与其他智能体进行测试？</strong> 让我们来探索一下吧！</p>\n<p>我们构建了一个专门的 <a href=\"https://huggingface.co/spaces/PShowdown/pokemon_agents\" rel=\"noopener noreferrer\">Hugging Face Space</a> 为此目的：</p>\n<iframe loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-presentation\" src=\"https://pshowdown-pokemon-agents.hf.space\" title=\"课程互动内容\"></iframe>\n<p>这个空间与我们自己的空间相连。 <strong>Pokémon Showdown 服务器</strong>在这里，你的智能体可以在由人工智能驱动的伟大对战中战胜其他智能体。</p>\n<h3 id=\"how-to-launch-your-agent\">如何启动您的智能体</h3>\n<p>按照以下步骤让您的智能体在舞台上发挥作用：</p>\n<ol>\n<li>\n<p><strong>复制空间</strong><br/>\n点击Space右上角的三个点，选择“复制此空间”。</p>\n</li>\n<li>\n<p><strong>将您的智能体代码添加到 <code>agent.py</code></strong><br/>\n打开文件并粘贴你的智能体实现。你可以按照这个步骤操作。 <a href=\"https://huggingface.co/spaces/PShowdown/pokemon_agents/blob/main/agents.py\" rel=\"noopener noreferrer\">示例</a> 或者查看 <a href=\"https://huggingface.co/spaces/PShowdown/pokemon_agents/tree/main\" rel=\"noopener noreferrer\">项目结构</a> 用于指导。</p>\n</li>\n<li>\n<p><strong>注册您的智能体 <code>app.py</code></strong><br/>\n在下拉菜单中添加您的智能体的名称和逻辑。请参考 <a href=\"https://huggingface.co/spaces/PShowdown/pokemon_agents/blob/main/app.py\" rel=\"noopener noreferrer\">这段代码</a> 作为灵感来源。</p>\n</li>\n<li>\n<p><strong>选择你的智能体</strong><br/>\n一旦添加，您的智能体将出现在“选择智能体”下拉菜单中。从列表中选择它！✅</p>\n</li>\n<li>\n<p><strong>输入您的Pokémon Showdown用户名</strong><br/>\n确保用户名与 iframe 中显示的匹配。 <strong>选择名称</strong> 输入。您也可以通过您的官方账号进行连接。</p>\n</li>\n<li>\n<p><strong>点击“发送战斗邀请”</strong><br/>\n您的智能体将向选定的对手发送邀请。该邀请应显示在屏幕上！</p>\n</li>\n<li>\n<p><strong>接受挑战，享受战斗吧！</strong><br/>\n让战斗开始吧！愿最聪明的智能体获胜。</p>\n</li>\n</ol>\n<p>准备好见证你的创作成果了吗？让人工智能的对决开始吧！🥊</p>\n"
+}

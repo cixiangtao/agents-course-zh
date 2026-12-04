@@ -1,0 +1,14 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "f06c6bcfb4a620e17b3c8b7f18af440ecea64d37c59df5164b290fde4302471c",
+  "sourcePath": "units/en/unit2/llama-index/conclusion.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "keep-learning-and-stay-awesome",
+      "text": "继续学习，保持出色 🤗"
+    }
+  ],
+  "html": "<span id=\"conclusion\"></span>\n<p>恭喜完成 <code>llama-index</code> 这个第二个单元的工具调用 🥳</p>\n<p>你刚刚掌握了基础知识的 <code>llama-index</code> 你已经了解了如何构建自己的智能体工作流程！现在，你已经掌握了以下技能： <code>llama-index</code>你可以开始创建能够解决你感兴趣任务的搜索引擎。</p>\n<p>在下一节中，你将学习 <strong>如何使用 LangGraph构建智能体</strong>.</p>\n<p>最后，我们非常希望 <strong>想听听你对这门课程的看法，以及我们如何改进它。</strong>如果您有一些反馈，请👉 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">填写此表格</a></p>\n<h3 id=\"keep-learning-and-stay-awesome\">继续学习，保持出色 🤗</h3>\n"
+}

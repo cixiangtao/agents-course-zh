@@ -1,0 +1,49 @@
+{
+  "title": "通过思想-行动-观察循环理解智能体",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "b0c22e2a11115924eadd55e17abc636d1ce1d633f58f37ef05ee0eda6d73ee5b",
+  "sourcePath": "units/en/unit1/agent-steps-and-structure.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "the-core-components",
+      "text": "核心组件"
+    },
+    {
+      "depth": 2,
+      "slug": "the-thought-action-observation-cycle",
+      "text": "思维-行动-观察循环"
+    },
+    {
+      "depth": 2,
+      "slug": "alfred-the-weather-agent",
+      "text": "阿尔弗雷德，天气智能体"
+    },
+    {
+      "depth": 3,
+      "slug": "thought",
+      "text": "想法"
+    },
+    {
+      "depth": 3,
+      "slug": "action",
+      "text": "动作"
+    },
+    {
+      "depth": 3,
+      "slug": "observation",
+      "text": "观察"
+    },
+    {
+      "depth": 3,
+      "slug": "updated-thought",
+      "text": "更新思维"
+    },
+    {
+      "depth": 3,
+      "slug": "final-action",
+      "text": "最终行动"
+    }
+  ],
+  "html": "<span id=\"understanding-ai-agents-through-the-thought-action-observation-cycle\"></span>\n<img alt=\"单元1 规划\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/whiteboard-check-3.jpg\"/>\n<p>在前面的章节中，我们学习了：</p>\n<ul>\n<li><strong>如何在系统中向智能体提供工具调用</strong>.</li>\n<li><strong>智能体是一种能够“推理”、规划和与其环境交互的系统。</strong>.</li>\n</ul>\n<p>在本节中， <strong>我们将探索完整的AI智能体工作流程。</strong>，一个我们定义为思维-行动-观察的循环。</p>\n<p>然后，我们将更深入地探讨每一个步骤。</p>\n<h2 id=\"the-core-components\">核心组件</h2>\n<p>智能体的工作是一个持续的循环： <strong>思考 (Thought) → 行动 (Act) 与观察 (Observe)</strong>.</p>\n<p>让我们一起来分析这些操作：</p>\n<ol>\n<li><strong>想法</strong>智能体部分负责决定下一步的行动。</li>\n<li><strong>动作：</strong> 智能体通过调用带有相关参数的工具来执行动作。</li>\n<li><strong>观察：</strong> 该模型会反思来自工具的响应。</li>\n</ol>\n<h2 id=\"the-thought-action-observation-cycle\">思维-行动-观察循环</h2>\n<p>这三个组件在连续的循环中协同工作。用编程中的类比来说，智能体使用 <strong>while循环</strong>这个循环会持续进行，直到智能体的目标得以实现。</p>\n<p>从视觉上看，就像这样：</p>\n<img alt=\"思考、行动、观察循环\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/AgentCycle.gif\"/>\n<p>在许多智能体框架中， <strong>规则和指南直接嵌入到系统提示中</strong>确保每个循环都遵循明确的逻辑。</p>\n<p>简化版本下，我们的系统提示可能如下所示：</p>\n<img alt=\"思考、行动、观察循环\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/system_prompt_cycle.png\"/>\n<p>我们在这里看到，在系统消息中我们定义了：</p>\n<ul>\n<li>这个 <em>智能体的行为</em>.</li>\n<li>这个 <em>智能体可以访问的工具</em>，正如我们在前一节中所描述的那样。</li>\n<li>这个 <em>思维-行动-观察循环</em>，我们将这些指令嵌入到 LLM 中。</li>\n</ul>\n<p>让我们通过一个小例子来理解这个过程，然后再深入每个步骤。</p>\n<h2 id=\"alfred-the-weather-agent\">阿尔弗雷德，天气智能体</h2>\n<p>我们创建了智能体“Alfred”，即天气智能体。</p>\n<p>用户向阿尔弗雷德询问：“纽约当前的天气情况如何？”</p>\n<img alt=\"阿尔弗雷德智能体\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/alfred-agent.jpg\"/>\n<p>Alfred的任务是使用天气API工具来回答这个问题。</p>\n<p>这个循环是这样展开的：</p>\n<h3 id=\"thought\">想法</h3>\n<p><strong>内部推理：</strong></p>\n<p>接收到查询后，阿尔弗雷德的内心对话可能是：</p>\n<p><em>用户需要纽约的当前天气信息。我可以调用一个获取天气数据的工具。首先，我需要调用天气API来获取最新的天气信息。</em></p>\n<p>这一步展示了智能体如何将问题分解为多个步骤：首先，收集必要的数据。</p>\n<img alt=\"阿尔弗雷德智能体\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/alfred-agent-1.jpg\"/>\n<h3 id=\"action\">动作</h3>\n<p><strong>工具使用：</strong></p>\n<p>基于其推理，以及阿尔弗雷德了解的事实 <code>get_weather</code> 智能体准备一个JSON格式的命令，以调用天气API工具。例如，它的第一个动作可以是：</p>\n<p>Thought: 我需要查询纽约的当前天气情况。</p>\n<pre><code>   {\n     \"action\": \"get_weather\",\n     \"action_input\": {\n       \"location\": \"New York\"\n     }\n   }\n</code></pre>\n<p>在这里，该动作明确指出了要调用的工具（例如，get_weather）以及要传递的参数（“location”：“New York”）。</p>\n<img alt=\"阿尔弗雷德智能体\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/alfred-agent-2.jpg\"/>\n<h3 id=\"observation\">观察</h3>\n<p><strong>环境反馈：</strong></p>\n<p>在工具调用之后，Alfred会收到一个观测结果。这可能是来自API的原始天气数据，例如：</p>\n<p><em>纽约当前的天气：部分多云，15摄氏度，湿度为60%。</em></p>\n<img alt=\"阿尔弗雷德智能体\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/alfred-agent-3.jpg\"/>\n<p>这一观察结果随后被作为额外的上下文添加到提示中。它起到了真实世界反馈的作用，能够确认该操作是否成功，并提供所需的详细信息。</p>\n<h3 id=\"updated-thought\">更新思维</h3>\n<p><strong>反思：</strong></p>\n<p>根据观察结果，阿尔弗雷德更新了其内部推理：</p>\n<p><em>现在我已经获得了纽约的天气数据，可以为用户编制答案了。</em></p>\n<img alt=\"阿尔弗雷德智能体\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/alfred-agent-4.jpg\"/>\n<h3 id=\"final-action\">最终行动</h3>\n<p>阿尔弗雷德随后生成了一个最终响应，格式与我们要求的相同：</p>\n<p>思考：我现在有了天气数据。纽约当前的天气是部分多云，温度为15摄氏度，湿度为60%。</p>\n<p>最终答案：纽约当前的天气为部分多云，温度为15摄氏度，湿度为60%。</p>\n<p>这一最终操作将答案发送回用户，从而完成循环。</p>\n<img alt=\"阿尔弗雷德智能体\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/alfred-agent-5.jpg\"/>\n<p>我们在这个例子中看到的是：</p>\n<ul>\n<li><strong>智能体通过循环迭代，直到目标达成：</strong></li>\n</ul>\n<p><strong>阿尔弗雷德的过程是循环进行的。</strong>它首先提出一个想法，然后通过工具调用来采取行动，最后观察结果。如果观察结果显示存在错误或数据不完整的情况，阿尔弗雷德可以重新进入循环以修正其方法。</p>\n<ul>\n<li><strong>工具集成：</strong></li>\n</ul>\n<p>能够调用工具（如天气API）使得Alfred能够发挥作用。 <strong>超越静态知识，检索实时数据</strong>，是许多智能体的一个重要方面。</p>\n<ul>\n<li><strong>动态适应：</strong></li>\n</ul>\n<p>每个循环都允许智能体将新鲜信息（观察结果）纳入其推理过程中，从而确保最终答案是准确且信息丰富的。</p>\n<p>这个示例展示了智能体背后的核心概念。 <em>ReAct循环</em> （我们在下一节中将要开发的一个概念）： <strong>思维、行动和观察的相互作用使智能体能够迭代地解决复杂任务。</strong>.</p>\n<p>通过理解和应用这些原则，你可以设计出不仅能够推理其任务的智能体，而且还能 <strong>有效利用外部工具来完成任务</strong>同时，它们会根据环境反馈不断优化自己的输出。</p>\n<hr/>\n<p>现在让我们更深入地了解思维、行动、观察作为该过程的各个步骤。</p>\n"
+}

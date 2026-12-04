@@ -1,0 +1,44 @@
+{
+  "title": "为何使用 smolagents",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "da22aaf470ea8507981ef099d189466f362eadc11c813308b7ede8586caf5ad4",
+  "sourcePath": "units/en/unit2/smolagents/why_use_smolagents.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "what-is-smolagents",
+      "text": "什么是 smolagents ?"
+    },
+    {
+      "depth": 3,
+      "slug": "key-advantages-of-smolagents",
+      "text": "智能体的主要优势 smolagents"
+    },
+    {
+      "depth": 3,
+      "slug": "when-to-use-smolagents",
+      "text": "何时使用 smolagents？"
+    },
+    {
+      "depth": 3,
+      "slug": "code-vs-json-actions",
+      "text": "代码与JSON操作"
+    },
+    {
+      "depth": 3,
+      "slug": "agent-types-in-smolagents",
+      "text": "智能体类型 smolagents"
+    },
+    {
+      "depth": 3,
+      "slug": "model-integration-in-smolagents",
+      "text": "模型集成 smolagents"
+    },
+    {
+      "depth": 2,
+      "slug": "resources",
+      "text": "资源"
+    }
+  ],
+  "html": "<p><img alt=\"smolagents 横幅\" src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/smolagents/license_to_call.png\"/></p>\n<span id=\"why-use-smolagents\"></span>\n<p>在本模块中，我们将探讨使用智能体的优缺点。 <a href=\"https://huggingface.co/docs/smolagents/en/index\" rel=\"noopener noreferrer\">smolagents</a>帮助您做出明智的决策，以确定这是否是适合您需求的框架。</p>\n<h2 id=\"what-is-smolagents\">什么是 <code>smolagents</code>?</h2>\n<p><code>smolagents</code> 是一个简单而强大的构建智能体框架。它为大型语言模型提供了 <em>智能体</em> 与现实世界进行交互，例如搜索或生成图像。</p>\n<p>正如我们在第1单元中所学到的，AI智能体是使用大语言模型来生成程序的程序。 <strong>'想法'</strong> 基于 <strong>'观察结果'</strong> 执行 <strong>'actions'</strong>让我们来探讨一下这在 smolagents 中的实现方式。</p>\n<h3 id=\"key-advantages-of-smolagents\">智能体的主要优势 <code>smolagents</code></h3>\n<ul>\n<li><strong>简单性：</strong> 代码复杂度极低，抽象层次少，使得该框架易于理解、采用和扩展。</li>\n<li><strong>灵活的大语言模型支持：</strong> 通过与 Hugging Face 工具和外部 API 的集成，可以与任何 LLM 协同工作。</li>\n<li><strong>代码优先方法：</strong> 为直接用代码编写动作的Code智能体提供一流支持，从而消除了解析的需求并简化了工具调用。</li>\n<li><strong>HF Hub集成：</strong> 与 Hugging Face Hub 无缝集成，使得可以使用 Gradio Spaces 作为工具。</li>\n</ul>\n<h3 id=\"when-to-use-smolagents\">何时使用 smolagents？</h3>\n<p>考虑到这些优势，我们何时应该使用 smolagents 而不是其他框架呢？</p>\n<p>smolagents 适用于以下情况：</p>\n<ul>\n<li>你需要一个 <strong>轻量级且极简的解决方案。</strong></li>\n<li>你想 <strong>快速实验</strong> 无需复杂的配置。</li>\n<li>你的 <strong>应用逻辑非常简洁。</strong></li>\n</ul>\n<h3 id=\"code-vs-json-actions\">代码与JSON操作</h3>\n<p>与其他框架不同，在这些框架中，智能体使用 JSON 编写动作。 <code>smolagents</code> <strong>专注于代码中的工具调用</strong>从而简化了执行过程。这是因为无需解析JSON来构建调用工具的代码：输出可以直接执行。</p>\n<p>下图说明了这种差异：</p>\n<p><img alt=\"代码与JSON操作\" src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/code_vs_json_actions.png\"/></p>\n<p>要了解 Code 与 JSON 动作之间的区别，您可以再次查看 <a href=\"/agents-course-zh/unit1/actions/#actions-enabling-the-agent-to-engage-with-its-environment\" rel=\"noopener noreferrer\">单元1中的动作部分</a>.</p>\n<h3 id=\"agent-types-in-smolagents\">智能体类型 <code>smolagents</code></h3>\n<p>智能体在 <code>smolagents</code> 以智能体的身份运行 <strong>多步智能体</strong>.</p>\n<p>每个 <a href=\"https://huggingface.co/docs/smolagents/main/en/reference/agents#smolagents.MultiStepAgent\" rel=\"noopener noreferrer\"><code>MultiStepAgent</code></a> 执行：</p>\n<ul>\n<li>一个想法</li>\n<li>一次工具调用和执行</li>\n</ul>\n<p>除了使用 <strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/agents#smolagents.CodeAgent\" rel=\"noopener noreferrer\">CodeAgent</a></strong> 作为主要的智能体类型，smolagents也支持 <strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/agents#smolagents.ToolCallingAgent\" rel=\"noopener noreferrer\">工具调用智能体</a></strong>，它使用 JSON 格式编写工具调用。</p>\n<p>在接下来的章节中，我们将更详细地探讨每种智能体类型。</p>\n<blockquote>\n<p>在 smolagents 中，使用工具调用来定义工具。 <code>@tool</code> 装饰器包裹Python函数或 <code>Tool</code> 类。</p>\n</blockquote>\n<h3 id=\"model-integration-in-smolagents\">模型集成 <code>smolagents</code></h3>\n<p><code>smolagents</code> 支持灵活的LLM集成，允许您使用任何符合要求的可调用模型。 <a href=\"https://huggingface.co/docs/smolagents/main/en/reference/models\" rel=\"noopener noreferrer\">特定标准</a>该框架提供了几个预定义的类，以简化模型连接：</p>\n<ul>\n<li><strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/models#smolagents.TransformersModel\" rel=\"noopener noreferrer\">TransformersModel</a>:</strong> 实现局部性 <code>transformers</code> 无缝集成的管道。</li>\n<li><strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/models#smolagents.InferenceClientModel\" rel=\"noopener noreferrer\">推理客户端模型</a>:</strong> 支持 <a href=\"https://huggingface.co/docs/huggingface_hub/main/en/guides/inference\" rel=\"noopener noreferrer\">无服务器推理</a> 调用 <a href=\"https://huggingface.co/docs/api-inference/index\" rel=\"noopener noreferrer\">Hugging Face的基础设施</a>，或者通过越来越多的方式 <a href=\"https://huggingface.co/docs/huggingface_hub/main/en/guides/inference#supported-providers-and-tasks\" rel=\"noopener noreferrer\">第三方推理提供商</a>.</li>\n<li><strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/models#smolagents.LiteLLMModel\" rel=\"noopener noreferrer\">LiteLLMModel</a>:</strong> 利用 <a href=\"https://www.litellm.ai/\" rel=\"noopener noreferrer\">LiteLLM</a> 用于轻量级模型交互。</li>\n<li><strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/models#smolagents.OpenAIServerModel\" rel=\"noopener noreferrer\">OpenAIServerModel</a>:</strong> 连接到任何提供 OpenAI API 接口的服务。</li>\n<li><strong><a href=\"https://huggingface.co/docs/smolagents/main/en/reference/models#smolagents.AzureOpenAIServerModel\" rel=\"noopener noreferrer\">AzureOpenAIServerModel</a>:</strong> 支持与任何 Azure OpenAI 部署进行集成。</li>\n</ul>\n<p>这种灵活性使得开发者可以选择最适合其特定使用场景的模型和服务，并且可以轻松地进行实验。</p>\n<p>现在我们已经了解了为什么以及何时使用 smolagents，让我们更深入地了解这个强大的库吧！</p>\n<h2 id=\"resources\">资源</h2>\n<ul>\n<li><a href=\"https://huggingface.co/blog/smolagents\" rel=\"noopener noreferrer\">smolagents 博客</a> - smolagents与代码交互的介绍</li>\n</ul>\n"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "简介",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "3210c1eed981f31c864b98396aa2bb02aca6f7e84239e8c2d31268dc8561f15a",
+  "sourcePath": "units/en/bonus-unit1/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "what-youll-learn",
+      "text": "你将学到什么"
+    }
+  ],
+  "html": "<span id=\"introduction\"></span>\n<p><img alt=\"奖励单元1 缩略图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/bonus-unit1/thumbnail.jpg\"/></p>\n<p>欢迎来到这个第一个课程。 <strong>奖励单元</strong>，在这里你将学习到 <strong>对大型语言模型进行微调以实现函数调用</strong>.</p>\n<p>在大型语言模型方面，函数调用正迅速成为 <em>必知事项</em> 技巧。</p>\n<p>这个想法是，不要像我们在第1单元中那样仅依赖基于提示的方法，工具调用会训练你的模型来 <strong>在训练阶段执行动作并解释观测结果</strong>，使你的AI更加健壮。</p>\n<blockquote>\n<p><strong>我应该在什么时候进行这个附加任务？</strong></p>\n<p>本节是 <strong>可选</strong> 并且比单元1更高级，所以现在就可以开始学习这个单元，或者在你通过这门课程提升了知识之后，再重新学习它。</p>\n<p>不过不用担心，这个附加单元包含了你所需的所有信息。因此，即使你还没有掌握微调的内部机制，我们也会带你了解为函数调用微调模型的每一个核心概念。</p>\n</blockquote>\n<p>您了解这个附加单元的最佳方式是通过：</p>\n<ol>\n<li>\n<p>了解如何使用 Transformers 对 LLM 进行微调，如果尚未了解的话 <a href=\"https://huggingface.co/learn/nlp-course/chapter3/1?fw=pt\" rel=\"noopener noreferrer\">检查这个</a>.</p>\n</li>\n<li>\n<p>知道如何使用 <code>SFTTrainer</code> 对模型进行微调，以了解更多信息 <a href=\"https://huggingface.co/learn/nlp-course/en/chapter11/1\" rel=\"noopener noreferrer\">查看此文档</a>.</p>\n</li>\n</ol>\n<hr/>\n<h2 id=\"what-youll-learn\">你将学到什么</h2>\n<ol>\n<li>\n<p><strong>函数调用</strong><br/>\n现代大型语言模型如何有效地构建对话结构，以触发对话 <strong>工具</strong>.</p>\n</li>\n<li>\n<p><strong>LoRA（低秩适应）</strong><br/>\nA <strong>轻量高效</strong> 一种微调方法，能够减少计算和存储开销。LoRA 用于训练大型模型。 <em>更快、更便宜、更轻松</em> 进行部署。</p>\n</li>\n<li>\n<p><strong>思想 → 行动 → 观察循环</strong> 在函数调用模型中<br/>\n一种简单但强大的方法，用于构建模型如何决定何时（以及如何）调用函数、跟踪中间步骤，以及解释来自外部工具或API的结果。</p>\n</li>\n<li>\n<p><strong>新特殊标记</strong><br/>\n我们将介绍 <strong>特殊标记</strong> 帮助模型区分：</p>\n<ul>\n<li>内部“思维链”推理</li>\n<li>外出函数调用</li>\n<li>从外部工具返回的反应</li>\n</ul>\n</li>\n</ol>\n<hr/>\n<p>通过本附加单元的学习，你将能够：</p>\n<ul>\n<li><strong>理解</strong> 智能体在工具调用过程中对API的内部运作的理解。</li>\n<li><strong>微调</strong> 一个使用LoRA技术的模型。</li>\n<li><strong>实现</strong> 和 <strong>修改</strong> 通过Act → Observe循环来创建健壮且可维护的函数调用工作流程。</li>\n<li><strong>设计与利用</strong> 使用特殊标记来清晰区分模型的内部推理与其外部行为。</li>\n</ul>\n<p>并且你将会 <strong>你已经对自己的模型进行了微调，以执行函数调用。</strong> 🔥</p>\n<p>让我们深入了解一下 <strong>函数调用</strong>!</p>\n"
+}

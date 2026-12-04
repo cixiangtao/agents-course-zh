@@ -1,0 +1,19 @@
+{
+  "title": "实践操作",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "15db56c0f3c694bc0bf2e7b984ab46ded786dfc0a9531b6ec7cb384f67941c90",
+  "sourcePath": "units/en/unit4/hands-on.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "the-dataset",
+      "text": "数据集"
+    },
+    {
+      "depth": 2,
+      "slug": "the-process",
+      "text": "过程"
+    }
+  ],
+  "html": "<span id=\"hands-on\"></span>\n<p>现在，您已经准备好深入创建最终的智能体了，让我们来看看如何将其提交以供审核。</p>\n<h2 id=\"the-dataset\">数据集</h2>\n<p>本排行榜所使用的数据集包含从一级问题中提取的20个问题。 <strong>验证</strong> 从GAIA中获取。</p>\n<p>所选问题是根据回答问题所需的工具数量和步骤来筛选的。</p>\n<p>根据目前GAIA基准测试的情况来看，让我们尝试在一级问题上的目标达到30%是一个合理的测试。</p>\n<img alt=\"GAIA当前状态！\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit4/leaderboard%20GAIA%2024%3A04%3A2025.png\"/>\n<h2 id=\"the-process\">过程</h2>\n<p>现在你心中最大的问题可能是：“我该如何开始提交？”</p>\n<p>对于这个单元，我们创建了一个API，它可以让你获取问题，并发送你的答案以进行评分。\n以下是路由的总结（请参阅... <a href=\"https://agents-course-unit4-scoring.hf.space/docs\" rel=\"noopener noreferrer\">实时文档记录</a> （用于交互式详情）：</p>\n<ul>\n<li><strong><code>GET /questions</code></strong>: 获取过滤后的评估问题的完整列表。</li>\n<li><strong><code>GET /random-question</code></strong>: 从列表中随机获取一个问题。</li>\n<li><strong><code>GET /files/{task_id}</code></strong>: 下载与给定任务 ID 相关的特定文件。</li>\n<li><strong><code>POST /submit</code></strong>: 提交智能体答案，计算得分，并更新排行榜。</li>\n</ul>\n<p>提交函数将把答案与真实值进行比较。 <strong>精确匹配</strong> 方式，因此要好好地提示它！GAIA团队分享了一个用于智能体的提示示例。 <a href=\"https://huggingface.co/spaces/gaia-benchmark/leaderboard\" rel=\"noopener noreferrer\">这里</a> （为了本课程的需要，请确保你在提交内容中不要包含“最终答案”这一文字，只需让你的智能体回复答案，不要其他内容）。</p>\n<p>🎨 <strong>打造属于自己的模板！</strong></p>\n<p>为了演示与 API 交互的过程，我们包含了一个 <a href=\"https://huggingface.co/spaces/agents-course/Final_Assignment_Template\" rel=\"noopener noreferrer\">基础模板</a> 作为起点。</p>\n<p>请随意—— <strong>积极鼓励</strong>—对其进行更改、添加或彻底重构！以最适合你的方法和创意的方式进行修改。</p>\n<p>为了提交这个模板，API需要三样东西：</p>\n<ul>\n<li><strong>用户名：</strong> 您的 Hugging Face 用户名（通过 Gradio 登录获得），用于识别您的提交内容。</li>\n<li><strong>代码链接<code>agent_code</code>):</strong> 链接到您 Hugging Face Space 代码的网址<code>.../tree/main</code>) 用于验证目的，因此请保持您的空间公开。</li>\n<li><strong>答案<code>answers</code>):</strong> 回复列表<code>{\"task_id\": ..., \"submitted_answer\": ...}</code>) 由您的智能体生成用于评分。</li>\n</ul>\n<p>因此，我们鼓励您先复制这个。 <a href=\"https://huggingface.co/spaces/agents-course/Final_Assignment_Template\" rel=\"noopener noreferrer\">模板</a> 在你的智能体个人资料上。</p>\n<p>🏆 查看排行榜 <a href=\"https://huggingface.co/spaces/agents-course/Students_leaderboard\" rel=\"noopener noreferrer\">这里</a></p>\n<p><em>温馨提示：此排行榜旨在娱乐！我们知道，无需完整验证即可提交分数。如果我们看到太多没有公开链接支持的高分，我们可能需要审查、调整或删除部分条目，以保持排行榜的实用性。</em>\n排行榜将显示您的空间代码库的链接，因为此排行榜仅限学生使用，如果您获得了令您自豪的成绩，请保持您的空间公开。</p>\n<iframe loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-presentation\" src=\"https://agents-course-students-leaderboard.hf.space\" title=\"课程互动内容\"></iframe>\n"
+}

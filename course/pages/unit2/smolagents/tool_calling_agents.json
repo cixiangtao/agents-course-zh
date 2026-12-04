@@ -1,0 +1,24 @@
+{
+  "title": "将操作编写为代码片段或 JSON 字符串",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "c9508a2d390305d769a93cdf06a70a7fe3cb62c336f2530760fce9497d0f2e20",
+  "sourcePath": "units/en/unit2/smolagents/tool_calling_agents.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "how-do-tool-calling-agents-work",
+      "text": "工具调用智能体是如何工作的？"
+    },
+    {
+      "depth": 2,
+      "slug": "example-running-a-tool-calling-agent",
+      "text": "运行工具调用智能体"
+    },
+    {
+      "depth": 2,
+      "slug": "resources",
+      "text": "资源"
+    }
+  ],
+  "html": "<p><a href=\"https://colab.research.google.com/#fileId=https://huggingface.co/agents-course/notebooks/blob/main/unit2/smolagents/tool_calling_agents.ipynb\" rel=\"noopener noreferrer\">Google Colab</a></p>\n<p><a href=\"http://hf.co/join/discord\" rel=\"noopener noreferrer\">Discord</a></p>\n<span id=\"writing-actions-as-code-snippets-or-json-blobs\"></span>\n<blockquote>\n<p>[!TIP] 您可以按照代码进行操作。 <a href=\"https://huggingface.co/agents-course/notebooks/blob/main/unit2/smolagents/tool_calling_agents.ipynb\" rel=\"noopener noreferrer\">这个笔记本</a> 您可以使用 Google Colab来运行它。</p>\n</blockquote>\n<p>工具调用智能体是第二种可用的智能体类型。 <code>smolagents</code>与使用Python代码片段的Code Agents不同，这些智能体 <strong>使用大语言模型的内置工具调用功能</strong> 以生成工具调用 <strong>JSON结构</strong>这是 OpenAI、Anthropic 以及许多其他提供商所使用的标准方法。</p>\n<p>我们来看一个例子。当阿尔弗雷德想要搜索餐饮服务和派对创意时， <code>CodeAgent</code> 将生成并运行如下的 Python 代码：</p>\n<pre><code class=\"language-python\">for query in [\n    \"Best catering services in Gotham City\", \n    \"Party theme ideas for superheroes\"\n]:\n    print(web_search(f\"Search for: {query}\"))\n</code></pre>\n<p>A <code>ToolCallingAgent</code> 而是会创建一个 JSON 结构：</p>\n<pre><code class=\"language-python\">[\n    {\"name\": \"web_search\", \"arguments\": \"Best catering services in Gotham City\"},\n    {\"name\": \"web_search\", \"arguments\": \"Party theme ideas for superheroes\"}\n]\n</code></pre>\n<p>该 JSON 数据随后被用于执行工具调用。</p>\n<p>当 <code>smolagents</code> 主要专注于 <code>CodeAgents</code> 自从 <a href=\"https://huggingface.co/papers/2402.01030\" rel=\"noopener noreferrer\">它们的整体表现更好</a>, <code>ToolCallingAgents</code> 对于不需要变量处理或复杂工具调用的简单系统来说，这种方法可能是有效的。</p>\n<p><img alt=\"代码与JSON操作\" src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/code_vs_json_actions.png\"/></p>\n<h2 id=\"how-do-tool-calling-agents-work\">工具调用智能体是如何工作的？</h2>\n<p>工具调用智能体遵循与代码智能体相同的多步工作流程（参见 <a href=\"/agents-course-zh/unit2/smolagents/code_agents/\" rel=\"noopener noreferrer\">上一节</a> （详情请参考）</p>\n<p>关键的区别在于 <strong>它们如何构建自己的行为</strong>: 而不是可执行代码，它们是 <strong>生成指定工具名称和参数的 JSON 对象。</strong>该系统随后 <strong>解析这些指令</strong> 执行相应的工具。</p>\n<h2 id=\"example-running-a-tool-calling-agent\">运行工具调用智能体</h2>\n<p>让我们回顾一下之前的例子，其中阿尔弗雷德开始筹备派对，但这次我们将使用一个 <code>ToolCallingAgent</code> 为了突出这种区别，我们将构建一个智能体，它能够像我们的Code Agent示例一样使用DuckDuckGo进行网络搜索。唯一的区别就是智能体的类型——框架会处理其他所有事情。</p>\n<pre><code class=\"language-python\">from smolagents import ToolCallingAgent, WebSearchTool, InferenceClientModel\n\nagent = ToolCallingAgent(tools=[WebSearchTool()], model=InferenceClientModel())\n\nagent.run(\"Search for the best music recommendations for a party at the Wayne's mansion.\")\n</code></pre>\n<p>当你查看智能体的轨迹时，看到的不是 <code>Executing parsed code:</code>，你会看到类似这样的内容：</p>\n<pre><code class=\"language-text\">╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Calling tool: 'web_search' with arguments: {'query': \"best music recommendations for a party at Wayne's         │\n│ mansion\"}                                                                                                       │\n╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯\n</code></pre>\n<p>智能体生成一种结构化的工具调用，系统会处理该调用以产生输出，而不是像直接执行代码那样。 <code>CodeAgent</code>.</p>\n<p>现在我们已经了解了这两种智能体类型，我们可以根据自己的需求选择合适的智能体。让我们继续探索下去。 <code>smolagents</code> 让阿尔弗雷德的派对取得成功！🎉</p>\n<h2 id=\"resources\">资源</h2>\n<ul>\n<li><a href=\"https://huggingface.co/docs/smolagents/v1.8.1/en/reference/agents#smolagents.ToolCallingAgent\" rel=\"noopener noreferrer\">工具调用智能体文档</a> - 工具调用智能体官方文档</li>\n</ul>\n"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "2bf0173a69c8c8105409a3f880ff5b96415ff09cfec1e795bfc06b95eeec67f6",
+  "sourcePath": "units/en/unit2/smolagents/conclusion.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "keep-learning-stay-awesome",
+      "text": "继续学习，保持出色 🤗"
+    }
+  ],
+  "html": "<span id=\"conclusion\"></span>\n<p>恭喜完成 <code>smolagents</code> 这个第二个单元的工具调用 🥳</p>\n<p>你刚刚掌握了基础知识的 <code>smolagents</code> 并且你已经构建了自己的智能体！现在你已经掌握了技能， <code>smolagents</code>现在，你可以开始创建能够解决你感兴趣任务的智能体了。</p>\n<p>在下一个模块中，你将学习到 <strong>如何使用 LlamaIndex 构建智能体</strong>.</p>\n<p>最后，我们非常希望 <strong>想听听你对这门课程的看法，以及我们如何改进它。</strong>如果您有一些反馈，请👉 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">填写此表格</a></p>\n<h3 id=\"keep-learning-stay-awesome\">继续学习，保持出色 🤗</h3>\n"
+}

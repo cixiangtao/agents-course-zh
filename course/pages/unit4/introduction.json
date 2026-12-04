@@ -1,0 +1,14 @@
+{
+  "title": "欢迎来到最后一个单元",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "2c84ecfd1ca3b95ca2939d1ba13d74d5089ca43bd9a08aefaffe88b01da35014",
+  "sourcePath": "units/en/unit4/introduction.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "whats-the-challenge",
+      "text": "挑战是什么？"
+    }
+  ],
+  "html": "<span id=\"introduction\"></span>\n<img alt=\"AI智能体课程缩略图\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit4/thumbnail.jpg\"/>\n<p>欢迎来到课程的最后一个单元！🎉</p>\n<p>到目前为止，你已经 <strong>在智能体领域建立了坚实的基础</strong>从理解它们的组成部分到创建你自己的智能体。有了这些知识，你现在就可以开始行动了。 <strong>构建强大的智能体</strong> 并紧跟这一快速发展的领域中的最新进展。</p>\n<p>这个单元主要是关于应用你所学的知识。这是你的 <strong>最终实践项目</strong>，而完成它是你获得报酬的门票 <strong>课程证书</strong>.</p>\n<h2 id=\"whats-the-challenge\">挑战是什么？</h2>\n<p>你将创建自己的智能体，并且 <strong>使用一部分数据来评估其性能 <a href=\"https://huggingface.co/spaces/gaia-benchmark/leaderboard\" rel=\"noopener noreferrer\">GAIA基准测试</a></strong>.</p>\n<p>要成功完成课程，你的智能体需要取得分数。 <strong>30% 或更高</strong> 在基准测试上。做到这一点，你将获得你的 <strong>完成证书</strong>正式认可您的专业知识。🏅</p>\n<p>此外，看看你与同行相比的排名如何！非常专业。 <strong><a href=\"https://huggingface.co/spaces/agents-course/Students_leaderboard\" rel=\"noopener noreferrer\">学生排行榜</a></strong> 可供您提交分数并查看社区的进展。</p>\n<blockquote>\n<p>🚨 提示：高级与实战单元</p>\n<p>请注意，本单元采用更为实用、注重实践的方法。要取得成功，需要做到以下几点： <strong>更高级的编程知识</strong> 并依赖于您使用智能体来执行任务。 <strong>不明确的指导</strong> 与课程的前半部分相比。</p>\n</blockquote>\n<p>听起来很吸引人吧？让我们开始吧！🚀</p>\n"
+}

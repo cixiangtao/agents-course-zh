@@ -1,0 +1,34 @@
+{
+  "title": "小测验（未评分）",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "156aadf8184aa163ecd8f2dd3be5e32d8a5e50297f085b897d93b1630be73d9e",
+  "sourcePath": "units/en/unit2/smolagents/quiz2.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "q1-what-is-the-key-difference-between-creating-a-tool-with-the-tool-decorator-versus-creating-a-subclass-of-tool-in-smolagents",
+      "text": "Q1：使用智能体创建工具与不使用智能体创建工具的关键区别是什么？ @tool 装饰器与创建子类 Tool 在 smolagents 中？"
+    },
+    {
+      "depth": 3,
+      "slug": "q2-how-does-a-codeagent-handle-multi-step-tasks-using-the-react-reason-act-approach",
+      "text": "Q2: 智能体如何使用 ReAct（推理+行动）方法来处理多步骤任务？"
+    },
+    {
+      "depth": 3,
+      "slug": "q3-which-of-the-following-is-a-primary-advantage-of-sharing-a-tool-on-the-hugging-face-hub",
+      "text": "Q3: 以下哪一项是在 Hugging Face Hub 上共享工具的主要优势？"
+    },
+    {
+      "depth": 3,
+      "slug": "q4-toolcallingagent-differs-from-codeagent-in-how-it-executes-actions-which-statement-is-correct",
+      "text": "Q4: 工具调用智能体与代码智能体的执行方式不同。以下哪个陈述是正确的？"
+    },
+    {
+      "depth": 3,
+      "slug": "q5-what-is-included-in-the-smolagents-default-toolbox-and-why-might-you-use-it",
+      "text": "Q5: smolagents默认工具箱包含哪些内容？为什么可能会使用它？"
+    }
+  ],
+  "html": "<span id=\"quiz2\"></span>\n<p>是时候测试你对…的理解了。 <em>代码智能体</em>, <em>工具调用智能体</em>，以及 <em>工具</em> 这部分内容。这个测验是可选的，不会进行评分。</p>\n<hr/>\n<h3 id=\"q1-what-is-the-key-difference-between-creating-a-tool-with-the-tool-decorator-versus-creating-a-subclass-of-tool-in-smolagents\">Q1：使用智能体创建工具与不使用智能体创建工具的关键区别是什么？ <code>@tool</code> 装饰器与创建子类 <code>Tool</code> 在 smolagents 中？</h3>\n<p>以下哪项陈述最能描述这两种定义工具的方法之间的区别？</p>\n<div><details><summary>对于基于检索的工具，必须使用&lt;code&gt;@tool&lt;/code&gt;装饰器，而&lt;code&gt;Tool&lt;/code&gt;的子类仅适用于文本生成任务。</summary><p><b>错误</b> · <span>这两种方法都可以用于任何类型的工具，包括基于检索或文本生成的工具。</span></p></details><details><summary>对于简单的基于函数的工具，建议使用&lt;code&gt;@tool&lt;/code&gt;装饰器，而&lt;code&gt;Tool&lt;/code&gt;的子类则提供了更多灵活性，适用于复杂的功能或自定义元数据。</summary><p><b>正确</b> · <span>这是正确的。装饰器方法更简单，但通过继承子类可以实现更定制化的行为。</span></p></details><details><summary>&lt;code&gt;@tool&lt;/code&gt; 只能在多智能体系统中使用，而创建 &lt;code&gt;Tool&lt;/code&gt; 子类则适用于单智能体场景。</summary><p><b>错误</b> · <span>所有智能体（单个或多智能体）都可以使用任一方法来定义工具；没有这样的限制。</span></p></details><details><summary>使用 `&lt;code&gt;@tool&lt;/code&gt;` 为函数添加注释可以免除编写文档字符串的需求，而子类则不得包含文档字符串。</summary><p><b>错误</b> · <span>这两种方法都受益于清晰的文档字符串。装饰器并不会取代它们，而且子类仍然可以拥有文档字符串。</span></p></details></div>\n<hr/>\n<h3 id=\"q2-how-does-a-codeagent-handle-multi-step-tasks-using-the-react-reason-act-approach\">Q2: 智能体如何使用 ReAct（推理+行动）方法来处理多步骤任务？</h3>\n<p>以下哪项陈述正确描述了 CodeAgent如何执行一系列步骤来解决任务？</p>\n<div><details><summary>它将每个步骤传递给多智能体系统中的不同智能体，然后合并结果。</summary><p><b>错误</b> · <span>虽然多智能体系统可以分配任务，但CodeAgent本身可以通过ReAct独自处理多个步骤。</span></p></details><details><summary>它将每个动作以 JSON 格式存储起来，以便于在执行它们之前进行解析，然后一次性执行所有动作。</summary><p><b>错误</b> · <span>这种行为与 ToolCallingAgent 基于 JSON 的方法一致，而非 CodeAgent 的方法。</span></p></details><details><summary>它循环执行编写内部思路、生成Python代码、执行代码以及记录结果，直到得出最终答案。</summary><p><b>正确</b> · <span>正确。这描述了 CodeAgent 使用的 ReAct 模式，包括迭代推理和代码执行。</span></p></details><details><summary>它依赖于一个视觉模块在继续下一步之前验证代码输出结果。</summary><p><b>错误</b> · <span>smolagents支持视觉功能，但这并不是CodeAgent或ReAct方法的默认要求。</span></p></details></div>\n<hr/>\n<h3 id=\"q3-which-of-the-following-is-a-primary-advantage-of-sharing-a-tool-on-the-hugging-face-hub\">Q3: 以下哪一项是在 Hugging Face Hub 上共享工具的主要优势？</h3>\n<p>选择智能体可能上传和分享其自定义工具的最佳理由。</p>\n<div><details><summary>它自动将工具与多步骤智能体集成，以实现基于检索增强的生成。</summary><p><b>错误</b> · <span>共享一个智能体并不会自动设置检索或多步逻辑。它只是让该智能体可用而已。</span></p></details><details><summary>这允许其他人发现、重用并将您的工具集成到他们的 smolagents 中，而无需额外的设置。</summary><p><b>正确</b> · <span>是的。在 Hub 上共享可以让智能体被任何人（包括您自己）快速下载和重用。</span></p></details><details><summary>这确保了只有 CodeAgents 可以调用工具，而 ToolCallingAgents 则不能。</summary><p><b>错误</b> · <span>无论是 CodeAgents 还是 ToolCallingAgents 都可以调用共享工具。不存在根据智能体类型进行限制的情况。</span></p></details><details><summary>它将您的工具转换为一个具备完全视觉功能的图像处理函数。</summary><p><b>错误</b> · <span>工具共享不会自动改变工具的功能或增加视觉能力。</span></p></details></div>\n<hr/>\n<h3 id=\"q4-toolcallingagent-differs-from-codeagent-in-how-it-executes-actions-which-statement-is-correct\">Q4: 工具调用智能体与代码智能体的执行方式不同。以下哪个陈述是正确的？</h3>\n<p>请选择能够准确描述 ToolCallingAgent 工作方式的选项。</p>\n<div><details><summary>工具调用智能体仅适用于多智能体系统，而代码智能体可以独立运行。</summary><p><b>错误</b> · <span>智能体可以单独使用，也可以作为多智能体系统的一部分来使用。</span></p></details><details><summary>工具调用智能体将所有推理任务委托给另一个检索智能体，然后返回最终答案。</summary><p><b>错误</b> · <span>工具调用智能体仍然使用主语言模型进行推理；它并不完全依赖检索智能体。</span></p></details><details><summary>工具调用智能体输出包含 JSON指令，指定工具调用和参数，这些指令会被解析并执行。</summary><p><b>正确</b> · <span>这是正确的。工具调用智能体使用JSON方法来定义工具调用。</span></p></details><details><summary>工具调用智能体仅适用于单步任务，在调用一个工具后会自动停止。</summary><p><b>错误</b> · <span>工具调用智能体在需要时可以执行多个步骤，与代码智能体类似。</span></p></details></div>\n<hr/>\n<h3 id=\"q5-what-is-included-in-the-smolagents-default-toolbox-and-why-might-you-use-it\">Q5: smolagents默认工具箱包含哪些内容？为什么可能会使用它？</h3>\n<p>以下哪项陈述最能概括 smolagents 中默认工具箱的目的和内容？</p>\n<div><details><summary>它提供了一组常用的工具，如DuckDuckGo搜索、PythonInterpreterTool以及用于快速原型设计的最后答案工具。</summary><p><b>正确</b> · <span>正确。默认的工具箱包含了这些现成的工具，以便在构建智能体时轻松进行集成。</span></p></details><details><summary>它默认仅支持基于视觉的任务，如图像分类或OCR。</summary><p><b>错误</b> · <span>虽然 smolagents 可以集成基于视觉的功能，但默认的工具箱并非完全以视觉为导向。</span></p></details><details><summary>该工具仅适用于多智能体系统，与单个CodeAgent不兼容。</summary><p><b>错误</b> · <span>默认的工具箱可以被任何类型的智能体使用，无论是单智能体还是多智能体设置。</span></p></details><details><summary>它为大规模问答功能增加了基于高级检索的智能体调用功能，该功能源自向量存储。</summary><p><b>错误</b> · <span>虽然你可以构建检索工具，但默认的工具箱并不会自动提供高级的RAG功能。</span></p></details></div>\n<hr/>\n<p>恭喜你完成了这个测验！🎉 如果有任何问题让你感到困扰，请重新查看相关内容。 <em>代码智能体</em>, <em>工具调用智能体</em>，或者 <em>工具</em> 以下是翻译后的内容：\n\n为加深您的理解，请参考以下内容。如果您能够成功完成这一任务，那么您就已经为构建强大的 smolagents 应用打下了良好的基础！</p>\n"
+}

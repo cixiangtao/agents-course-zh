@@ -1,0 +1,14 @@
+{
+  "title": "小结",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "0b2e9476d63ce0ef149b42ee3d5fef5d3f3d56a43c45a4736f672715a9a39a15",
+  "sourcePath": "units/en/unit2/langgraph/conclusion.mdx",
+  "headings": [
+    {
+      "depth": 3,
+      "slug": "keep-learning-stay-awesome",
+      "text": "继续学习，保持出色！🤗"
+    }
+  ],
+  "html": "<span id=\"conclusion\"></span>\n<p>恭喜完成 <code>LangGraph</code> 这个第二个单元的工具调用！🥳</p>\n<p>你现在已经掌握了使用 LangGraph 构建结构化工作流程的基础知识，这些知识可以应用于实际生产环境。</p>\n<p>这个模块只是您使用 LangGraph旅程的开始。对于更高级的主题，我们推荐：</p>\n<ul>\n<li>探索 <a href=\"https://github.com/langchain-ai/langgraph\" rel=\"noopener noreferrer\">官方 LangGraph 文档</a></li>\n<li>采用综合方法 <a href=\"https://academy.langchain.com/courses/intro-to-langgraph\" rel=\"noopener noreferrer\">LangGraph简介</a> LangChain学院的课程</li>\n<li>自己动手构建一些东西！</li>\n</ul>\n<p>在下一个单元中，你将探索实际的用例。是时候抛开理论，进入实际操作了！</p>\n<p>我们非常感谢 <strong>您对课程的看法及改进建议</strong>如果您有任何反馈，请 👉 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSe9VaONn0eglax0uTwi29rIn4tM7H2sYmmybmG5jJNlE5v0xA/viewform?usp=dialog\" rel=\"noopener noreferrer\">填写此表格</a></p>\n<h3 id=\"keep-learning-stay-awesome\">继续学习，保持出色！🤗</h3>\n<p>好先生/女士！🎩🦇</p>\n<p>-阿尔弗雷德-</p>\n"
+}

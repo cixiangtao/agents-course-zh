@@ -1,0 +1,34 @@
+{
+  "title": "在 LlamaIndex 中使用工具",
+  "revision": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+  "sourceHash": "4d9290b48ef82fa15a6468dc0c9e4f4ac9d82336aec879a25950c975986774d1",
+  "sourcePath": "units/en/unit2/llama-index/tools.mdx",
+  "headings": [
+    {
+      "depth": 2,
+      "slug": "creating-a-functiontool",
+      "text": "创建函数工具"
+    },
+    {
+      "depth": 2,
+      "slug": "creating-a-queryenginetool",
+      "text": "创建查询智能体工具"
+    },
+    {
+      "depth": 2,
+      "slug": "creating-toolspecs",
+      "text": "创建工具规范"
+    },
+    {
+      "depth": 3,
+      "slug": "model-context-protocol-mcp-in-llamaindex",
+      "text": "LlamaIndex中的模型上下文协议（MCP）"
+    },
+    {
+      "depth": 2,
+      "slug": "utility-tools",
+      "text": "实用工具"
+    }
+  ],
+  "html": "<span id=\"using-tools-in-llamaindex\"></span>\n<p><strong>定义一套明确的工具对于性能至关重要。</strong> 正如我们在中讨论的那样 <a href=\"/agents-course-zh/unit1/tools/\" rel=\"noopener noreferrer\">单元1</a>清晰的工具界面使得LLM更容易使用。\n就像人类工程师使用的软件API接口一样，如果工具的使用方式易于理解，那么它们就能发挥更大的作用。</p>\n<p>有 <strong>LlamaIndex中的四种主要工具类型</strong>:</p>\n<p><img alt=\"工具\" src=\"https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/llama-index/tools.png\"/></p>\n<ol>\n<li><code>FunctionTool</code>: 将任何 Python 函数转换为智能体可以使用的工具。它会自动了解该函数的运作方式。</li>\n<li><code>QueryEngineTool</code>：一种让智能体使用查询引擎的工具。由于智能体是基于查询引擎构建的，因此它们也可以将其他智能体作为工具来使用。</li>\n<li><code>Toolspecs</code>由社区创建的工具集，通常包含用于特定服务如Gmail的工具。</li>\n<li><code>Utility Tools</code>: 用于帮助处理来自其他智能体的大量数据的特殊工具。</li>\n</ol>\n<p>我们将在下面更详细地介绍每一个。</p>\n<h2 id=\"creating-a-functiontool\">创建函数工具</h2>\n<blockquote>\n<p>[!TIP] 您可以按照代码进行操作。 <a href=\"https://huggingface.co/agents-course/notebooks/blob/main/unit2/llama-index/tools.ipynb\" rel=\"noopener noreferrer\">这个笔记本</a> 您可以使用 Google Colab来运行它。</p>\n</blockquote>\n<p>FunctionTool提供了一种简单的方法，可以将任何Python函数封装起来，使其可供智能体使用。\n您可以将同步或异步函数传递给工具，并附带可选的参数。 <code>name</code> 和 <code>description</code> 参数。名称和描述非常重要，因为它们有助于智能体理解何时以及如何使用工具来发挥有效作用。下面我们将了解如何创建一个FunctionTool，然后调用它。</p>\n<pre><code class=\"language-python\">from llama_index.core.tools import FunctionTool\n\ndef get_weather(location: str) -&gt; str:\n    \"\"\"Useful for getting the weather for a given location.\"\"\"\n    print(f\"Getting weather for {location}\")\n    return f\"The weather in {location} is sunny\"\n\ntool = FunctionTool.from_defaults(\n    get_weather,\n    name=\"my_weather_tool\",\n    description=\"Useful for getting the weather for a given location.\",\n)\ntool.call(\"New York\")\n</code></pre>\n<blockquote>\n<p>[!TIP]  \n在使用智能体或大语言模型进行函数调用时，所选工具（以及为该工具编写的参数）在很大程度上依赖于工具的名称以及其功能和参数的描述。更多关于函数调用的信息，请参阅…… <a href=\"https://docs.llamaindex.ai/en/stable/examples/workflow/function_calling_agent/\" rel=\"noopener noreferrer\">工具调用指南</a>.</p>\n</blockquote>\n<h2 id=\"creating-a-queryenginetool\">创建查询智能体工具</h2>\n<p>这个 <code>QueryEngine</code> 我们在前一个单元中定义的可以很容易地通过工具调用转化为 <code>QueryEngineTool</code> 让我们来看看如何创建一个 <code>QueryEngineTool</code> 从 <code>QueryEngine</code> 在下面的例子中。</p>\n<pre><code class=\"language-python\">from llama_index.core import VectorStoreIndex\nfrom llama_index.core.tools import QueryEngineTool\nfrom llama_index.llms.huggingface_api import HuggingFaceInferenceAPI\nfrom llama_index.embeddings.huggingface import HuggingFaceEmbedding\nfrom llama_index.vector_stores.chroma import ChromaVectorStore\n\nembed_model = HuggingFaceEmbedding(\"BAAI/bge-small-en-v1.5\")\n\ndb = chromadb.PersistentClient(path=\"./alfred_chroma_db\")\nchroma_collection = db.get_or_create_collection(\"alfred\")\nvector_store = ChromaVectorStore(chroma_collection=chroma_collection)\n\nindex = VectorStoreIndex.from_vector_store(vector_store, embed_model=embed_model)\n\nllm = HuggingFaceInferenceAPI(model_name=\"Qwen/Qwen2.5-Coder-32B-Instruct\")\nquery_engine = index.as_query_engine(llm=llm)\ntool = QueryEngineTool.from_defaults(query_engine, name=\"some useful name\", description=\"some useful description\")\n</code></pre>\n<h2 id=\"creating-toolspecs\">创建工具规范</h2>\n<p>想象 <code>ToolSpecs</code> 就像一组协同工作的工具集合——就像一套组织良好的专业工具箱。\n就像机械师的工具箱包含互补的工具，它们共同协作进行车辆维修一样， <code>ToolSpec</code> 为特定目的组合相关工具。例如，一名会计智能体的 <code>ToolSpec</code> 可以巧妙地整合电子表格功能、电子邮件功能以及计算工具，以精确且高效的方式处理财务任务。</p>\n<details>\n<summary>安装 Google Toolspec</summary>\n如文中所述 <a href=\"/agents-course-zh/unit2/llama-index/llama-hub/\" rel=\"noopener noreferrer\">LlamaHub的相关章节</a>我们可以使用以下命令安装 Google toolspec：\n<pre><code class=\"language-python\">pip install llama-index-tools-google\n</code></pre>\n</details>\n<p>现在我们可以加载工具规范，并将其转换为工具列表。</p>\n<pre><code class=\"language-python\">from llama_index.tools.google import GmailToolSpec\n\ntool_spec = GmailToolSpec()\ntool_spec_list = tool_spec.to_tool_list()\n</code></pre>\n<p>为了更详细地了解这些工具，我们可以看一下 <code>metadata</code> 每种工具的作用。</p>\n<pre><code class=\"language-python\">[(tool.metadata.name, tool.metadata.description) for tool in tool_spec_list]\n</code></pre>\n<h3 id=\"model-context-protocol-mcp-in-llamaindex\">LlamaIndex中的模型上下文协议（MCP）</h3>\n<p>LlamaIndex还允许通过智能体使用MCP工具。 <a href=\"https://llamahub.ai/l/tools/llama-index-tools-mcp?from=\" rel=\"noopener noreferrer\">LlamaHub上的ToolSpec</a>您可以简单地运行一个MCP服务器，并通过以下实现开始使用它。</p>\n<p>如果您想深入了解MCP，可以查看我们的 <a href=\"https://huggingface.co/learn/mcp-course/\" rel=\"noopener noreferrer\">免费 MCP课程</a>.</p>\n<details>\n<summary>安装 MCP Toolspec</summary>\n如文中所述 <a href=\"/agents-course-zh/unit2/llama-index/llama-hub/\" rel=\"noopener noreferrer\">LlamaHub的相关章节</a>我们可以使用以下命令安装MCP工具规范：\n<pre><code class=\"language-python\">pip install llama-index-tools-mcp\n</code></pre>\n</details>\n<pre><code class=\"language-python\">from llama_index.tools.mcp import BasicMCPClient, McpToolSpec\n\n# We consider there is a mcp server running on 127.0.0.1:8000, or you can use the mcp client to connect to your own mcp server.\nmcp_client = BasicMCPClient(\"http://127.0.0.1:8000/sse\")\nmcp_tool = McpToolSpec(client=mcp_client)\n\n# get the agent\nagent = await get_agent(mcp_tool)\n\n# create the agent context\nagent_context = Context(agent)\n</code></pre>\n<h2 id=\"utility-tools\">实用工具</h2>\n<p>通常，直接查询 API <strong>可能返回过多的数据</strong>其中一些可能不相关，会溢出 LLM 的上下文窗口，或者不必要地增加你使用的标记数量。\n让我们来了解一下下面的两个主要工具。</p>\n<ol>\n<li><code>OnDemandToolLoader</code>此工具可将任何现有的 LlamaIndex 数据加载器（BaseReader 类）转换为智能体可以使用的工具。该工具可以调用时带上触发所需的所有参数。 <code>load_data</code> 从数据加载器中，结合一个自然语言查询字符串。在执行过程中，我们首先从数据加载器中加载数据，对其进行索引处理（例如使用向量存储），然后按需进行查询。这三个步骤都通过一次工具调用来完成。</li>\n<li><code>LoadAndSearchToolSpec</code>: LoadAndSearchToolSpec 接受任何现有的工具作为输入。作为工具规范，它实现了 <code>to_tool_list</code>，当调用该函数时，会返回两个工具：一个加载工具和一个搜索工具。加载工具执行会调用底层工具，然后对输出结果进行索引处理（默认情况下使用向量索引）。搜索工具执行则会接收查询字符串作为输入，并调用底层索引。</li>\n</ol>\n<blockquote>\n<p>[!TIP]  \n您可以在以下位置找到工具规范与实用工具： <a href=\"https://llamahub.ai/\" rel=\"noopener noreferrer\">LlamaHub</a></p>\n</blockquote>\n<p>现在我们已经了解了 LlamaIndex 中智能体和工具的基本用法，接下来看看我们该如何 <strong>使用 LlamaIndex 创建可配置且易于管理的工作流程！</strong></p>\n"
+}
