@@ -1,6 +1,6 @@
 # Hugging Face Agents Course 中文译站
 
-《Hugging Face Agents Course》的独立简体中文译站，使用 Astro 和 Starlight 构建。课程目录、正文、代码、插图和测验答案均以 Hugging Face 的英文源文件为准。[在线课程](https://cixiangtao.github.io/agents-course-zh/) · [英文上游](https://github.com/huggingface/agents-course/tree/main/units/en) · [同步记录](https://github.com/cixiangtao/agents-course-zh/actions/workflows/sync.yml)
+《Hugging Face Agents Course》的独立简体中文译站，使用 Astro、Starlight 和 [Starlight Black](https://starlight-theme-black.vercel.app/getting-started/) 构建。课程目录、正文、代码、插图和测验答案均以 Hugging Face 的英文源文件为准。[在线课程](https://cixiangtao.github.io/agents-course-zh/) · [英文上游](https://github.com/huggingface/agents-course/tree/main/units/en) · [同步记录](https://github.com/cixiangtao/agents-course-zh/actions/workflows/sync.yml)
 
 ## 自动更新
 

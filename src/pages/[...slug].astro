@@ -23,3 +23,40 @@ const source = 'https://github.com/huggingface/agents-course/blob/' + page.revis
     <span>Hugging Face Agents Course · Apache-2.0</span>
   </footer>
 </StarlightPage>
+
+<style is:global>
+  .course-text {
+    overflow-wrap: anywhere;
+  }
+
+  .course-text pre {
+    background: var(--code-background);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    padding: 1rem;
+  }
+
+  .course-text pre code {
+    overflow-wrap: normal;
+  }
+
+  .course-text iframe {
+    width: 100%;
+    min-height: 22rem;
+    border: 0;
+  }
+
+  .course-text details > summary {
+    cursor: pointer;
+  }
+
+  .course-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+</style>

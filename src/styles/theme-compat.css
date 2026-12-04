@@ -1,0 +1,81 @@
+/* Let Chinese chapter names wrap in the theme's sidebar. */
+.sidebar-content :is(.entry-link, .entry-title) {
+  height: auto;
+  min-height: 1.875rem;
+  line-height: 1.45;
+}
+
+.sidebar-content .entry-link {
+  padding-block: 0.25rem;
+}
+
+.right-sidebar {
+  /* Starlight Black's 18rem column includes 2rem of padding on its inner edge. */
+  inline-size: 16rem;
+}
+
+.right-sidebar-panel .sl-container {
+  max-inline-size: 100%;
+}
+
+/* Long adjacent chapter titles should fit on narrow viewports. */
+.pagination-links {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pagination-links a {
+  height: auto;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 47.999rem) {
+  site-search {
+    display: flex;
+  }
+
+  site-search::after,
+  site-search > button[data-open-modal] > span {
+    display: none;
+  }
+
+  site-search > button[data-open-modal] {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  site-search > button[data-open-modal] svg {
+    display: block;
+  }
+}
+
+@media (max-width: 71.999rem) {
+  [data-has-toc] .right-sidebar-container,
+  mobile-starlight-toc {
+    display: block;
+  }
+
+  [data-has-toc] .right-sidebar-container {
+    padding: 0;
+  }
+
+  [data-has-toc] .main-frame {
+    padding-block-start: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  }
+
+  mobile-starlight-toc :is(.toggle, .dropdown) {
+    background: var(--background);
+  }
+}
+
+@media (max-width: 63.999rem) {
+  mobile-starlight-toc nav {
+    inset-inline-start: 0;
+  }
+}
